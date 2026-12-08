@@ -56,7 +56,7 @@
 </script>
 
 <script id="v208-early-boot">
-(()=>{window.__SCENE_BOOT_GUARD=true;document.documentElement.classList.add('v208-booting');document.documentElement.dataset.sceneLibraryVersion='v2.10.100';})();
+(()=>{window.__SCENE_BOOT_GUARD=true;document.documentElement.classList.add('v208-booting');document.documentElement.dataset.sceneLibraryVersion='v2.10.101';})();
 </script>
 <style id="v208-early-boot-style">
 html{scrollbar-gutter:stable!important}body{overflow-y:scroll!important}
@@ -112,11 +112,11 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&document.getEleme
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="format-detection" content="telephone=no" />
-<title>추억보관함 v2.10.100</title>
+<title>추억보관함 v2.10.101</title>
 <script id="v182-title-lock">
 (()=>{
   'use strict';
-  const initial='추억보관함 v2.10.100';
+  const initial='추억보관함 v2.10.101';
   const titleNode=document.querySelector('title');
   if(titleNode)titleNode.textContent=initial;
 })();
@@ -3193,7 +3193,7 @@ html,body,#app{max-width:100%;overflow-x:hidden}
   <input id="fontFileInput" type="file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" hidden />
 <script>'use strict';
 
-const APP_VERSION='2.10.100';
+const APP_VERSION='2.10.101';
 const DB_NAME = 'if_archive_v1_db';
 const DB_STORE = 'state';
 const DB_KEY = 'root';
@@ -16969,7 +16969,7 @@ html body:is(.v168-reader-active,.ooc-reader-active) #app{background:#000!import
 (()=>{
 'use strict';
 window.__Z260_PIPELINE=true;
-const BUILD='v2.10.100',VERSION='2.10.100';
+const BUILD='v2.10.101',VERSION='2.10.101';
 const DEF={font:13,line:1.36,column:432,bubble:310,padY:7,padX:11,gap:14,radius:13,avatar:30,name:10};
 const A=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const ARR=v=>Array.isArray(v)?v:[];
@@ -19986,7 +19986,7 @@ body.v173-reader-edit .v168-reader-block{
 <script id="v180-layout-editor-script">
 (()=>{
   'use strict';
-  const BUILD='2.10.37',TITLE='추억보관함 v2.10.100';
+  const BUILD='2.10.37',TITLE='추억보관함 v2.10.101';
   let tries=0,queued=false,titleResizeObserver=null,lastStructureScroll=null;
   const install=()=>{
     const ready=typeof state!=='undefined'&&state&&typeof render==='function'&&typeof getCard==='function'&&window.__v179Installed;
@@ -23177,7 +23177,7 @@ html body.ooc-reader-active #app>.z221-shell>.z221-content{width:min(100vw,var(-
 (()=>{
 'use strict';
 if(window.__v21014Installed)return;window.__v21014Installed=true;
-const BUILD='v2.10.100',VERSION='2.10.100';
+const BUILD='v2.10.101',VERSION='2.10.101';
 const arr=v=>Array.isArray(v)?v:[];
 const rawOf=b=>String((b&&b.raw!=null)?b.raw:(b?.text??''));
 const clone=v=>{try{return structuredClone(v)}catch{return JSON.parse(JSON.stringify(v))}};
@@ -23384,7 +23384,7 @@ body.z229-quick-edit [data-z229-block].z229-selected{background:rgba(100,77,214,
 <script id="v21019-canonical-renderer-script">
 (()=>{
 'use strict';
-const BUILD='v2.10.100',VERSION='2.10.100';
+const BUILD='v2.10.101',VERSION='2.10.101';
 if(typeof state==='undefined'||!state||typeof render!=='function'||typeof getCard!=='function'){console.warn('[v2.10.19] core not ready');return}
 
 const E=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -23896,7 +23896,7 @@ body.ooc-reader-active :is(#v208ReaderRail,#v200ReaderRail,#v203ReaderRail,#v204
 (()=>{
 'use strict';
 const C=window.__Z260_CANONICAL;if(!C)return;
-const BUILD='v2.10.100',VERSION='2.10.100';
+const BUILD='v2.10.101',VERSION='2.10.101';
 
 function dedupeMountedInfo(){
   document.querySelectorAll('#app .v168-reader-stream').forEach(stream=>{
@@ -24088,7 +24088,7 @@ html body:is(.v168-reader-active,.ooc-reader-active) #app img.z260-avatar{
 </style>
 <script id="v21039-zeta-reference-lock-script">
 (()=>{'use strict';
-const BUILD='v2.10.100',VERSION='2.10.100';
+const BUILD='v2.10.101',VERSION='2.10.101';
 const SVG={top:'<svg viewBox="0 0 24 24"><path d="M6 5h12M8 13l4-4 4 4M12 9v10"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="m7 15 5-5 5 5M7 10l5-5 5 5"/></svg>',bookmark:'<svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3-5 3z"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="m7 9 5 5 5-5M7 14l5 5 5-5"/></svg>',bottom:'<svg viewBox="0 0 24 24"><path d="M6 19h12M8 11l4 4 4-4M12 5v10"/></svg>'};
 function shell(){if(!document.body.matches('.v168-reader-active,.ooc-reader-active'))return null;const a=[...document.querySelectorAll('#app .v168-reader-shell')].find(x=>!x.classList.contains('preview-reader'));if(a)return a;return [...document.querySelectorAll('#app>.ooc-reader-shell')].find(x=>!x.classList.contains('preview-reader'))||null}
 function cardNow(){try{return typeof getCard==='function'?getCard():null}catch{return null}}
@@ -24113,7 +24113,7 @@ ensureRemote();stamp();window.__v21038={BUILD,ensureRemote,positionRemote,obs};
 <!-- ===== v2.10.53 ZETA PIXEL MATCH · TYPOGRAPHY / OOC SIDE / COMPACT OUTER REMOTE ===== -->
 <script id="v21040-zeta-pixel-match-script">
 (()=>{'use strict';
-const BUILD='v2.10.100',VERSION='2.10.100';
+const BUILD='v2.10.101',VERSION='2.10.101';
 /* Standalone HTML export uses THE SAME Z260 markup and live reader CSS. */
 exportCardHtml=function(card){
   const C=window.__Z260_CANONICAL;
@@ -24523,7 +24523,7 @@ html.v21043-handheld body.modal-open:not(:has(#modalRoot .modal-backdrop)){
 <script id="v21043-handheld-hard-fix-script">
 (()=>{
   'use strict';
-  const BUILD='v2.10.100',VERSION='2.10.100';
+  const BUILD='v2.10.101',VERSION='2.10.101';
   /* v2.10.59: 창 높이로 판단하지 않음(낮은 PC 창이 휴대폰 화면이 되던 문제).
      가로 780px 이하, 또는 터치 위주 기기에서 가로 1024px 이하일 때만 휴대폰 화면. */
   const isHandheld=()=>{const w=Number(innerWidth)||9999;let coarse=false;try{coarse=matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches}catch{};return w<=780||(coarse&&w<=1024)};
@@ -24544,7 +24544,7 @@ html.v21043-handheld body.modal-open:not(:has(#modalRoot .modal-backdrop)){
     try{window.SCENE_LIBRARY_BUILD=VERSION}catch{}
     try{if(typeof state!=='undefined'&&state)state.appVersion=VERSION}catch{}
     document.querySelectorAll('.brand-version').forEach(n=>n.textContent=BUILD);
-    if(/추억보관함 v\d/.test(document.title))document.title=document.title.replace(/추억보관함 v[\d.]+/,'추억보관함 v2.10.100');
+    if(/추억보관함 v\d/.test(document.title))document.title=document.title.replace(/추억보관함 v[\d.]+/,'추억보관함 v2.10.101');
   }
   function settle(){mark();unlockStaleScroll();stamp()}
   if(typeof render==='function'&&!window.__v21043RenderWrapped){
@@ -24730,7 +24730,7 @@ body:is(.v168-reader-active,.ooc-reader-active) #app .reader-dialogue-row:not(.r
 </style>
 <script id="v21047-source-cleanup-script">
 (()=>{'use strict';
-const VERSION='2.10.100',BUILD='v2.10.100';
+const VERSION='2.10.101',BUILD='v2.10.101';
 function stamp(){try{if(state)state.appVersion=VERSION}catch{};try{window.SCENE_LIBRARY_BUILD=VERSION}catch{};document.documentElement.dataset.sceneLibraryVersion=BUILD;document.querySelectorAll('.brand-version').forEach(n=>n.textContent=BUILD)}
 /* One-time compatibility cleanup only; no MutationObserver and no render wrapper. */
 function once(){
@@ -24794,7 +24794,7 @@ html.v21043-handheld body:not(.in-card) .main,html.handheld-device body:not(.in-
 </style>
 <script id="v21049-home-grid-nav-scroll-script">
 (()=>{'use strict';
-const VERSION='2.10.100',BUILD='v2.10.100';
+const VERSION='2.10.101',BUILD='v2.10.101';
 function hasVisibleModal(){return [...document.querySelectorAll('#modalRoot .modal-backdrop')].some(el=>{const cs=getComputedStyle(el);return cs.display!=='none'&&cs.visibility!=='hidden'&&el.getClientRects().length})}
 function unlock(){if(hasVisibleModal())return;document.body.classList.remove('modal-open');for(const el of [document.documentElement,document.body,document.querySelector('#app'),document.querySelector('#app .app-shell'),document.querySelector('#app .main')]){if(!el)continue;for(const p of ['height','max-height','overflow-y','position','top','touch-action'])el.style.removeProperty(p)}}
 function stamp(){document.documentElement.dataset.sceneLibraryVersion=BUILD;document.querySelectorAll('.brand-version').forEach(n=>n.textContent=BUILD);document.title=document.title.replace(/v\d+(?:\.\d+)+/,'v2.10.53');try{window.SCENE_LIBRARY_BUILD=VERSION;if(typeof state!=='undefined'&&state)state.appVersion=VERSION}catch{}}
@@ -24838,7 +24838,7 @@ html.v21043-handheld body:not(.in-card) #app .main{
 
 <script id="v21051-golden-owner-script">
 (()=>{'use strict';
-const VERSION='2.10.100',BUILD='v2.10.100';
+const VERSION='2.10.101',BUILD='v2.10.101';
 function stamp(){
   document.documentElement.dataset.sceneLibraryVersion=BUILD;
   document.querySelectorAll('.brand-version').forEach(n=>{n.textContent=BUILD;n.setAttribute('aria-label',BUILD)});
@@ -24939,7 +24939,7 @@ window.__v21051={stamp,qa};
 </style>
 <script id="v21052-final-layout-owner-script">
 (()=>{'use strict';
-const VERSION='2.10.100',BUILD='v2.10.100';
+const VERSION='2.10.101',BUILD='v2.10.101';
 const valid=new Set(['cover-focus','cinematic']);
 let installed=false,tries=0;
 function esc2(v){return typeof esc==='function'?esc(v):String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
@@ -26157,7 +26157,7 @@ const DRAWN={
   cloud:['구름',`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 70'><path d='M30 60 Q8 60 10 44 Q10 30 26 30 Q28 12 48 12 Q62 4 74 16 Q96 12 98 32 Q114 34 112 48 Q110 60 94 60Z' fill='#fff' stroke='#9ccbff' stroke-width='3'/><circle cx='45' cy='40' r='3' fill='#556'/><circle cx='70' cy='40' r='3' fill='#556'/><path d='M53 46 Q58 51 63 46' stroke='#556' stroke-width='2.5' fill='none'/></svg>`],
   heartB:['하트 뱃지',`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'><path d='M50 88 C20 66 4 50 4 30 C4 14 16 4 30 4 C40 4 46 10 50 16 C54 10 60 4 70 4 C84 4 96 14 96 30 C96 50 80 66 50 88Z' fill='#ff7aa0' stroke='#fff' stroke-width='5'/><text x='50' y='50' font-size='18' text-anchor='middle' font-family='sans-serif' font-weight='700' fill='#fff'>LOVE</text></svg>`]
 };
-/* v2.10.100 일러스트 스티커 — 직접 그린 SVG (파스텔 + 갈색 둥근 외곽선) */
+/* v2.10.101 일러스트 스티커 — 직접 그린 SVG (파스텔 + 갈색 둥근 외곽선) */
 const ilO=(w=3.5)=>`stroke='#6b4a4a' stroke-width='${w}' stroke-linejoin='round' stroke-linecap='round'`;
 const ilSv=(vb,b)=>`<svg xmlns='http://www.w3.org/2000/svg' viewBox='${vb}'>${b}</svg>`;
 const ilEye=(x,y,r=3.2)=>`<circle cx='${x}' cy='${y}' r='${r}' fill='#4a3434'/><circle cx='${x+1}' cy='${y-1.2}' r='1' fill='#fff'/>`;
@@ -26210,7 +26210,7 @@ const ILLUST={
 };
 for(const [k,v] of Object.entries(ILLUST)){if(v)DRAWN[k]=[v[0],v[2],v[1]]}
 for(const [k,c] of Object.entries({ribbon:'love',heartB:'love',cloud:'hidden',sparkle:'note',tapeP:'note',tapeM:'note',bubble:'note',label:'note'}))if(DRAWN[k])DRAWN[k][2]=c;
-/* v2.10.100 무료 스티커: Microsoft Fluent Emoji 3D (MIT License) — 128px WebP로 줄여 넣음
+/* v2.10.101 무료 스티커: Microsoft Fluent Emoji 3D (MIT License) — 128px WebP로 줄여 넣음
    https://github.com/microsoft/fluentui-emoji
 MIT License
 
@@ -26588,7 +26588,7 @@ function paintCard(force){
   /* 미니룸·다마고치 (카드 홈 탭 맨 위) */
   const home=document.querySelector('#app .main .v131-card-home');
   let host=home?.querySelector(':scope > .v21064-card-host');
-  const on=false; /* v2.10.100: 미니룸·다마고치 표시 안 함 */
+  const on=false; /* v2.10.101: 미니룸·다마고치 표시 안 함 */
   if(!home||!on){host?.remove();return}
   const pvk=cd.pet.on?petView(cd):null;
   const k=JSON.stringify([card.id,cd.room,cd.pet.on&&[cd.pet.kind,cd.pet.name,cd.pet.custom,cd.pet.size,cd.pet.sleep,cd.pet.mult,cd.pet.dims],pvk&&[pvk.v,pvk.need,pvk.days],editLayer,selected]);
@@ -26886,7 +26886,7 @@ function menuItems(kind){
   const pos=k=>{const i=order.indexOf(k);return i<0?999+base.findIndex(x=>x[0]===k):i};
   return base.slice().sort((a,b)=>pos(a[0])-pos(b[0])).map(([k,l])=>({k,l,hidden:hidden.has(k),lock:k==='home'||(kind==='home'&&k==='settings')}));
 }
-/* ---------- CD 플레이어 (v2.10.100: 앨범 커버·회전·이어 듣기·셔플·곡 목록) ---------- */
+/* ---------- CD 플레이어 (v2.10.101: 앨범 커버·회전·이어 듣기·셔플·곡 목록) ---------- */
 const tUrl=t=>t?(t.file||t.url||''):'';
 const trackKey=t=>t?(t.file?'file:'+(t.name||'')+':'+String(t.file).length:String(t.url||'')):'';
 function trackList(base){
@@ -27097,7 +27097,7 @@ document.addEventListener('change',e=>{const el=e.target.closest?.('[data-v21074
   rowsInline(onCard,c);fillYtTitles(onCard,c)},true);
 
 
-/* =================== v2.10.100 설정+꾸미기 합치기 · 카드 음악 탭 =================== */
+/* =================== v2.10.101 설정+꾸미기 합치기 · 카드 음악 탭 =================== */
 const MUSIC_SVG='<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>';
 try{
   if(typeof CARD_TABS!=='undefined'&&!CARD_TABS.find(x=>x[0]==='music')){const at=CARD_TABS.findIndex(x=>x[0]==='card-settings');CARD_TABS.splice(at<0?CARD_TABS.length:at,0,['music','♪','음악'])}
@@ -27174,7 +27174,7 @@ function rerenderMusicTab(){const sec=document.querySelector('#app .main .v21075
   const ed=nw.querySelector('.v21075-edit');if(ed&&op!=null)ed.open=op;sec.replaceWith(nw);if(bgmPlaying)spin();tickProgress()}
 
 
-/* =================== v2.10.100 카드 표지 배치 · 카드 홈 칸 =================== */
+/* =================== v2.10.101 카드 표지 배치 · 카드 홈 칸 =================== */
 const HERO_LAYOUTS={polaroid:['폴라로이드형','사진을 진짜 폴라로이드처럼 붙인 보드'],scrap:['스크랩북형','펼친 책 + 옆 책갈피 탭'],hompy:['미니홈피형','프로필 칸 + 대문 + 세로 탭']};
 const HERO_THUMB={polaroid:'<em class="p-a"></em><em class="p-b"></em><em class="p-c"></em>',scrap:'<em class="p-a"></em><em class="p-b"></em><em class="p-c"></em>',hompy:'<em class="p-a"></em><em class="p-b"></em><em class="p-c"></em>'};
 const SIMPLE={glass:['글래스','폰 홈 화면처럼 · 카드는 앱 아이콘, 최근 카드는 위젯, 메뉴는 독','cover-focus'],night:['나이트','영화관처럼 · 대표 카드 큰 배너 + 옆으로 넘기는 포스터 줄','cinematic'],news:['신문','1면 기사처럼 · 제호와 머리기사, 나머지는 단 기사','cover-focus'],retro:['레트로 윈도우','옛날 컴퓨터처럼 · 바탕화면 아이콘, 창, 작업표시줄','cover-focus'],brutal:['팝 브루탈','순위 포스터처럼 · 큰 번호 블록과 흐르는 띠 글자','cover-focus'],terminal:['터미널','명령 줄처럼 · 파일 목록 글자, 눌러서·명령어로 이동','cover-focus']};
@@ -27227,7 +27227,7 @@ function panelRowsHtml(){const d=deco();const m=d.cardHome;const order=m.order||
 
 const SVG_PREV='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="2.6" height="14" rx="1"/><path d="M19 5.5v13a1 1 0 0 1-1.5.86L8.5 13.2a1.4 1.4 0 0 1 0-2.4l9-6.16A1 1 0 0 1 19 5.5z"/></svg>';
 const SVG_NEXT='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="16.4" y="5" width="2.6" height="14" rx="1"/><path d="M5 5.5v13a1 1 0 0 0 1.5.86l9-6.16a1.4 1.4 0 0 0 0-2.4l-9-6.16A1 1 0 0 0 5 5.5z"/></svg>';
-/* =================== v2.10.100 홈 배치 · 카드 배치 (미니홈피·코르크보드·책장 / 폴라로이드·스크랩북·미니홈피) =================== */
+/* =================== v2.10.101 홈 배치 · 카드 배치 (미니홈피·코르크보드·책장 / 폴라로이드·스크랩북·미니홈피) =================== */
 const HOME_LAYOUTS={basic:['기본','지금 모습 그대로'],hompy:['미니홈피형','프로필 칸 · 대문 · 세로 탭'],board:['코르크보드형','카드를 폴라로이드로 꽂기'],shelf:['책장형','카드마다 책 한 권']};
 const LAY_RGB=['#C8705C','#6F93B8','#93A884','#D9A441','#9F86B4','#D58C99','#7FB0A4','#9B8E80'];
 const PIN_C=['var(--accent,#C8705C)','#7FA4C9','#A8B79A','#E2B04A'];
@@ -27400,7 +27400,7 @@ function homeLaySetHtml(){const d=deco();const hl=d.homeLay;const k=themeKey();
 }
 
 
-/* =================== v2.10.100 레이아웃 테마: 앱 전체 + 카드 전체 탭 =================== */
+/* =================== v2.10.101 레이아웃 테마: 앱 전체 + 카드 전체 탭 =================== */
 const HOME_OF={hompy:'hompy',polaroid:'board',scrap:'album'};
 const THEME_NAMES={hompy:'미니홈피',polaroid:'폴라로이드 보드',scrap:'스크랩북'};
 const themeKey=()=>{const h=deco().cardHome.hero;return HERO_LAYOUTS[h]?h:''};
@@ -27525,7 +27525,7 @@ function shellCard(k,main,c){k=innerKind(k);
 }
 
 
-/* =================== v2.10.100 레이아웃 꾸미기 (글자·색·사진·크기·회전) + 스크랩북 앨범 홈 =================== */
+/* =================== v2.10.101 레이아웃 꾸미기 (글자·색·사진·크기·회전) + 스크랩북 앨범 홈 =================== */
 const LAY_TEXT={
   g:[['g_name','보관함 이름 (비우면 이름 없이)',''],['g_intro','소개 글','']],
   basic:[['basic_together','표지 날짜 앞 글자','함께한 지']],
@@ -27604,7 +27604,7 @@ function layoutBody(d){
     <button type="button" class="v21062-link" data-v21062="lay-reset">이 테마 꾸미기 원래대로</button>`;
 }
 
-/* ---------- v2.10.100 왼쪽 위 칸 바꾸기 + CD 위젯 분리 ---------- */
+/* ---------- v2.10.101 왼쪽 위 칸 바꾸기 + CD 위젯 분리 ---------- */
 const SIDE_TOPS={profile:'프로필',today:'오늘·이어보기',quote:'랜덤 한 줄',stats:'숫자 현황(원래)',none:'없음'};
 const CD_PLACES={side:'왼쪽 메뉴 아래',free:'자유 위치',corner:'화면 구석',theme:'테마 안 자리',off:'숨기기'};
 function musicOff(d){d=d||deco();return d.music.place==='off'||(!d.music.place&&d.music.widget===false)}
@@ -27649,7 +27649,7 @@ function sideSetHtml(d){
 <p class="v21062-hint">CD 플레이어 위젯은 카드 꾸미기 → 💿 음악·CD 에서 정해요.</p>`}
 function _v85(){}
 
-/* ---------- v2.10.100 CD 플레이어 다시 만들기 (진짜 MP3처럼) + 위치 자유 + HTML 테마 ---------- */
+/* ---------- v2.10.101 CD 플레이어 다시 만들기 (진짜 MP3처럼) + 위치 자유 + HTML 테마 ---------- */
 const SVG={
   play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.53.85l10.2-6.4a1 1 0 0 0 0-1.7L9.53 4.75A1 1 0 0 0 8 5.6z"/></svg>',
   pause:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>',
@@ -27793,7 +27793,7 @@ const THEME_GUIDE_MD="# 추억보관함 HTML 테마 가이드\n\nHTML 파일 하
 const THEME_SAMPLE_HTML="<!doctype html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"theme-name\" content=\"예시 · 다이어리 노트\">\n<title>예시 · 다이어리 노트<\/title>\n<style>\n/* 모든 선택자는 html.v21085-custom 으로 시작하면 다른 테마와 섞이지 않아요 */\nhtml.v21085-custom .ct-wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;padding:24px;border-radius:22px;background:#F6EFE4;color:#3B332C}\nhtml.v21085-custom .ct-side{display:grid;align-content:start;gap:14px;padding:18px;border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(80,60,40,.08)}\nhtml.v21085-custom .ct-photo{width:100%;aspect-ratio:1;border-radius:14px;object-fit:cover;background:#EADFCF}\nhtml.v21085-custom .ct-side h1{margin:0;font-size:24px;line-height:1.2}\nhtml.v21085-custom .ct-side p{margin:0;font-size:13px;opacity:.7;line-height:1.6}\nhtml.v21085-custom .ct-main{min-width:0;display:grid;align-content:start;gap:18px}\nhtml.v21085-custom .ct-title{margin:0;font-size:30px;letter-spacing:-.02em}\nhtml.v21085-custom .ct-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}\nhtml.v21085-custom .ct-card{display:grid;gap:8px;padding:10px;border:0;border-radius:16px;background:#fff;text-align:left;font:inherit;color:inherit;box-shadow:0 6px 16px rgba(80,60,40,.08);transition:transform .15s}\nhtml.v21085-custom .ct-card:hover{transform:translateY(-4px)}\nhtml.v21085-custom .ct-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#EADFCF}\nhtml.v21085-custom .ct-card b{font-size:15px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}\nhtml.v21085-custom .ct-card small{font-size:12px;opacity:.6}\nhtml.v21085-custom .ct-new{display:grid;place-items:center;min-height:180px;border:2px dashed #D9C9B2;border-radius:16px;background:transparent;font:inherit;color:#8A7458;cursor:pointer}\nhtml.v21085-custom .ct-nav .v21077-tabs{display:flex;flex-direction:column;gap:6px}\nhtml.v21085-custom .v21077-tab{display:flex;align-items:center;gap:8px;padding:9px 12px;border:0;border-radius:10px;background:#F6EFE4;font:inherit;color:inherit;cursor:pointer;text-align:left}\nhtml.v21085-custom .v21077-tab.on{background:#C8705C;color:#fff}\nhtml.v21085-custom .ct-tabs .v21077-tabs{display:flex;flex-wrap:wrap;gap:6px}\nhtml.v21085-custom .ct-sheet{padding:22px;border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(80,60,40,.08);min-width:0}\n@media (max-width:760px){html.v21085-custom .ct-wrap{grid-template-columns:1fr;padding:14px}}\n<\/style>\n<\/head>\n<body>\n\n<!-- 1) 앱 홈 -->\n<template data-page=\"home\">\n  <div class=\"ct-wrap\">\n    <aside class=\"ct-side\">\n      <img class=\"ct-photo\" src=\"{{archive.photo}}\" alt=\"\">\n      <h1>{{archive.name}}<\/h1>\n      <p>{{archive.line|오늘도 한 장씩 기록 중}}<\/p>\n      <div class=\"ct-nav\" data-slot=\"nav\"><\/div>\n      <div data-slot=\"player\"><\/div>\n    <\/aside>\n    <main class=\"ct-main\">\n      <h2 class=\"ct-title\">{{archive.name}} <small style=\"font-size:14px;opacity:.6\">카드 {{count}}장<\/small><\/h2>\n      <div data-slot=\"tools\"><\/div>\n      <div class=\"ct-grid\" data-repeat=\"cards\" data-empty=\"아직 카드가 없어요\">\n        <button type=\"button\" class=\"ct-card\" data-open=\"{{card.id}}\">\n          <img src=\"{{card.cover}}\" alt=\"\">\n          <b>{{card.name}}<\/b>\n          <small>{{card.dday}}<\/small>\n        <\/button>\n      <\/div>\n      <button type=\"button\" class=\"ct-new\" data-new-card>＋ 새 카드<\/button>\n    <\/main>\n  <\/div>\n<\/template>\n\n<!-- 2) 최근 열람 같은 카드 목록 화면 (없으면 home 을 씀) -->\n<template data-page=\"list\">\n  <div class=\"ct-wrap\">\n    <aside class=\"ct-side\"><h1>{{page.title}}<\/h1><div class=\"ct-nav\" data-slot=\"nav\"><\/div><\/aside>\n    <main class=\"ct-main\">\n      <div data-slot=\"tools\"><\/div>\n      <div class=\"ct-grid\" data-repeat=\"cards\">\n        <button type=\"button\" class=\"ct-card\" data-open=\"{{card.id}}\"><img src=\"{{card.cover}}\" alt=\"\"><b>{{card.name}}<\/b><small>{{card.updated}}<\/small><\/button>\n      <\/div>\n    <\/main>\n  <\/div>\n<\/template>\n\n<!-- 3) 백업·설정 같은 나머지 앱 화면 -->\n<template data-page=\"page\">\n  <div class=\"ct-wrap\">\n    <aside class=\"ct-side\"><h1>{{page.title}}<\/h1><div class=\"ct-nav\" data-slot=\"nav\"><\/div><\/aside>\n    <main class=\"ct-main\"><div class=\"ct-sheet\" data-slot=\"content\"><\/div><\/main>\n  <\/div>\n<\/template>\n\n<!-- 4) 카드 홈 -->\n<template data-page=\"card-home\">\n  <div class=\"ct-wrap\">\n    <aside class=\"ct-side\">\n      <img class=\"ct-photo\" src=\"{{card.avatar}}\" alt=\"\">\n      <h1>{{card.name}}<\/h1>\n      <p>{{card.dday}}<\/p>\n      <div data-slot=\"actions\"><\/div>\n      <div data-slot=\"player\"><\/div>\n    <\/aside>\n    <main class=\"ct-main\">\n      <img src=\"{{card.cover}}\" alt=\"\" style=\"width:100%;max-height:260px;object-fit:cover;border-radius:16px\">\n      <div class=\"ct-tabs\" data-slot=\"tabs\"><\/div>\n      <div data-slot=\"panels\"><\/div>\n    <\/main>\n  <\/div>\n<\/template>\n\n<!-- 5) 카드 안 다른 탭 (인트로·캐릭터·대화 백업 …) -->\n<template data-page=\"card-tab\">\n  <div class=\"ct-wrap\">\n    <aside class=\"ct-side\"><img class=\"ct-photo\" src=\"{{card.avatar}}\" alt=\"\"><h1>{{card.name}}<\/h1><div data-slot=\"actions\"><\/div><\/aside>\n    <main class=\"ct-main\">\n      <div class=\"ct-tabs\" data-slot=\"tabs\"><\/div>\n      <h2 class=\"ct-title\">{{tab.title}}<\/h2>\n      <div class=\"ct-sheet\" data-slot=\"content\"><\/div>\n    <\/main>\n  <\/div>\n<\/template>\n\n<\/body>\n<\/html>\n";
 try{if(cdPlace()==='free')cdOpen=true}catch{}
 
-/* ---------- v2.10.100 CD 위젯은 카드 꾸미기로 · 홈에서는 기본으로 숨김 ---------- */
+/* ---------- v2.10.101 CD 위젯은 카드 꾸미기로 · 홈에서는 기본으로 숨김 ---------- */
 function cdSetHtml(d){
   const L=d.lay||{};const cf=([key,label,def])=>{const v=(L.c||{})[key]||'';return `<label class="v21073-slot${v?' set':''}"><input type="color" value="${esc(v||def)}" data-v21062-in="lay.c.${key}"><span class="v21073-sw" style="background:${esc(v||def)}"></span><span class="v21073-sl">${esc(label)}</span>${v?`<button type="button" class="v21073-x" data-v21062="clear" data-k="lay.c.${key}">원래대로</button>`:''}</label>`};
   return `<h4>CD 플레이어 위젯</h4><p class="v21062-hint">카드 안에서 이 카드 곡(없으면 홈 곡)을 틀어요. 위젯 맨 위 ⠿ 를 잡고 끌면 원하는 곳에 둘 수 있어요.</p>
@@ -27808,7 +27808,7 @@ function paint86(){
   document.querySelectorAll('#app .v21079-host').forEach(h=>h.classList.toggle('v21086-paper',!h.classList.contains('v21085-chost')&&!!themeKey()));
 }
 
-/* ---------- v2.10.100 자유 배치: 꾸미기 중에는 무엇이든 끌어서 옮기고 · 크기 · 회전 ---------- */
+/* ---------- v2.10.101 자유 배치: 꾸미기 중에는 무엇이든 끌어서 옮기고 · 크기 · 회전 ---------- */
 const ARR=[
   ['#v21073Player','cd'],
   ['#app .main .card-grid > *','tile'],
@@ -27915,7 +27915,7 @@ addEventListener('click',e=>{const h=e.target.closest?.('#v21087Bar [data-h]');i
   if(a==='plus')setFree(k,{...v,s:clamp(v.s*1.1,.3,3)},true);if(a==='minus')setFree(k,{...v,s:clamp(v.s/1.1,.3,3)},true);
   if(a==='left')setFree(k,{...v,r:v.r-15},true);if(a==='right')setFree(k,{...v,r:v.r+15},true);if(a==='reset')setFree(k,{},true)},true);
 
-/* ---------- v2.10.100 왼쪽 위 칸 아이콘(내 그림·크기·확대·위치) · 이름 없이 쓰기 · 가름끈 색 ---------- */
+/* ---------- v2.10.101 왼쪽 위 칸 아이콘(내 그림·크기·확대·위치) · 이름 없이 쓰기 · 가름끈 색 ---------- */
 function sideIcon(){const d=deco();const s=d.side||{};const ic=s.icon||'heart';
   let src='';if(ic==='custom')src=s.img||'';else if(ic==='photo')src=d.homeLay.photo||'';
   const size=clamp(+s.size||60,24,160),zoom=clamp(+s.zoom||100,100,400),px=clamp(s.px??50,0,100),py=clamp(s.py??50,0,100);
@@ -27941,7 +27941,7 @@ function paint88(){
 addEventListener('click',e=>{const b=e.target.closest?.('[data-v21088a="side-img"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
   pickImage(600,url=>{const d=deco();d.side=d.side||{};d.side.img=url;d.side.icon='custom';commit(d);refreshDrawer()})},true);
 
-/* ---------- v2.10.100 테마별 실내: 코르크보드(새) · 마스킹테이프 노트(예전 폴라로이드 카드) · CD 자리 고르기 ---------- */
+/* ---------- v2.10.101 테마별 실내: 코르크보드(새) · 마스킹테이프 노트(예전 폴라로이드 카드) · CD 자리 고르기 ---------- */
 HERO_LAYOUTS.tape=['다이어리','스프링 다이어리 + 테이프로 붙인 사진'];HERO_THUMB.tape='<em class="p-a"></em><em class="p-b"></em><em class="p-c"></em><em class="p-d"></em>';
 THEME_NAMES.tape='다이어리';HOME_OF.tape='board';
 LAY_TEXT.tape=[['tape_board','노트 이름표','MY DIARY'],['tape_unit','카드 세는 말','PAGES'],...LAY_TEXT.polaroid.filter(x=>!['polaroid_board','polaroid_unit'].includes(x[0]))];LAY_COLOR.tape=LAY_COLOR.polaroid;LAY_IMG.tape=LAY_IMG.polaroid;
@@ -27980,7 +27980,7 @@ function afterCdPlace(){
     if(el){try{paint87();if(el.dataset.v21087)showSel(el)}catch{}}
     toastSafe(el?'CD를 끌어서 원하는 곳에 두세요. 위 ⟳로 돌리고 모서리로 크기를 바꿔요. 다 되면 "▴ 펼치기"':'이 카드나 홈에 곡이 있어야 CD가 보여요. 아래에서 곡을 먼저 넣어 주세요.')},250)}
 
-/* ---------- v2.10.100 다이어리: 날짜 머리말 ---------- */
+/* ---------- v2.10.101 다이어리: 날짜 머리말 ---------- */
 const WK93=['SUN','MON','TUE','WED','THU','FRI','SAT'];
 function paint93(){
   if(themeKey()!=='tape')return;
@@ -28258,7 +28258,7 @@ const stickerPicker=(addAct,svgAct)=>{
 };
 const emojiList=s=>[...s.matchAll(/\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}️?)*|[♡♥☆★✦✧♪♫❀]|☁︎/gu)].map(m=>m[0]);
 const HTABS={theme:'테마',layout:'🧩 레이아웃',skin:'배경',color:'색상',font:'글꼴',banner:'배너',sticker:'스티커',music:'🎵 음악',cards:'카드 목록',cursor:'커서',mini:'방문자',lib:'📦 그림 보관함'};
-/* v2.10.100: 미니룸·다마고치는 별도 프로그램(커플 다마고치)으로 분리 — 꾸미기에서 뺌 (저장된 데이터는 그대로 둠) */
+/* v2.10.101: 미니룸·다마고치는 별도 프로그램(커플 다마고치)으로 분리 — 꾸미기에서 뺌 (저장된 데이터는 그대로 둠) */
 const CTABS={cover:'커버 스티커',look:'색·배경',music:'💿 음악·CD',lib:'📦 그림 보관함'};
 const GPT_PROMPT=`[캐릭터 설명: 예) 은발 단발, 보라 눈, 검은 집사복을 입은 소녀]를 다마고치 게임용 픽셀 아트(도트) 캐릭터로 그려줘.
 - 64x64 픽셀 도트, 안티앨리어싱 없이 또렷한 픽셀, 1px 진한 외곽선, 16색 이하
@@ -28815,7 +28815,7 @@ html.v21062-frame-sticker #app .card-grid .v252-card{border:5px solid #fff!impor
 .v21071-erase button{min-width:64px;min-height:34px;border-radius:999px;border:1.5px solid var(--border,#e6d8dc);background:var(--panel-bg,#fff);color:inherit;cursor:pointer}
 .v21071-erase button.on{background:var(--accent,#e58a95);border-color:var(--accent,#e58a95);color:#fff}
 .v21066-lib-item img.sm{image-rendering:auto;object-fit:contain}
-/* v2.10.100 꾸미기 편집 모드 */
+/* v2.10.101 꾸미기 편집 모드 */
 .v21072-bar{position:fixed;z-index:2147483001;top:10px;left:12px;right:12px;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-radius:16px;background:color-mix(in srgb,var(--accent,#e58a95) 92%,#000);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .v21072-bar b{white-space:nowrap}.v21072-bar small{opacity:.85;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .v21072-bar .spacer{flex:1}
@@ -28952,7 +28952,7 @@ html.v21072-edit-home #app .main .v131-home-head,html.v21072-edit-home #app .sid
 .v21066-situs summary b{font-size:11px;background:var(--accent-soft,#fde);color:var(--accent-strong,#c06);padding:0 6px;border-radius:99px;margin-left:4px}
 .v21066-situs textarea{width:100%;margin-top:6px}
 
-/* ===== v2.10.100 도트 미니룸 + 서랍 정리 ===== */
+/* ===== v2.10.101 도트 미니룸 + 서랍 정리 ===== */
 .v21067-pxroom{aspect-ratio:320/180!important;max-height:none!important;background:#f6dfe5}
 .v21067-px{position:absolute;display:block;height:auto;image-rendering:pixelated;pointer-events:none;user-select:none}
 .v21062-drawer-body{overflow-x:hidden}
@@ -28991,7 +28991,7 @@ html.v21072-edit-home #app .main .v131-home-head,html.v21072-edit-home #app .sid
 @media (max-width:780px){.v21067-tiles{grid-template-columns:repeat(4,1fr)}.v21067-tile{grid-template-rows:44px auto}.v21067-tile img{max-height:44px}}
 </style>
 <style id="v21073-style-static">
-/* ---------- v2.10.100 테마 (모양) — 읽기 화면 제외 ---------- */
+/* ---------- v2.10.101 테마 (모양) — 읽기 화면 제외 ---------- */
 html.v21073-th-diary:not(.v21062-reading){--radius:6px!important;--bubble-radius:6px!important;--app-bg:#fbf6ec!important;--panel-bg:#fffdf7!important;--panel-soft:#f8f1e3!important;--panel-muted:#f1e7d4!important;--border:#e2cfb0!important;--text:#5a4632!important;--text-soft:#8a7158!important;--accent:#d98e6a!important;--accent-strong:#b06a48!important;--accent-soft:#f8e3d6!important;--shadow:0 2px 0 rgba(160,120,80,.12)!important}
 html.v21073-th-diary:not(.v21062-reading) #app .main{background-image:repeating-linear-gradient(transparent 0 27px,rgba(196,160,120,.22) 27px 28px)}
 html.v21073-th-diary:not(.v21062-reading) #app .v252-card,html.v21073-th-diary:not(.v21062-reading) #app .panel,html.v21073-th-diary:not(.v21062-reading) #app .card-tabs{border:1.5px dashed #d8bf98!important;box-shadow:2px 3px 0 rgba(160,120,80,.13)!important}
@@ -29082,7 +29082,7 @@ html.v21062-reading .v21073-player{display:none!important}
 html.v21062-drawer-open .v21073-player.floating{bottom:auto;top:64px}
 </style>
 <style id="v21074-style">
-/* ---------- v2.10.100 화면 맞춤: 버튼 안 겹치게 · 글자 안 넘치게 ---------- */
+/* ---------- v2.10.101 화면 맞춤: 버튼 안 겹치게 · 글자 안 넘치게 ---------- */
 .v21062-tabs>button,.v21064-scope>button{flex:0 0 auto;white-space:nowrap;width:auto!important;min-width:max-content}
 .v21062-drawer button,.v21062-drawer .v21062-chip{overflow-wrap:anywhere;word-break:keep-all}
 .v21062-drawer .v21062-chips{flex-wrap:wrap}
@@ -29106,7 +29106,7 @@ html.v21062-drawer-open .v21073-player.floating{bottom:auto;top:64px}
 @media (max-width:1099px){html.v21062-drawer-open .v21073-player.floating{display:none!important}}
 html.v21062-drawer-open .v21073-player.floating{top:auto}
 
-/* ---------- CD 플레이어 v2.10.100 ---------- */
+/* ---------- CD 플레이어 v2.10.101 ---------- */
 .v21074-player.in-side{display:grid;grid-template-columns:1fr;gap:8px;justify-items:center;padding:12px 10px 10px;margin:12px 8px 6px}
 .v21074-player.in-side .v21073-meta{width:100%;text-align:center}
 .v21074-player.in-side .v21074-prog{width:100%}
@@ -29184,7 +29184,7 @@ html.v21062-drawer-open .v21073-player.floating{top:auto}
 @media (max-height:700px){.v21074-player.in-side .v21074-cd{--cd:64px}}
 </style>
 <style id="v21075-style">
-/* ---------- v2.10.100 설정 안 꾸미기 ---------- */
+/* ---------- v2.10.101 설정 안 꾸미기 ---------- */
 .v21075-set{margin:0 0 16px;padding:16px;border-radius:var(--radius,16px)}
 .v21075-set-head h3{margin:0 0 4px;font-size:17px}
 .v21075-set-head p{margin:0 0 12px;font-size:12.5px;color:var(--text-soft,#888)}
@@ -29251,7 +29251,7 @@ html.v21076-ch #app .v131-card-home>:not([data-v21076-p]):not(.v131-recent-grid)
 .v21076-thumb em{position:absolute;display:block;font-style:normal}
 </style>
 <style id="v21077-style">
-/* ================= v2.10.100 배치 공통 ================= */
+/* ================= v2.10.101 배치 공통 ================= */
 .v21077-home,.v21077-card{--ink:var(--text,#3B332C);--ink2:var(--text-soft,#6F6458);--paper:var(--panel-bg,#FFFDF9);--ac:var(--accent,#C8705C);--acs:var(--accent-soft,#F5DED6);--ln:var(--border,#E3D8CA);position:relative;color:var(--ink);margin:0 0 18px}
 .v21077-home img,.v21077-card img{display:block;width:100%;height:100%;object-fit:cover}
 .v21077-ph{display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(140deg,color-mix(in srgb,var(--ac) 30%,#fff),color-mix(in srgb,var(--ac) 55%,#d8c8b8));color:rgba(255,255,255,.9);font-size:12px}
@@ -29543,7 +29543,7 @@ html.v21077-hl-on #app .main .v131-home-head .btn.primary[data-action="new-card"
 .v21077-ribbon{left:auto;right:16%}
 @container lay (max-width:680px){.v21077-c-polaroid{display:flex;flex-direction:column}.v21077-c-polaroid>.v21077-tabs.index{order:-1;margin:-26px -14px 18px;padding:10px 14px 0;background:color-mix(in srgb,var(--paper) 70%,transparent)}.v21077-c-polaroid>.v21077-tabs.index::after{display:none}.v21077-c-polaroid>.v21077-tabs.index .v21077-tab{transform:none;border-radius:10px}}
 @container lay (max-width:900px){.v21077-bookwrap{display:flex;flex-direction:column}.v21077-bookwrap>.v21077-tabs.marks{order:-1;margin:0 0 12px}.v21077-tabs.marks .v21077-tab,.v21077-tabs.marks .v21077-tab.on{border-radius:12px 12px 0 0}}
-/* ---------- v2.10.100 크기 맞춤: 화면이 아니라 배치 칸 너비 기준 ---------- */
+/* ---------- v2.10.101 크기 맞춤: 화면이 아니라 배치 칸 너비 기준 ---------- */
 #app .main section.page:has(>.v21077-card,>.v21077-home){container-type:inline-size;container-name:lay}
 .v21077-home,.v21077-card{max-width:100%;min-width:0}
 .v21077-home *,.v21077-card *{min-width:0}
@@ -29599,7 +29599,7 @@ html.v21077-hl-on #app .main .v131-home-head .btn.primary[data-action="new-card"
 .v21077-books{flex-wrap:nowrap;overflow:hidden}
 @container lay (max-width:760px){.v21077-library{grid-template-columns:minmax(0,1fr)!important}}
 
-/* v2.10.100 긴 내용 대응 */
+/* v2.10.101 긴 내용 대응 */
 #app .v21077-card .v21077-moved,#app .v21077-card .v21077-moved.v131-recent-card{height:auto!important;min-height:0!important;max-height:none!important}
 #app .v21077-card .v21077-moved .v131-recent-body{height:auto!important;max-height:none!important;flex:none!important;grid-template-rows:none!important;grid-auto-rows:auto!important}
 #app .v21077-card .v21077-moved .v131-recent-item{height:auto!important;min-height:0!important;max-height:none!important}
@@ -29623,7 +29623,7 @@ html.v21077-hl-on #app .main .v131-home-head .btn.primary[data-action="new-card"
   .v21077-tab{scroll-snap-align:start}}
 </style>
 <style id="v21079-style">
-/* ================= v2.10.100 레이아웃 테마 틀 (앱 전체 + 카드 모든 탭) ================= */
+/* ================= v2.10.101 레이아웃 테마 틀 (앱 전체 + 카드 모든 탭) ================= */
 .v21079-host{container-type:inline-size;container-name:lay;min-width:0;margin:0 0 18px}
 .v21079-shell{--ink:var(--text,#3B332C);--ink2:var(--text-soft,#6F6458);--paper:var(--panel-bg,#FFFDF9);--ac:var(--accent,#C8705C);--acs:var(--accent-soft,#F5DED6);--ln:var(--border,#E3D8CA);position:relative;color:var(--ink);min-width:0}
 .v21079-shell img{display:block;width:100%;height:100%;object-fit:cover}
@@ -29700,7 +29700,7 @@ html.v21077-hl-on #app .main .v131-home-head .btn.primary[data-action="new-card"
 .v21077-minis{gap:30px 22px!important}
 </style>
 <style id="v21080-style">
-/* ================= v2.10.100 레이아웃 꾸미기 값 적용 ================= */
+/* ================= v2.10.101 레이아웃 꾸미기 값 적용 ================= */
 /* 공통: 기울기·크기·제목 크기 */
 .v21077-pol{transform:rotate(calc(var(--r,0deg) * var(--lay-tilt,1)))}
 .v21080-ph{transform:rotate(calc(var(--r,0deg) * var(--lay-tilt,1)))}
@@ -29854,7 +29854,7 @@ html.v21062-public .v21081-re{display:none}
 </style>
 
 <script id="v21083-sync-script">
-/* =================== v2.10.100 대화 이어받기 · 중간 변경 감지 ===================
+/* =================== v2.10.101 대화 이어받기 · 중간 변경 감지 ===================
    원칙: 가져온 원문은 스냅샷으로 불변 보관 → 기존 백업과 문단 단위 비교 → 미리보기 → 사람이 승인한 것만 현재 백업에 반영.
    일부만 담긴 파일에서 빠진 문단은 절대 삭제로 확정하지 않는다. */
 (function(){
@@ -30369,7 +30369,7 @@ div.v21083-warn{padding-left:14px}div.v21083-warn ul{margin:6px 0 0;padding-left
 </style>
 
 <style id="v21084-style">
-/* v2.10.100 큰 배경은 기본 단색 (무늬는 사용자가 사진을 넣을 때만) */
+/* v2.10.101 큰 배경은 기본 단색 (무늬는 사용자가 사진을 넣을 때만) */
 html .v21077-hframe{background-image:var(--lay-h_frameimg,none)!important;background-size:var(--lay-h_frameimg-size,cover)!important}
 html .v21077-cork{background-image:var(--lay-p_corkimg,none)!important;background-size:var(--lay-p_corkimg-size,cover)!important}
 html .v21077-c-polaroid{background-image:none!important}
@@ -30381,7 +30381,7 @@ html .v21077-plank{background-image:none!important}
 </style>
 
 <style id="v21085-style">
-/* ================= v2.10.100 CD 플레이어 (MP3 플레이어처럼) ================= */
+/* ================= v2.10.101 CD 플레이어 (MP3 플레이어처럼) ================= */
 #v21073Player.v21085-player{--s:var(--cd-scale,1);flex-direction:column!important;align-items:stretch!important;gap:calc(8px*var(--s))!important;padding:calc(12px*var(--s)) calc(12px*var(--s)) calc(10px*var(--s))!important;box-sizing:border-box;background:var(--lay-cd_bg,var(--panel-bg,#fff))!important;color:var(--lay-cd_text,var(--text,#3b332c))!important;border-radius:calc(20px*var(--s))!important;box-shadow:0 12px 30px rgba(60,40,50,.16),0 0 0 1px rgba(0,0,0,.05)!important;border:0!important;container-type:inline-size;user-select:none}
 #v21073Player.v21085-player.floating.open{display:flex!important;grid-template-areas:none!important;grid-template-columns:none!important}
 #v21073Player.v21085-player.floating,#v21073Player.v21085-player.p-free{width:calc(248px*var(--s));max-width:calc(100vw - 16px)}
@@ -30451,7 +30451,7 @@ html:not(.v21085-cdtheme) #app .v21077-player{display:none!important}
 </style>
 
 <style id="v21086-style">
-/* ================= v2.10.100 테마 화면 정리: 다크 팔레트·좁은 창·모바일 ================= */
+/* ================= v2.10.101 테마 화면 정리: 다크 팔레트·좁은 창·모바일 ================= */
 /* 1) 종이·액자·코르크 같은 테마 안쪽은 늘 밝은 종이 색 (다크 팔레트에서도 글자가 보이게) */
 html .v21079-host.v21086-paper{--panel-bg:#FFFDFA;--panel-soft:#F7F1EA;--panel-muted:#F2EBE3;--text:#3B332C;--text-soft:#7A6D62;--text-faint:#A99C90;--border:#E6DACD;--narration:#6D625A;--infobox-bg:#F6EFE8;--infobox-text:#4A3F38;--accent-soft:color-mix(in srgb,var(--accent,#e58a95) 16%,#fff);--secondary-soft:color-mix(in srgb,var(--secondary,#e58a95) 16%,#fff);color:var(--text);color-scheme:light}
 html[data-theme="dark-purple"] .v21079-host.v21086-paper :is(.btn,.icon-btn,.input,.select,.textarea){background:var(--panel-bg)!important;border-color:var(--border)!important;color:var(--text)!important}
@@ -30558,7 +30558,7 @@ html .v21079-host .v21077-hp.left .v21077-hp-name+*{margin-left:0}
 </style>
 
 <style id="v21087-style">
-/* ================= v2.10.100 자유 배치 ================= */
+/* ================= v2.10.101 자유 배치 ================= */
 html.v21072-edit [data-v21087]:not(#v21073Player){cursor:grab;outline:1px dashed transparent;outline-offset:3px;transition:outline-color .15s}
 html.v21072-edit [data-v21087]:not(#v21073Player):hover{outline-color:color-mix(in srgb,var(--accent,#e58a95) 60%,transparent)}
 html.v21072-edit #v21073Player .v21085-top{cursor:grab}
@@ -30589,7 +30589,7 @@ html.v21087-hold [data-v21087]{touch-action:none}
 </style>
 
 <style id="v21088-style">
-/* ================= v2.10.100 ================= */
+/* ================= v2.10.101 ================= */
 /* 왼쪽 위 그림 */
 .v21088-av{width:var(--sz,60px)!important;height:var(--sz,60px)!important;font-size:calc(var(--sz,60px)*.42)!important;background-repeat:no-repeat;background-color:var(--accent-soft,#fde)}
 .v21088-av.has{background-color:transparent}
@@ -30620,7 +30620,7 @@ html .v21079-host .v21077-hp-name>small{margin-left:6px}
 </style>
 
 <style id="v21089-style">
-/* ================= v2.10.100 ================= */
+/* ================= v2.10.101 ================= */
 /* 편집 = 설정이라 버튼 하나만 */
 #app :is(.v252-actions,.v21077-acts,.v21086-cacts) [data-action="edit-card"]{display:none!important}
 
@@ -30718,7 +30718,7 @@ html.v21087-peek .v21062-drawer{left:50%!important;right:auto!important;transfor
 </style>
 
 <style id="v21090-style">
-/* ================= v2.10.100 폴라로이드 보드 다듬기: 모든 것은 나무 테두리 안쪽에 ================= */
+/* ================= v2.10.101 폴라로이드 보드 다듬기: 모든 것은 나무 테두리 안쪽에 ================= */
 html .v21079-host :is(.v21077-cork,.v21089-bd){
   --wood:var(--lay-p_wood,#B08358);
   box-sizing:border-box;border:16px solid var(--wood)!important;border-radius:22px!important;
@@ -30768,7 +30768,7 @@ html .v21079-host .v21089-bgrid .v21077-moved :is(.v131-recent-item,.v131-mini-i
 </style>
 
 <style id="v21091-style">
-/* v2.10.100 탭 이름 중복 글씨 빼기 */
+/* v2.10.101 탭 이름 중복 글씨 빼기 */
 .v21089-crumb,.v21086-crumb{display:none!important}
 /* 안쪽 목록이 손가락 스크롤을 붙잡지 않게: 휴대폰·테마 화면에서는 페이지와 함께 스크롤 */
 #app :is(.v125-list-panel .list,.v123-summary-log-list){overscroll-behavior:auto!important}
@@ -30779,7 +30779,7 @@ html .v21079-host :is(.v125-list-panel .list,.v123-summary-log-list){max-height:
 </style>
 
 <style id="v21092-style">
-/* ================= v2.10.100 ================= */
+/* ================= v2.10.101 ================= */
 /* 코르크보드 꼬마전구: 늘어진 전선 + 갓 달린 전구 + 은은한 반짝임 */
 html .v21079-host .v21077-lights{border:0!important;height:44px!important;top:6px!important;left:14px!important;right:14px!important;padding:0 10px;align-items:flex-start}
 html .v21079-host .v21077-lights::before{content:"";position:absolute;inset:0 0 auto 0;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M0 1.3 Q50 33 100 1.3' fill='none' stroke='%235A4330' stroke-width='1.1' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 1.3 Q50 33 100 1.3' fill='none' stroke='%23A88A6A' stroke-width='.6' stroke-dasharray='2 3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;pointer-events:none}
@@ -30820,7 +30820,7 @@ html .v21079-host.v21089-k-tape .v21077-cork-head>*:first-child{background:#fff!
 </style>
 
 <style id="v21093-style">
-/* ================= v2.10.100 다이어리 테마 ================= */
+/* ================= v2.10.101 다이어리 테마 ================= */
 /* 공통: 속지 = 가는 가로줄 + 분홍 여백선 + 스프링 */
 html .v21079-host.v21089-k-tape :is(.v21077-c-polaroid,.v21079-sheet){position:relative;background-color:#FFFEFA!important;background-image:linear-gradient(transparent 31px,rgba(140,170,200,.22) 31px,rgba(140,170,200,.22) 32px)!important;background-size:100% 32px!important;background-position:0 64px!important;border-radius:4px 16px 16px 4px!important;box-shadow:0 0 0 1px rgba(120,95,60,.10),0 16px 30px rgba(80,55,25,.10)!important;padding-left:64px!important}
 html .v21079-host.v21089-k-tape :is(.v21077-c-polaroid,.v21079-sheet)::before{content:"";position:absolute;left:-9px;top:22px;bottom:22px;width:30px;background:radial-gradient(ellipse 6px 4px at 9px 13px,#FFFEFA 0 99%,transparent) 0 0/30px 30px repeat-y,linear-gradient(90deg,transparent 4px,#BDB2A5 4px,#9C9083 7px,#D9D0C4 9px,transparent 10px) 0 0/30px 30px repeat-y;pointer-events:none;z-index:4;mask:linear-gradient(#000,#000)}
@@ -31427,7 +31427,7 @@ run();window.__v21099={mnav,menuFoot};
 </script>
 
 <style id="v21100-style">
-/* ===== v2.10.100 심플 테마 6종: 배치까지 바뀌는 구조 테마 =====
+/* ===== v2.10.101 심플 테마 6종: 배치까지 바뀌는 구조 테마 =====
    @glass/@night/@news/@retro/@brutal/html.v21099-s-terminal:not(#z1):not(#z2) body #app 은 빌드 때 강한 선택자로 바뀜 (예: html.v21099-s-glass … #app) */
 
 /* 공통: 넣은 조각 기본 */
@@ -31710,7 +31710,7 @@ html.v21099-s-retro:not(.v21099-mnav) body .v21073-player.p-side{bottom:48px!imp
 
 </style>
 <script id="v21100-js">
-/* v2.10.100 구조 테마: 화면마다 필요한 조각을 끼워 넣음 (render 될 때마다 다시) */
+/* v2.10.101 구조 테마: 화면마다 필요한 조각을 끼워 넣음 (render 될 때마다 다시) */
 (()=>{
 const H=document.documentElement;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -31839,6 +31839,329 @@ new MutationObserver(sch).observe(H,{attributes:true,attributeFilter:['class']})
 sch();window.__v21100={apply,runCmd};
 })();
 </script>
+
+<script id="v21101-widgets">
+/* =================== v2.10.101 대화 속 위젯(HTML·JSX)·사진 =================== */
+(function(){
+'use strict';
+const H=document.documentElement;
+const pub=()=>H.classList.contains('v21059-public');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=()=>{try{return getCard()}catch{return null}};
+const mkid=()=>{try{return uid('att')}catch{return 'att_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}};
+const shell=()=>document.querySelector('#app .z260-shell');
+const isOoc=()=>{const s=shell();return !!s&&!s.classList.contains('v168-reader-shell')};
+const say=(m,t='success')=>{try{toast(m,t)}catch{}};
+const save=c=>{try{touchCard(c)}catch{}};
+
+/* ---------- 종류 알아보기 ---------- */
+function guessKind(code,name=''){
+  const n=name.toLowerCase();
+  if(/\.(jsx|tsx)$/.test(n))return 'jsx';
+  if(/\.html?$/.test(n))return 'html';
+  const t=String(code||'');
+  if(/^\s*(<!doctype|<html|<head|<body)/i.test(t))return 'html';
+  if(/\bexport\s+default\b|\bimport\s+[\w{*][^;]*from\s+['"]react['"]|\buse(State|Effect|Memo|Ref)\s*\(|className=\{|=>\s*\(\s*</.test(t))return 'jsx';
+  return 'html';
+}
+const looksHtml=t=>/^\s*(<!doctype|<html|<style|<div|<section|<table|<body|<main|<article|<svg)/i.test(String(t||''))&&/<\/(div|section|table|body|html|main|article|svg|style)>/i.test(String(t||''));
+
+/* ---------- 위젯 실행 문서 ---------- */
+const HSCRIPT=`<script>(function(){var send=function(){try{var b=document.body;if(!b)return;var h=Math.ceil(b.getBoundingClientRect().height+parseFloat(getComputedStyle(b).marginTop||0)+parseFloat(getComputedStyle(b).marginBottom||0));var kids=b.children,m=0;for(var i=0;i<kids.length;i++){var r=kids[i].getBoundingClientRect();if(r.bottom>m)m=r.bottom}h=Math.max(h,Math.ceil(m+window.scrollY));parent.postMessage({v21101h:h},'*')}catch(e){}};addEventListener('load',send);try{var ro=new ResizeObserver(send);ro.observe(document.documentElement);if(document.body)ro.observe(document.body);else addEventListener('DOMContentLoaded',function(){ro.observe(document.body)})}catch(e){setInterval(send,800)}setTimeout(send,60);setTimeout(send,600);setTimeout(send,2000)})();<\/script>`;
+function htmlDoc(code){
+  let t=String(code||'');
+  const base=`<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;background:#fff;color:#222}body{font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}img,video{max-width:100%}</style>`;
+  if(/<html[\s>]/i.test(t)){
+    t=/<head[^>]*>/i.test(t)?t.replace(/<head[^>]*>/i,m=>m+base):t.replace(/<html[^>]*>/i,m=>m+'<head>'+base+'</head>');
+    return /<\/body>/i.test(t)?t.replace(/<\/body>/i,HSCRIPT+'</body>'):t+HSCRIPT;
+  }
+  return `<!doctype html><html><head>${base}<style>body{padding:12px}</style></head><body>${t}${HSCRIPT}</body></html>`;
+}
+function jsxDoc(code){
+  const src=JSON.stringify(String(code||'')).replace(/<\/script/gi,'<\\/script');
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://cdn.tailwindcss.com"><\/script>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"><\/script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"><\/script>
+<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"><\/script>
+<style>html,body{margin:0;background:#fff;color:#222;font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif}.v21101-err{font:13px/1.5 ui-monospace,monospace;color:#B3261E;background:#FDECEA;padding:10px 12px;border-radius:8px;white-space:pre-wrap;margin:0}</style></head>
+<body><div id="root"></div>
+<script>
+(function(){
+var SRC=${src};
+function fail(m){document.getElementById('root').innerHTML='<pre class="v21101-err"></pre>';document.querySelector('.v21101-err').textContent=m;}
+if(!window.React||!window.ReactDOM||!window.Babel){fail('JSX 위젯은 인터넷이 연결돼 있어야 보여요. (React·Babel을 불러오지 못했어요)');return;}
+var stubIcon=function(){return React.createElement('span',{style:{display:'inline-block',width:'1em',height:'1em',borderRadius:'3px',background:'currentColor',opacity:.35,verticalAlign:'-.12em'}})};
+var stubComp=function(p){return p&&p.children?React.createElement(React.Fragment,null,p.children):null};
+function mod(name){
+  if(name==='react')return Object.assign({default:React},React);
+  if(name==='react-dom'||name==='react-dom/client')return Object.assign({default:ReactDOM},ReactDOM);
+  var icon=/lucide|icons|heroicons|react-icons/.test(name);
+  return new Proxy({},{get:function(t,k){if(k==='__esModule')return true;return icon?stubIcon:stubComp}});
+}
+try{
+  var code=SRC,name=null,n=0;
+  code=code.replace(/^\\s*import\\s+(['"])[^'"]+\\1;?\\s*$/gm,'');
+  code=code.replace(/^\\s*import\\s+([\\s\\S]*?)\\s+from\\s+(['"])([^'"]+)\\2;?/gm,function(m,spec,q,from){
+    var v='__m'+(n++),out='var '+v+'=__mod('+JSON.stringify(from)+');';spec=spec.trim();
+    var ns=spec.match(/^\\*\\s+as\\s+(\\w+)$/);if(ns)return out+'var '+ns[1]+'='+v+';';
+    var def=spec.match(/^([\\w$]+)\\s*(,|$)/);if(def){out+='var '+def[1]+'=('+v+'.default||'+v+');';spec=spec.slice(def[0].length).trim();}
+    var nsb=spec.match(/^\\*\\s+as\\s+(\\w+)$/);if(nsb)return out+'var '+nsb[1]+'='+v+';';
+    var br=spec.match(/\\{([\\s\\S]*)\\}/);if(br){br[1].split(',').map(function(s){return s.trim()}).filter(Boolean).forEach(function(s){s=s.replace(/^type\\s+/,'');var p=s.split(/\\s+as\\s+/);out+='var '+(p[1]||p[0])+'='+v+'['+JSON.stringify(p[0])+'];';});}
+    return out;});
+  code=code.replace(/export\\s+default\\s+function\\s+([\\w$]+)/,function(m,k){name=k;return 'function '+k;});
+  code=code.replace(/export\\s+default\\s+class\\s+([\\w$]+)/,function(m,k){name=k;return 'class '+k;});
+  if(!name)code=code.replace(/export\\s+default\\s+([\\w$]+)\\s*;?\\s*$/m,function(m,k){name=k;return '';});
+  if(!name&&/export\\s+default\\s+/.test(code)){code=code.replace(/export\\s+default\\s+/,'var __Default=');name='__Default';}
+  code=code.replace(/^\\s*export\\s+(?=(const|let|var|function|class|async)\\b)/gm,'');
+  if(!name){var m1=code.match(/(?:function|const|let|var|class)\\s+(App)\\b/)||code.match(/(?:function|const|let|var|class)\\s+([A-Z][\\w$]*)\\s*(?:=|\\(|extends|\\{)/g);
+    if(m1){if(m1[1]==='App')name='App';else{var last=m1[m1.length-1].match(/(?:function|const|let|var|class)\\s+([A-Z][\\w$]*)/);name=last&&last[1];}}}
+  var out=Babel.transform(code,{presets:[['typescript',{isTSX:true,allExtensions:true}],'react'],filename:'widget.tsx'}).code;
+  var Comp=new Function('React','ReactDOM','__mod',out+'\\n;return '+(name?('typeof '+name+'!=="undefined"?'+name+':null'):'null')+';')(React,ReactDOM,mod);
+  if(!Comp){fail('보여줄 컴포넌트를 찾지 못했어요. export default 로 내보내 주세요.');return;}
+  var Boundary=class extends React.Component{constructor(p){super(p);this.state={e:null}}static getDerivedStateFromError(e){return {e:e}}render(){return this.state.e?React.createElement('pre',{className:'v21101-err'},String(this.state.e&&this.state.e.message||this.state.e)):this.props.children}};
+  (ReactDOM.createRoot?ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(Boundary,null,React.createElement(Comp))):ReactDOM.render(React.createElement(Boundary,null,React.createElement(Comp)),document.getElementById('root')));
+}catch(e){fail('위젯 코드 오류: '+(e&&e.message||e));}
+})();
+<\/script>${HSCRIPT}</body></html>`;
+}
+
+/* ---------- 첨부가 들어 있는 백업/OOC ---------- */
+function holders(c){return [...(c?.logBackups||[]).map(o=>({kind:'log',obj:o})),...(c?.oocEpisodes||[]).map(o=>({kind:'ooc',obj:o}))]}
+function findAtt(c,id){for(const h of holders(c)){const a=(h.obj.attachments||[]).find(x=>x.id===id);if(a)return {h,a}}return null}
+function holderOfBlock(c,blockId){
+  if(isOoc()){const o=(c?.oocEpisodes||[]).find(x=>x.id===ui.selectedOocId);if(o&&(o.blocks||[]).some(b=>b.id===blockId))return {kind:'ooc',obj:o}}
+  return holders(c).find(h=>(h.obj.blocks||[]).some(b=>b.id===blockId))||null}
+function currentHolder(c){
+  if(!c)return null;
+  if(isOoc()){const o=(c.oocEpisodes||[]).find(x=>x.id===ui.selectedOocId);return o?{kind:'ooc',obj:o}:null}
+  const l=(c.logBackups||[]).find(x=>x.id===ui.selectedLogId)||(c.logBackups||[])[0];return l?{kind:'log',obj:l}:null}
+/* 붙일 자리: 블록 id가 사라졌으면 저장해 둔 순번으로 */
+function anchorId(h,a){
+  const bl=h.obj.blocks||[];if(!bl.length)return null;
+  if(a.blockId&&bl.some(b=>b.id===a.blockId))return a.blockId;
+  if(Number.isInteger(a.afterIndex))return bl[Math.max(0,Math.min(bl.length-1,a.afterIndex))]?.id||null;
+  return bl[bl.length-1].id}
+
+/* ---------- 화면에 그리기 ---------- */
+function attHtml(a){
+  const tools=pub()?'':`<span class="tools"><button type="button" data-v21101="edit" data-id="${esc(a.id)}" title="고치기">✎</button><button type="button" data-v21101="del" data-id="${esc(a.id)}" title="지우기">🗑</button></span>`;
+  const label=a.kind==='image'?'사진':a.kind==='jsx'?'위젯 · JSX':'위젯 · HTML';
+  const head=`<div class="v21101-head"><span class="kind">${label}${a.title?` · ${esc(a.title)}`:''}</span>${tools}</div>`;
+  if(a.kind==='image')return head+`<button type="button" class="v21101-img" data-v21101="zoom" data-id="${esc(a.id)}"><img src="${esc(a.src)}" alt="${esc(a.title||'사진')}" loading="lazy"></button>`;
+  return head+`<div class="v21101-frame"><iframe sandbox="allow-scripts allow-forms allow-popups" loading="lazy" referrerpolicy="no-referrer" title="${esc(a.title||'위젯')}" data-v21101-frame="${esc(a.id)}" style="height:${Math.max(60,Math.min(4000,a.height||180))}px"></iframe></div>`;
+}
+function mount(el,a){
+  el.className='v21101-att v21101-k-'+a.kind;el.dataset.v21101Att=a.id;el.dataset.v21101Ver=String(a.rev||0);el.innerHTML=attHtml(a);
+  const f=el.querySelector('iframe');if(f)f.srcdoc=a.kind==='jsx'?jsxDoc(a.code):htmlDoc(a.code);
+}
+function paint(){
+  const s=shell();if(!s)return;const c=card();if(!c)return;
+  const main=s.querySelector('main')||s;const seen=new Set();
+  for(const h of holders(c)){
+    for(const a of h.obj.attachments||[]){
+      seen.add(a.id);
+      const aid=anchorId(h,a);
+      let el=s.querySelector(`[data-v21101-att="${CSS.escape(a.id)}"]`);
+      if(el&&el.dataset.v21101Ver!==String(a.rev||0)){el.remove();el=null}
+      if(el)continue;
+      let after=null;
+      if(aid){const part=s.querySelector(`.z260-part[data-z260-block="${CSS.escape(aid)}"]`);if(!part)continue;after=part.closest('.z260-run')||part}
+      else{const cur=currentHolder(c);if(!cur||cur.obj!==h.obj)continue}
+      el=document.createElement('div');mount(el,a);
+      if(after){/* 같은 자리의 앞선 첨부 뒤로 */let at=after;while(at.nextElementSibling&&at.nextElementSibling.classList?.contains('v21101-att'))at=at.nextElementSibling;at.after(el)}
+      else{const firstAtt=[...main.querySelectorAll(':scope>.v21101-att')].pop();if(firstAtt)firstAtt.after(el);else main.prepend(el)}
+    }
+  }
+  s.querySelectorAll('[data-v21101-att]').forEach(el=>{if(!seen.has(el.dataset.v21101Att))el.remove()});
+  addHeadBtn();
+}
+/* 위젯 높이 맞추기 */
+addEventListener('message',e=>{const h=e.data&&e.data.v21101h;if(!h)return;
+  document.querySelectorAll('iframe[data-v21101-frame]').forEach(f=>{if(f.contentWindow===e.source){const v=Math.max(40,Math.min(4000,Math.ceil(h)));if(Math.abs((parseInt(f.style.height)||0)-v)>2){f.style.height=v+'px';const c=card();const r=c&&findAtt(c,f.dataset.v21101Frame);if(r&&r.a.height!==v){r.a.height=v}}}})});
+
+/* ---------- 머리줄 ＋ 버튼 (맨 끝에 넣기) ---------- */
+function addHeadBtn(){
+  if(pub())return;const hd=document.querySelector('#app .z260-shell header.v168-reader-header,#app .z260-shell header.z260-header');if(!hd||hd.querySelector('.v21101-add'))return;
+  const b=document.createElement('button');b.type='button';b.className='v21101-add';b.dataset.v21101='add-end';b.title='위젯·사진 넣기';b.setAttribute('aria-label','위젯·사진 넣기');b.textContent='＋';
+  const menu=hd.querySelector('.v21096-menu');menu?menu.before(b):hd.appendChild(b)}
+
+/* ---------- 넣기 창 ---------- */
+let pend=[];let target=null;
+function pendList(){return pend.map((p,i)=>`<span class="v21101-chip">${p.kind==='image'?`<img src="${esc(p.src)}" alt="">`:`<b>${p.kind==='jsx'?'JSX':'HTML'}</b>`}<em>${esc(p.title||(p.kind==='image'?'사진':'코드'))}</em><button type="button" data-v21101="unpend" data-i="${i}" aria-label="빼기">✕</button></span>`).join('')}
+function pickerHtml(note){return `<div class="v21101-pick">
+  ${note?`<p class="v21101-note">${note}</p>`:''}
+  <label class="v21101-drop" data-v21101-drop><input type="file" multiple accept="image/*,.html,.htm,.jsx,.tsx,.js,.txt" data-v21101-file hidden><b>사진·HTML·JSX 파일 고르기</b><small>여기로 끌어다 놓거나, 아래 칸에 사진을 붙여넣어도 돼요</small></label>
+  <div class="v21101-code"><div class="row"><label>코드 붙여넣기</label><select data-v21101-kind class="select"><option value="auto">자동</option><option value="html">HTML</option><option value="jsx">JSX (React)</option></select></div>
+  <textarea class="textarea" data-v21101-code placeholder="HTML 또는 JSX 코드를 붙여넣으세요. 제타 OOC 결과가 HTML이면 그대로 넣으면 돼요."></textarea>
+  <div class="row"><input class="input" data-v21101-title placeholder="이름 (선택)"><button type="button" class="btn" data-v21101="addcode">코드 추가</button></div></div>
+  <div class="v21101-pend" data-v21101-pend>${pendList()}</div></div>`}
+function refreshPend(){document.querySelectorAll('[data-v21101-pend]').forEach(x=>x.innerHTML=pendList())}
+async function takeFiles(files){
+  for(const f of files){
+    try{
+      if(/^image\//.test(f.type)){const src=await resizeImageToDataUrl(f,1600,1600);pend.push({kind:'image',src,title:f.name.replace(/\.[^.]+$/,'')})}
+      else{const code=await f.text();pend.push({kind:guessKind(code,f.name),code,title:f.name.replace(/\.[^.]+$/,'')})}
+    }catch{say(`${f.name} 을(를) 읽지 못했어요.`,'error')}
+  }
+  refreshPend()}
+function takeCode(scope){
+  const ta=scope.querySelector('[data-v21101-code]');const code=ta?.value||'';if(!code.trim())return false;
+  const sel=scope.querySelector('[data-v21101-kind]')?.value||'auto';const title=scope.querySelector('[data-v21101-title]')?.value.trim()||'';
+  pend.push({kind:sel==='auto'?guessKind(code):sel,code,title});ta.value='';const t=scope.querySelector('[data-v21101-title]');if(t)t.value='';refreshPend();return true}
+function openAdd(tg){
+  target=tg;pend=[];
+  const note=tg.blockId?'고른 말풍선·지문 바로 아래에 들어가요.':'이 대화의 맨 끝에 들어가요.';
+  openModal({title:'위젯·사진 넣기',body:pickerHtml(note),footer:`<button class="btn" data-action="close-modal">취소</button><button class="btn primary" data-v21101="commit">넣기</button>`});
+}
+function commitTo(h,items,blockId){
+  const bl=h.obj.blocks||[];h.obj.attachments=Array.isArray(h.obj.attachments)?h.obj.attachments:[];
+  const bid=blockId||(bl.length?bl[bl.length-1].id:null);const idx=bid?bl.findIndex(b=>b.id===bid):-1;
+  for(const p of items)h.obj.attachments.push({id:mkid(),kind:p.kind,title:p.title||'',...(p.kind==='image'?{src:p.src}:{code:p.code}),blockId:bid,afterIndex:idx>=0?idx:null,rev:0,createdAt:new Date().toISOString()});
+}
+function doCommit(){
+  const scope=document.querySelector('#modalRoot');if(scope)takeCode(scope);
+  if(!pend.length){say('넣을 사진이나 코드를 골라 주세요.','error');return}
+  const c=card();if(!c||!target)return;
+  const h=target.blockId?holderOfBlock(c,target.blockId):currentHolder(c);if(!h){say('넣을 대화를 찾지 못했어요.','error');return}
+  commitTo(h,pend,target.blockId);save(c);const n=pend.length;pend=[];target=null;
+  try{closeModal()}catch{}paint();say(`${n}개를 넣었어요.`)}
+
+/* ---------- 고치기 ---------- */
+let editing=null;
+function openEdit(id){
+  const c=card();const r=c&&findAtt(c,id);if(!r)return;editing=id;const a=r.a;
+  const body=a.kind==='image'
+   ?`<div class="v21101-pick"><img src="${esc(a.src)}" alt="" style="max-width:100%;max-height:300px;border-radius:10px;display:block;margin:0 auto 10px"><div class="row"><input class="input" data-v21101-etitle value="${esc(a.title||'')}" placeholder="이름 (선택)"></div><label class="v21101-drop"><input type="file" accept="image/*" data-v21101-efile hidden><b>다른 사진으로 바꾸기</b></label></div>`
+   :`<div class="v21101-pick"><div class="v21101-code"><div class="row"><input class="input" data-v21101-etitle value="${esc(a.title||'')}" placeholder="이름 (선택)"><select data-v21101-ekind class="select"><option value="html" ${a.kind==='html'?'selected':''}>HTML</option><option value="jsx" ${a.kind==='jsx'?'selected':''}>JSX (React)</option></select></div><textarea class="textarea tall" data-v21101-ecode spellcheck="false">${esc(a.code||'')}</textarea></div></div>`;
+  openModal({title:a.kind==='image'?'사진 고치기':'위젯 고치기',body,footer:`<button class="btn" data-action="close-modal">취소</button><button class="btn primary" data-v21101="esave">저장</button>`,large:a.kind!=='image'});
+}
+async function saveEdit(){
+  const c=card();const r=c&&findAtt(c,editing);if(!r)return;const a=r.a;const m=document.querySelector('#modalRoot');
+  a.title=m.querySelector('[data-v21101-etitle]')?.value.trim()||'';
+  if(a.kind==='image'){const f=m.querySelector('[data-v21101-efile]')?.files?.[0];if(f){try{a.src=await resizeImageToDataUrl(f,1600,1600)}catch{}}}
+  else{a.code=m.querySelector('[data-v21101-ecode]')?.value||'';a.kind=m.querySelector('[data-v21101-ekind]')?.value||a.kind;a.height=null}
+  a.rev=(a.rev||0)+1;save(c);editing=null;try{closeModal()}catch{}paint();say('고쳤어요.')}
+function del(id){
+  const c=card();const r=c&&findAtt(c,id);if(!r)return;
+  if(!confirm('이 '+(r.a.kind==='image'?'사진':'위젯')+'을 지울까요?'))return;
+  r.h.obj.attachments=r.h.obj.attachments.filter(x=>x!==r.a);save(c);paint();say('지웠어요.')}
+
+/* ---------- 사진 크게 보기 ---------- */
+function zoom(id){const c=card();const r=c&&findAtt(c,id);if(!r)return;
+  const z=document.createElement('div');z.className='v21101-zoom';z.innerHTML=`<img src="${esc(r.a.src)}" alt="">`;z.addEventListener('click',()=>z.remove());document.body.appendChild(z)}
+
+/* ---------- 말풍선 눌렀을 때 뜨는 작은 메뉴에 「＋ 위젯·사진」 ---------- */
+addEventListener('click',e=>{
+  if(pub())return;const s=shell();if(!s||!s.contains(e.target))return;
+  const part=e.target.closest('.z260-speaker .z260-bubble,.z260-run.z260-narration');if(!part)return;
+  setTimeout(()=>{const p=document.querySelector('.v21096-pill');if(!p||p.querySelector('[data-v21101=add-here]'))return;
+    const run=part.closest('.z260-run')||part;const ids=[...run.querySelectorAll('.z260-part[data-z260-block]')].map(x=>x.dataset.z260Block);if(!ids.length)return;
+    const b=document.createElement('button');b.type='button';b.dataset.v21101='add-here';b.dataset.block=ids[ids.length-1];b.textContent='＋ 위젯·사진';p.appendChild(b);
+    const r=p.getBoundingClientRect();if(r.right>innerWidth-8)p.style.left=Math.max(8,innerWidth-r.width-8)+'px'},0);
+},true);
+
+/* ---------- 새 대화 백업 · 새 OOC 창에 첨부 칸 ---------- */
+let modalKind='';
+function injectModal(){
+  const m=document.getElementById('modalRoot');if(!m)return;
+  const logRaw=m.querySelector('#newLogRaw'),oocRaw=m.querySelector('#newOocRaw');
+  const ta=logRaw||oocRaw;if(!ta||m.querySelector('.v21101-modal-att'))return;
+  modalKind=logRaw?'log':'ooc';pend=[];
+  const box=document.createElement('div');box.className='field full v21101-modal-att';
+  box.innerHTML=`<label>사진 · 위젯(HTML·JSX) <small>선택</small></label>`+pickerHtml(logRaw?'채팅 원문 없이 사진·HTML만 넣어도 백업을 만들 수 있어요. 들어간 것은 대화 맨 끝에 붙어요.':'OOC 결과가 HTML이면 위 「제타 출력 원문」에 붙여넣어도 자동으로 위젯이 돼요.');
+  (ta.closest('.field')||ta).after(box)}
+new MutationObserver(injectModal).observe(document.getElementById('modalRoot')||document.body,{childList:true,subtree:true});
+/* 저장 버튼 누를 때 같이 담기 */
+addEventListener('click',e=>{
+  const b=e.target.closest('[data-action="save-log-modal"],[data-action="v138-save-log"],[data-action="save-new-ooc"]');if(!b)return;
+  const m=document.getElementById('modalRoot');const box=m?.querySelector('.v21101-modal-att');if(!box)return;
+  takeCode(box);
+  if(b.dataset.action==='save-new-ooc'){const raw=m.querySelector('#newOocRaw');if(raw&&looksHtml(raw.value)){pend.push({kind:'html',code:raw.value,title:'OOC 결과'});raw.value=''}}
+  const items=pend.slice();if(!items.length)return;
+  const c=card();if(!c)return;
+  /* 원문 없이 사진·위젯만 있는 새 대화 백업 */
+  if(b.dataset.action!=='save-new-ooc'&&!b.dataset.id){const raw=m.querySelector('#newLogRaw');const title=m.querySelector('#logTitle')?.value.trim();
+    if(raw&&!raw.value.trim()){e.preventDefault();e.stopPropagation();
+      if(!title){say('백업 제목을 입력하세요.','error');return}
+      const log={id:uid('log'),title,raw:'',blocks:[],bookmarks:[],manualCuts:[],conversationGroups:[],aiHistory:[],createdAt:nowIso(),updatedAt:nowIso(),backupDate:m.querySelector('#logBackupDate')?.value||'',memo:m.querySelector('#logMemo')?.value||'',sources:[],attachments:[]};
+      c.logBackups.push(log);commitTo({kind:'log',obj:log},items,null);ui.selectedLogId=log.id;pend=[];save(c);try{closeModal()}catch{}try{render()}catch{}say('사진·위젯 백업을 만들었어요.');return}}
+  /* 평소 저장이 끝난 뒤 새로 만든 것에 붙이기 */
+  const before=new Set([...(c.logBackups||[]),...(c.oocEpisodes||[])].map(x=>x.id));
+  setTimeout(()=>{const cc=card();if(!cc)return;
+    const fresh=[...(cc.logBackups||[]).map(o=>({kind:'log',obj:o})),...(cc.oocEpisodes||[]).map(o=>({kind:'ooc',obj:o}))].filter(h=>!before.has(h.obj.id));
+    const h=fresh[0]||(b.dataset.id?{kind:'log',obj:(cc.logBackups||[]).find(x=>x.id===b.dataset.id)}:null);if(!h||!h.obj)return;
+    commitTo(h,items,null);pend=[];save(cc);try{render()}catch{}},60);
+},true);
+
+/* ---------- 버튼들 ---------- */
+addEventListener('click',e=>{
+  const b=e.target.closest('[data-v21101]');if(!b)return;const a=b.dataset.v21101;
+  if(a==='zoom'){e.preventDefault();zoom(b.dataset.id);return}
+  if(pub())return;
+  if(a==='add-here'){e.preventDefault();e.stopPropagation();document.querySelector('.v21096-pill')?.remove();openAdd({blockId:b.dataset.block});return}
+  if(a==='add-end'){e.preventDefault();e.stopPropagation();openAdd({blockId:null});return}
+  if(a==='addcode'){e.preventDefault();const sc=b.closest('.v21101-pick');if(sc&&!takeCode(sc))say('코드를 붙여넣어 주세요.','error');return}
+  if(a==='unpend'){e.preventDefault();pend.splice(+b.dataset.i,1);refreshPend();return}
+  if(a==='commit'){e.preventDefault();doCommit();return}
+  if(a==='edit'){e.preventDefault();openEdit(b.dataset.id);return}
+  if(a==='esave'){e.preventDefault();saveEdit();return}
+  if(a==='del'){e.preventDefault();del(b.dataset.id);return}
+},true);
+addEventListener('change',e=>{const f=e.target.closest?.('[data-v21101-file]');if(f&&f.files?.length){takeFiles([...f.files]);f.value=''}},true);
+addEventListener('dragover',e=>{if(e.target.closest?.('[data-v21101-drop]')){e.preventDefault();e.target.closest('[data-v21101-drop]').classList.add('on')}},true);
+addEventListener('dragleave',e=>{e.target.closest?.('[data-v21101-drop]')?.classList.remove('on')},true);
+addEventListener('drop',e=>{const d=e.target.closest?.('[data-v21101-drop]');if(!d)return;e.preventDefault();d.classList.remove('on');if(e.dataTransfer?.files?.length)takeFiles([...e.dataTransfer.files])},true);
+addEventListener('paste',e=>{const sc=e.target.closest?.('.v21101-pick');if(!sc)return;const imgs=[...(e.clipboardData?.files||[])].filter(f=>/^image\//.test(f.type));if(imgs.length){e.preventDefault();takeFiles(imgs)}},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.v21101-zoom')?.remove()});
+
+/* ---------- 실행 ---------- */
+let q=0;const sch=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{paint()}catch(err){console.warn('v21101',err)}})};
+const app=document.getElementById('app');if(app)new MutationObserver(sch).observe(app,{childList:true,subtree:true});
+sch();
+window.__v21101={paint,guessKind,htmlDoc,jsxDoc,commitTo,openAdd};
+})();
+</script>
+<style id="v21101-style">
+/* 대화 속 위젯·사진 */
+.v21101-att{margin:10px 0 14px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.v21101-head{display:flex;align-items:center;gap:6px;padding:6px 8px 6px 12px;font:600 11.5px/1.2 Pretendard,system-ui,sans-serif;color:#8E8C96}
+.v21101-head .kind{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v21101-head .tools{display:flex;gap:2px}
+.v21101-head .tools button{width:28px;height:26px;border:0;border-radius:7px;background:transparent;color:#B9B7C2;cursor:pointer;font-size:13px}
+.v21101-head .tools button:hover{background:rgba(255,255,255,.1)}
+.v21101-frame{background:#fff}
+.v21101-frame iframe{display:block;width:100%;border:0;background:transparent;transition:height .15s}
+.v21101-img{display:block;width:100%;padding:0;border:0;background:#000;cursor:zoom-in}
+.v21101-img img{display:block;width:100%;height:auto;max-height:640px;object-fit:contain}
+.v21101-zoom{position:fixed;inset:0;z-index:40000;background:rgba(0,0,0,.88);display:grid;place-items:center;cursor:zoom-out;padding:16px}
+.v21101-zoom img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.v21101-add{width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer;margin-left:auto}
+.v21101-add+.v21096-menu{margin-left:2px!important}
+.v21101-add:hover{background:rgba(255,255,255,.08)}
+.z260-shell main:has(>.v21101-att):not(:has(.z260-run,.z260-part))>.z260-system{display:none}
+/* 넣기 창 */
+.v21101-pick{display:flex;flex-direction:column;gap:10px}
+.v21101-note{margin:0;font-size:13px;color:var(--text-soft,#777)}
+.v21101-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:16px;border:1.5px dashed color-mix(in srgb,var(--accent,#E58A95) 55%,transparent);border-radius:14px;cursor:pointer;text-align:center;background:color-mix(in srgb,var(--accent,#E58A95) 6%,transparent)}
+.v21101-drop.on{background:color-mix(in srgb,var(--accent,#E58A95) 18%,transparent)}
+.v21101-drop b{font-size:14px}.v21101-drop small{font-size:12px;color:var(--text-soft,#777)}
+.v21101-code{display:flex;flex-direction:column;gap:6px}
+.v21101-code .row,.v21101-pick>.row{display:flex;gap:8px;align-items:center}
+.v21101-code .row label{flex:1;font-size:13px;font-weight:700}
+.v21101-code .row .input{flex:1;min-width:0}
+.v21101-code .row .select{width:auto}
+.v21101-code textarea{min-height:120px;font-family:ui-monospace,'D2Coding',Consolas,monospace;font-size:12.5px}
+.v21101-code textarea.tall{min-height:340px}
+.v21101-pend{display:flex;flex-wrap:wrap;gap:6px}
+.v21101-pend:empty{display:none}
+.v21101-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 4px;border-radius:10px;background:var(--panel-soft,#f4f1ee);border:1px solid var(--border,#e6e0da);font-size:12px;max-width:100%}
+.v21101-chip img{width:34px;height:34px;object-fit:cover;border-radius:7px}
+.v21101-chip b{display:grid;place-items:center;min-width:34px;height:34px;border-radius:7px;background:color-mix(in srgb,var(--accent,#E58A95) 22%,#fff);font-size:11px}
+.v21101-chip em{font-style:normal;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v21101-chip button{border:0;background:transparent;cursor:pointer;color:var(--text-soft,#888);font-size:12px}
+.v21101-modal-att>label small{font-weight:400;color:var(--text-soft,#888);margin-left:4px}
+</style>
 
 </body>
 </html>
