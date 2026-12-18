@@ -1253,6 +1253,23 @@ body.shelf-on{overflow:auto!important;height:auto!important;display:block!import
  .sh-bar h2,.bj-t{flex:1 1 100%!important}.rg-r h2{white-space:normal} .sh-search{flex:1 1 100%;order:3;width:auto!important;max-width:100%;min-width:0}.sh-bar>*{min-width:0}#shelf[data-k=ring] .sh-grid,#shelf[data-k=bujo] .sh-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 34px!important;padding:0 10px!important}#shelf .sh-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 14px!important;padding:0!important}
 }
 `;document.head.appendChild(st)})();
+// ---------- 따로 열었을 때(시안 페이지): 첫 화면 = 카드 보관함, 카드를 누르면 그 카드의 책·미니홈피 ----------
+const SH_KIND=typeof MODE!=='undefined'?(MODE==='bujo'?'bujo':'ring'):'hompy';
+const SH_ALONE=window.parent===window;
+const SH_SAMPLE=(()=>{const N=[['에레나 & 카이런','D+716',30,'12.18',{s:'heart',sp:'tr'}],['괴담밸리의 여름','D+412',18,'12.15',{}],['부집사의 하루','D+201',36,'12.18',{s:'star',sp:'tl'}],['남장까지 했는데 부집사라고요?! 외전 모음집 두 번째 이야기','D+98',22,'12.17',{lab:'kraft'}],['새벽 편지','D+33',4,'12.03',{img:'none',lab:'none',s:'moon',sp:'c'}],['마법 아카데미 에르베니아','D+150',11,'11.27',{}],['도쿄 여행 롤플','D+12',3,'11.18',{s:'cherry',sp:'br'}],['공작가의 겨울','D+300',27,'10.30',{lab:'black',f:'serif'}],['괴담밸리 외전 — 장마','D+40',9,'11.12',{}],['첫 만남 다시 보기','D+716',6,'10.21',{s:'bow',sp:'tr'}]];
+  return {name:'슬기의 추억보관함',line:'캐릭터들이랑 쌓은 이야기를 한 장씩 모아 두는 곳.',mood:'설렘',photo:'',owner:true,
+    cards:N.map(([name,dday,logs,updated,deco],i)=>({id:'s'+i,name,desc:'',photo:'',cover:'',dday,logs,ooc:Math.round(logs/2),pics:logs*2,updated,opened:updated,fav:i===0,folder:['연재 중','완결','괴담밸리'][i%3],deco})),recent:['s0','s2','s3']}})();
+function shOpenAlone(id){const c=SH_SAMPLE.cards.find(x=>x.id===id);if(!c)return;
+  try{if(typeof CARDINFO!=='undefined'){CARDINFO.name=c.name;CARDINFO.dday=c.dday}}catch(e){}
+  try{if(typeof CI!=='undefined'){CI.name=c.name}}catch(e){}
+  shelfHide();try{apply()}catch(e){}scrollTo(0,0)}
+function shGoHome(){if(SH_ALONE)shelfShow(SH_SAMPLE,SH_KIND);else parent.postMessage({v116:'nav',view:'home'},'*')}
+if(SH_ALONE){document.addEventListener('click',e=>{const c=e.target.closest('#shelf [data-appcard]');if(c){e.preventDefault();e.stopPropagation();shOpenAlone(c.dataset.appcard);return}
+  if(e.target.closest('#shelf [data-appnew],#shelf [data-appnav],#shelf [data-appdeco]')){e.preventDefault();e.stopPropagation()}},true)}
+(()=>{const b=document.createElement('button');b.type='button';b.id='shBack';b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>카드 보관함';b.onclick=shGoHome;
+  const st=document.createElement('style');st.textContent=`#shBack{position:fixed;left:62px;top:12px;z-index:30;height:38px;padding:0 14px 0 10px;border-radius:19px;border:0;background:rgba(255,255,255,.92);color:#3A2F2B;font:600 12.5px 'IBM Plex Sans KR',system-ui,sans-serif;display:inline-flex;align-items:center;gap:4px;box-shadow:0 3px 10px rgba(0,0,0,.18);cursor:pointer}body.sm-right #shBack,body.smp-tr #shBack{left:12px}body.embedded #shBack{display:none}@media (max-width:760px){#shBack{top:10px;height:34px}}`;
+  const go=()=>{document.head.appendChild(st);document.body.appendChild(b)};if(document.body)go();else addEventListener('DOMContentLoaded',go)})();
+if(SH_ALONE)setTimeout(()=>{try{shelfShow(SH_SAMPLE,SH_KIND)}catch(e){console.error(e)}},0);
 // ---------- 앱 안에서: 실제 카드 데이터로 채우기 ----------
 const EMBED=window.parent!==window;let CID='';
 if(EMBED)document.body.classList.add('embedded');
