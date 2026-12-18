@@ -1,0 +1,17 @@
+# Render 블루프린트 — 추억보관함 갠홈
+# 무료 웹 서비스는 껐다 켜질 때 파일이 지워져요. 그래서 글·사진은 DATABASE_URL(무료 Postgres: Neon·Supabase 등)에 저장해요.
+# 유료 디스크를 붙일 거면 DATABASE_URL 대신 DATA_DIR=/var/data 로 바꾸고 disk 항목의 주석을 풀어요.
+services:
+  - type: web
+    name: memory-archive
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+    # disk:
+    #   name: data
+    #   mountPath: /var/data
+    #   sizeGB: 1

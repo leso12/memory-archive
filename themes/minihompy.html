@@ -749,6 +749,27 @@ aud.addEventListener('ended',nextTrack);aud.addEventListener('pause',()=>{if(cfg
 function miniUI(){const t=cfg.tracks[cfg.cur];$('#mtitle').textContent=t?t.title:'BGM 없음';$('#mplay').textContent=playing?'❚❚':'▶';$('#mplay').setAttribute('aria-label',playing?'일시 정지':'재생');$('#mini').classList.toggle('playing',playing);if(D.classList.contains('open')&&dtab==='music')drawer()}
 $('#mplay').onclick=()=>{if(!cfg.tracks.length){dtab='music';D.classList.add('open');drawer();return}toggle()};
 $('#mnext').onclick=nextTrack;
+// ---------- 첫 화면·카드 홈 문구 (전부 고치기·지우기 가능) ----------
+// {name} 보관함 이름 · {n} 카드 수 · {date} 오늘 날짜 · {wd} 요일 · {yy} 올해 두 자리 · {ym} 올해.이번 달 · {folder} 지금 고른 폴더
+const HT_DEFS={
+ ring:[['eye','맨 위 날짜 줄','DATE · {date} · {wd}'],['title','큰 제목','My Planners'],['sub','제목 아래 줄','{name} · 플래너 {n}권'],['note','이어 쓰기 메모 머리말','이어 쓰기'],
+   ['div','폴더 칸 제목','Dividers'],['divsub','폴더 칸 작은 글','폴더'],['all','전체 폴더 이름','전체'],['fav','즐겨찾기 폴더 이름','즐겨찾기'],['cal','달력 오른쪽 글','오늘'],
+   ['ask','오른쪽 쪽 제목','어느 플래너를 펼칠까?'],['askf','제목 옆 폴더 표시','· {folder}'],['search','검색칸 안내','찾기'],['new','새 카드 버튼','새 플래너'],['meta','플래너 아래 작은 글','대화 {logs} · {updated}'],['empty','카드가 없을 때','아직 카드가 없어요.']],
+ bujo:[['eye','맨 위 작은 줄','VOL. {yy} — {name}'],['title','큰 제목','Index'],['k1','기호 풀이 •','카드'],['k2','기호 풀이 →','이어 읽기'],['k3','기호 풀이 ○','즐겨찾기'],['k4','기호 풀이 –','메모'],
+   ['log','최근 기록 제목','Daily log'],['logEmpty','최근 기록이 없을 때','아직 연 노트가 없어요'],['col','폴더 칸 제목','Collections'],['all','전체 폴더 이름','전체'],['fav','즐겨찾기 폴더 이름','즐겨찾기'],
+   ['eye2','오른쪽 위 작은 줄','FUTURE LOG · {ym}'],['head','오른쪽 제목','노트 {n}권'],['headf','제목 옆 폴더 표시','· {folder}'],['search','검색칸 안내','찾기'],['new','새 카드 버튼','새 노트'],['label','노트 번호 라벨','NO. {no}'],['empty','카드가 없을 때','아직 카드가 없어요.']],
+ hompy:[['today','TODAY 글자','TODAY'],['total','TOTAL 글자','TOTAL'],['title','틀 맨 위 제목','{name}'],['url','오른쪽 위 주소','memory.archive'],['mood','기분 머리말','TODAY IS...'],['moodv','기분','설렘'],
+   ['line','소개 글','캐릭터들이랑 쌓은 이야기를 한 장씩 모아 두는 곳.'],['cnt','소개 아래 작은 글','카드 {n}장'],['wave','파도타기 제목','일촌 파도타기'],['wavePh','파도타기 안내','카드로 가기 ▾'],
+   ['news','새 소식 제목','Updated news'],['st1','숫자 칸: 카드','카드'],['st2','숫자 칸: 대화','대화'],['st3','숫자 칸: OOC','OOC'],['st4','숫자 칸: 사진','사진'],
+   ['album','카드 목록 제목','사진첩 · 카드 보관함'],['all','전체 폴더 이름','전체'],['fav','즐겨찾기 폴더 이름','즐겨찾기'],['search','검색칸 안내','카드 검색'],['new','새 카드 버튼','새 카드'],
+   ['tab1','오른쪽 탭 1','홈'],['tab2','오른쪽 탭 2','최근 열람'],['tab3','오른쪽 탭 3','백업·복원'],['tab4','오른쪽 탭 4','앱 설정'],['empty','카드가 없을 때','아직 카드가 없어요.']],
+ list:[['eye','맨 위 작은 줄 (기본형)','{name}'],['title','큰 제목','카드 보관함'],['line2','제목 아래 줄 (프로필형)','오늘도 한 장씩 기록 중'],['search','검색칸 안내','카드 이름·설명·폴더 검색'],['new','새 카드 버튼','＋ 새 카드'],
+   ['cont','이어 읽기 머리말','이어 읽기'],['contBtn','이어 읽기 버튼','▶ 이어 읽기'],['open','카드 열기 버튼','카드 열기'],['all','전체 폴더 이름','전체'],
+   ['back','카드 안: 돌아가기','← 카드 보관함'],['recent','카드 홈: 최근 기록 제목','최근 기록'],['more','카드 홈: 전체 보기','전체 보기 →'],['gal','카드 홈: 갤러리 제목','갤러리'],['memo','카드 홈: 메모 제목','최근 메모'],
+   ['cast','카드 홈: 등장인물 제목','등장인물'],['logs','카드 홈: 대화 백업 제목','대화 백업'],['ooc','카드 홈: OOC 제목','OOC 에피소드'],['newlog','카드 홈: 새 백업 버튼','＋ 새 백업'],['newmemo','카드 홈: 메모 쓰기 버튼','＋ 메모 쓰기'],['settings','카드 홈: 카드 설정 버튼','카드 설정']]};
+function htFill(s,v){return String(s).replace(/\{(\w+)\}/g,(m,k)=>v&&v[k]!=null?v[k]:'')}
+// 문구 하나: 고친 글이 있으면 그것, null이면 지운 것(빈 문자열), 없으면 기본값
+function htGet(kind,key,txt,vars){const d=(HT_DEFS[kind]||[]).find(x=>x[0]===key);const o=txt||{};const s=Object.prototype.hasOwnProperty.call(o,key)?o[key]:(d?d[2]:'');return s==null?'':htFill(s,vars)}
 // ---------- 카드 꾸미기 스티커 (첫 화면 다이어리·노트·사진첩·카드 목록에 붙임) ----------
 const SHSTK={
  heart:'<path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z" fill="#E86F94" stroke="#fff" stroke-width="1.5"/>',
@@ -784,64 +805,93 @@ function shFolders(cards){const fm={};cards.forEach(c=>{if(c.folder)fm[c.folder]
 const shLab=d=>' lab-'+(d.lab||'paper')+' f-'+(d.f||'hand');
 const shName=(c,d)=>shEsc(d.t||c.name);
 const shPic=(c,d,i,pal)=>d.img==='none'?'':shImg(d.img==='cover'?(c.cover||c.photo):d.img==='photo'?(c.photo||c.cover):(c.photo||c.cover),i,pal);
-const shEdit=c=>SHELF.h&&SHELF.h.owner!==false?`<button type="button" class="sh-ed" data-appdeco="${shEsc(c.id)}" aria-label="${shEsc(c.name)} 꾸미기" title="꾸미기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg></button>`:'';
+const shEdit=c=>SHELF.h&&SHELF.h.owner!==false&&window.parent!==window&&!SHELF.edit?`<button type="button" class="sh-ed" data-appdeco="${shEsc(c.id)}" aria-label="${shEsc(c.name)} 꾸미기" title="꾸미기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg></button>`:'';
 const ITEM={
  ring:(c,i)=>{const d=c.deco||{};return `<div class="sh-cell"><a class="sh-it rg-pl" href="#" data-appcard="${shEsc(c.id)}" style="--cv:${d.c||['var(--cover)','#8FA383','#6F7F9E','#C49A5E'][i%4]};${d.r?`--rc:${d.r};`:''}">
    <span class="rg-cov"><span class="rg-rings">${'<i></i>'.repeat(6)}</span><span class="rg-divs"><i></i><i></i><i></i></span><span class="rg-strap"><b></b></span>
    ${d.img==='none'?'':`<span class="rg-win" style="${shPic(c,d,i)}"></span>`}<span class="rg-lab${shLab(d)}${d.img==='none'?' big':''}"><b>${c.fav?'★ ':''}${shName(c,d)}</b><small>${shEsc(c.dday||'')}</small></span>${shStk(d)}</span>
-   <span class="sh-mt">대화 ${c.logs||0} · ${shEsc(c.updated||'')}</span></a>${shEdit(c)}</div>`},
+   ${shT('meta',{logs:c.logs||0,updated:c.updated||''})?`<span class="sh-mt">${txs('meta',{logs:c.logs||0,updated:c.updated||''})}</span>`:''}</a>${shEdit(c)}</div>`},
  bujo:(c,i)=>{const d=c.deco||{};return `<div class="sh-cell"><a class="sh-it bj-nb" href="#" data-appcard="${shEsc(c.id)}" style="--cv:${d.c||['var(--cover)','#3B3F52','#4A3B36','#2F4038'][i%4]};${d.r?`--bd:${d.r};`:''}${d.rb?`--rb:${d.rb};`:''}">
    <span class="bj-cov"><span class="bj-band"></span><span class="bj-rib"></span>${d.img==='none'?'':`<span class="bj-pic" style="${shPic(c,d,i)};transform:rotate(${i%2?3:-3}deg)"></span>`}
-   <span class="bj-lab${shLab(d)}${d.img==='none'?' big':''}"><small>NO. ${String(i+1).padStart(2,'0')}</small><b>${shName(c,d)}</b></span>${shStk(d)}</span>
+   <span class="bj-lab${shLab(d)}${d.img==='none'?' big':''}">${shT('label',{no:String(i+1).padStart(2,'0')})?`<small>${txs('label',{no:String(i+1).padStart(2,'0')})}</small>`:''}<b>${shName(c,d)}</b></span>${shStk(d)}</span>
    <span class="bj-mt"><b>${c.fav?'○':'•'}</b> ${shEsc(shMeta(c))}</span></a>${shEdit(c)}</div>`},
  hompy:(c,i)=>{const d=c.deco||{};return `<div class="sh-cell"><a class="sh-it hp-ph" href="#" data-appcard="${shEsc(c.id)}"><span class="hp-th" style="${d.c?`background:${d.c};border-color:${d.c}`:''}"><span style="${d.img==='none'?`background:${SH_T[i%5]}`:shPic(c,{img:d.img||'cover'},i)}"></span>${d.img==='photo'||!c.photo?'':`<i style="${shImg(c.photo,i+1,SH_A)}"></i>`}${shStk(d)}</span>
    <b class="hp-nm${d.f?' f-'+d.f:''}">${c.fav?'★ ':''}${shName(c,d)} <em>[${c.logs||0}]</em></b><small>${shEsc([c.dday,c.updated].filter(Boolean).join(' · '))}</small></a>${shEdit(c)}</div>`}};
+// 문구: 고치기·지우기 (SHELF.edit 이면 그 자리에서 바로 고치기)
+const SH_PH=new Set(['search','wavePh']);
+function shT(key,vars){return htGet(SHELF.k,key,SHELF.h&&SHELF.h.txt,vars)}
+function shRaw(key){const o=(SHELF.h&&SHELF.h.txt)||{};const d=(HT_DEFS[SHELF.k]||[]).find(x=>x[0]===key);return Object.prototype.hasOwnProperty.call(o,key)?o[key]:(d?d[2]:'')}
+function tx(key,vars,tag,cls){tag=tag||'span';const raw=shRaw(key);
+  if(SHELF.edit){if(raw==null)return '';return `<${tag} class="${cls||''} sh-tk" data-tk="${key}" contenteditable="plaintext-only" spellcheck="false">${shEsc(raw)}</${tag}><button type="button" class="sh-tkx" data-tkdel="${key}" aria-label="이 문구 지우기" title="지우기">×</button>`}
+  const t=shT(key,vars);return t?`<${tag} class="${cls||''}">${shEsc(t)}</${tag}>`:''}
+const txs=(key,vars)=>shEsc(shT(key,vars));
 function shelfGrid(){const L=shelfCards();const f=ITEM[SHELF.k]||ITEM.ring;
-  return L.length?L.map(f).join(''):`<p class="sh-empty">${SHELF.q?'검색 결과가 없어요.':'아직 카드가 없어요.'}</p>`}
-const shSearch=(ph)=>`<label class="sh-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="shQ" value="${shEsc(SHELF.q)}" placeholder="${ph}" aria-label="카드 찾기"></label>`;
+  return L.length?L.map(f).join(''):`<p class="sh-empty">${SHELF.q?'검색 결과가 없어요.':txs('empty')}</p>`}
+const shSearch=()=>`<label class="sh-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="shQ" value="${shEsc(SHELF.q)}" placeholder="${txs('search')}" aria-label="카드 찾기"></label>${SHELF.edit?`<span class="sh-phed">검색칸 안내: ${tx('search')}</span>`:''}`;
 const shSort=()=>`<select id="shSort" aria-label="정렬"><option value="updated" ${SHELF.sort==='updated'?'selected':''}>최근 수정순</option><option value="recent" ${SHELF.sort==='recent'?'selected':''}>최근 연 순</option><option value="name" ${SHELF.sort==='name'?'selected':''}>이름순</option></select>`;
 function shCal(){const now=new Date(),y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();const MN=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
-  return `<section class="rg-cal"><div><span>${MN[m]}</span><span>오늘</span></div><p>${'일월화수목금토'.split('').map(d=>`<b>${d}</b>`).join('')}${'<i></i>'.repeat(first)}${Array.from({length:days},(_,i)=>`<i class="${i+1===now.getDate()?'on':''}">${i+1}</i>`).join('')}</p></section>`}
-function shelfShow(h,k){SHELF.h=h;if(k)SHELF.k=k==='room'?'hompy':k;let el=document.getElementById('shelf');if(!el){el=document.createElement('div');el.id='shelf';document.body.appendChild(el)}
-  document.body.classList.add('shelf-on');el.dataset.k=SHELF.k;const own=h.owner!==false;const cards=h.cards||[];
+  return `<section class="rg-cal"><div><span>${MN[m]}</span>${tx('cal')}</div><p>${'일월화수목금토'.split('').map(d=>`<b>${d}</b>`).join('')}${'<i></i>'.repeat(first)}${Array.from({length:days},(_,i)=>`<i class="${i+1===now.getDate()?'on':''}">${i+1}</i>`).join('')}</p></section>`}
+function shTools(){const own=SHELF.h&&SHELF.h.owner!==false;if(!own)return '';
+  const hidden=(HT_DEFS[SHELF.k]||[]).filter(([k])=>shRaw(k)==null);
+  return `<div class="sh-tools${SHELF.edit?' on':''}"><button type="button" class="sh-tbtn" data-shedit aria-pressed="${!!SHELF.edit}">${SHELF.edit?'문구 고치기 끝':'✎ 문구 고치기'}</button>${SHELF.edit?`<span class="sh-hint">글자를 눌러 바로 고치고, ×로 지워요. {n} 같은 건 카드 수처럼 자동으로 바뀌는 자리예요.</span>${hidden.length?`<span class="sh-hid">지운 문구: ${hidden.map(([k,l])=>`<button type="button" data-tkback="${k}">+ ${shEsc(l)}</button>`).join('')}</span>`:''}<button type="button" class="sh-tbtn ghost" data-tkreset>처음 문구로</button>`:''}</div>`}
+function shelfShow(h,k){SHELF.h=h;if(k)SHELF.k=k==='room'?'hompy':k;if(h.txtAll)h.txt=Object.assign({},h.txtAll[SHELF.k]||{});let el=document.getElementById('shelf');if(!el){el=document.createElement('div');el.id='shelf';document.body.appendChild(el)}
+  document.body.classList.add('shelf-on');el.dataset.k=SHELF.k;el.classList.toggle('sh-editing',!!SHELF.edit);const own=h.owner!==false;const cards=h.cards||[];
   const rec=(h.recent||[]).map(id=>cards.find(c=>c.id===id)).filter(Boolean);const last=rec[0];const now=new Date();
-  const fl=shFolders(cards);const fname=(fl.find(f=>f[0]===SHELF.folder)||fl[0])[1];
-  const WD=['SUN','MON','TUE','WED','THU','FRI','SAT'];const ymd=`${now.getFullYear()}. ${String(now.getMonth()+1).padStart(2,'0')}. ${String(now.getDate()).padStart(2,'0')}`;
-  const newBtn=t=>own?`<button type="button" class="sh-new" data-appnew>＋ ${t}</button>`:'';
+  const fl=shFolders(cards).map(([f,l,n])=>[f,f===''?shT('all'):f==='★'?shT('fav'):l,n]);const fname=(fl.find(f=>f[0]===SHELF.folder)||fl[0])[1];
+  const WD=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  const V={name:h.name||'',n:cards.length,date:`${now.getFullYear()}. ${String(now.getMonth()+1).padStart(2,'0')}. ${String(now.getDate()).padStart(2,'0')}`,wd:WD[now.getDay()],yy:String(now.getFullYear()).slice(2),ym:`${now.getFullYear()}. ${String(now.getMonth()+1).padStart(2,'0')}`,folder:fname};
+  SHELF.V=V;
+  const newBtn=()=>own&&(SHELF.edit||shT('new'))?`<button type="button" class="sh-new" data-appnew>＋ ${SHELF.edit?tx('new'):txs('new')}</button>`:'';
   let html='';
   if(SHELF.k==='ring'){
     html=`<div class="rg-book"><aside class="rg-pg rg-l">
-      <div><div class="sh-eye">DATE · ${ymd} · ${WD[now.getDay()]}</div><h1><span>My Planners</span></h1><div class="sh-sub">${shEsc(h.name)} · 플래너 ${cards.length}권</div></div>
-      ${last?`<a href="#" class="rg-note" data-appcard="${shEsc(last.id)}"><small>이어 쓰기</small><b>${shEsc(last.name)}</b><span>${shEsc(shMeta(last))} →</span></a>`:''}
-      <section><div class="rg-h"><span>Dividers</span><small>폴더</small></div><ul class="rg-dv">${fl.map(([f,l,n],i)=>`<li><a href="#" data-shf="${shEsc(f)}" class="${SHELF.folder===f?'on':''}"><i style="background:${i?SH_DIV[(i-1)%5]:'var(--paper)'}"></i><span>${shEsc(l)}</span><small>${n}</small></a></li>`).join('')}</ul></section>
+      <div>${tx('eye',V,'div','sh-eye')}<h1>${tx('title',V,'span')}</h1>${tx('sub',V,'div','sh-sub')}</div>
+      ${last?`<a href="#" class="rg-note" data-appcard="${shEsc(last.id)}">${tx('note',V,'small')}<b>${shEsc(last.name)}</b><span>${shEsc(shMeta(last))} →</span></a>`:''}
+      <section><div class="rg-h">${tx('div',V,'span')}${tx('divsub',V,'small')}</div><ul class="rg-dv">${fl.map(([f,l,n],i)=>`<li><a href="#" data-shf="${shEsc(f)}" class="${SHELF.folder===f?'on':''}"><i style="background:${i?SH_DIV[(i-1)%5]:'var(--paper)'}"></i><span>${shEsc(l)}</span><small>${n}</small></a></li>`).join('')}</ul></section>
+      ${rec.length>1?`<section class="rg-rec"><ul>${rec.slice(1,5).map(c=>`<li><a href="#" data-appcard="${shEsc(c.id)}"><i></i><span>${shEsc(c.name)}</span><small>${shEsc(c.opened||'')}</small></a></li>`).join('')}</ul></section>`:''}
       ${shCal()}</aside>
       <div class="rg-gut">${'<i></i>'.repeat(24)}</div>
-      <main class="rg-pg rg-r"><div class="sh-bar"><h2>어느 플래너를 펼칠까? <em>· ${shEsc(fname)}</em></h2>${shSearch('찾기')}${shSort()}${newBtn('새 플래너')}</div>
+      <main class="rg-pg rg-r">${shTools()}<div class="sh-bar"><h2>${tx('ask',V,'span')} ${tx('askf',V,'em')}</h2>${shSearch()}${shSort()}${newBtn()}</div>
       <div class="sh-grid" id="shGrid">${shelfGrid()}</div></main></div>`}
   if(SHELF.k==='bujo'){
+    const keys=[['k1','•',''],['k2','→','acc'],['k3','○',''],['k4','–','']].filter(([kk])=>SHELF.edit||shT(kk));
     html=`<div class="bj-book"><aside class="bj-l">
-      <div><div class="sh-eye">VOL. ${String(now.getFullYear()).slice(2)} — ${shEsc(h.name)}</div><h1>Index</h1><i class="bj-rule"></i></div>
-      <section class="bj-key" aria-label="기호 풀이"><span><b>•</b>카드</span><span><b class="acc">→</b>이어 읽기</span><span><b>○</b>즐겨찾기</span><span><b>–</b>메모</span></section>
-      <section><div class="bj-h">Daily log</div><ul class="bj-log">${rec.slice(0,4).map((c,i)=>`<li><span>${shEsc(c.opened||'')}</span><b class="${i?'':'acc'}">${i?'•':'→'}</b><a href="#" data-appcard="${shEsc(c.id)}">${shEsc(c.name)}</a></li>`).join('')||'<li><span></span><b>–</b><span>아직 연 노트가 없어요</span></li>'}</ul></section>
-      <section><div class="bj-h">Collections</div><ul class="bj-col">${fl.map(([f,l,n])=>`<li><a href="#" data-shf="${shEsc(f)}" class="${SHELF.folder===f?'on':''}"><b>${f==='★'?'○':'•'}</b><span>${shEsc(l)}</span><i></i><small>${n}</small></a></li>`).join('')}</ul></section></aside>
-      <main class="bj-r"><div class="sh-bar"><div class="bj-t"><div class="sh-eye">FUTURE LOG · ${now.getFullYear()}. ${String(now.getMonth()+1).padStart(2,'0')}</div><h2>노트 ${cards.length}권 <em>· ${shEsc(fname)}</em></h2></div>${shSearch('찾기')}${shSort()}${newBtn('새 노트')}</div>
+      <div>${tx('eye',V,'div','sh-eye')}<h1>${tx('title',V,'span')}</h1><i class="bj-rule"></i></div>
+      ${keys.length?`<section class="bj-key" aria-label="기호 풀이">${keys.map(([kk,sym,c])=>`<span><b class="${c}">${sym}</b>${tx(kk,V)}</span>`).join('')}</section>`:''}
+      <section>${tx('log',V,'div','bj-h')}<ul class="bj-log">${rec.slice(0,4).map((c,i)=>`<li><span>${shEsc(c.opened||'')}</span><b class="${i?'':'acc'}">${i?'•':'→'}</b><a href="#" data-appcard="${shEsc(c.id)}">${shEsc(c.name)}</a></li>`).join('')||`<li><span></span><b>–</b>${tx('logEmpty',V)}</li>`}</ul></section>
+      <section>${tx('col',V,'div','bj-h')}<ul class="bj-col">${fl.map(([f,l,n])=>`<li><a href="#" data-shf="${shEsc(f)}" class="${SHELF.folder===f?'on':''}"><b>${f==='★'?'○':'•'}</b><span>${shEsc(l)}</span><i></i><small>${n}</small></a></li>`).join('')}</ul></section></aside>
+      <main class="bj-r">${shTools()}<div class="sh-bar"><div class="bj-t">${tx('eye2',V,'div','sh-eye')}<h2>${tx('head',V,'span')} ${tx('headf',V,'em')}</h2></div>${shSearch()}${shSort()}${newBtn()}</div>
       <div class="sh-grid" id="shGrid">${shelfGrid()}</div></main>
       <span class="bj-eband"></span><span class="bj-erib"></span></div>`}
   if(SHELF.k==='hompy'){
     const sum=k=>cards.reduce((a,c)=>a+(c[k]||0),0);
-    html=`<div class="hp-frame"><div class="hp-top"><span>TODAY <b>${rec.length}</b> | TOTAL <b>${cards.length}</b></span><h1>${shEsc(h.name)}</h1><span class="hp-url">memory.archive</span></div>
-      <div class="hp-body"><aside class="hp-side"><div class="hp-mood">TODAY IS... <b>${shEsc(h.mood||'설렘')}</b></div><div class="hp-pf" style="${h.photo?`background-image:url('${shEsc(h.photo)}')`:''}"></div>
-        <p>${shEsc(h.line||'캐릭터들이랑 쌓은 이야기를 한 장씩 모아 두는 곳.')}</p><small>카드 ${cards.length}장</small><span class="hp-sp"></span>
-        <label class="hp-wave">일촌 파도타기<select id="shWave"><option value="">카드로 가기 ▾</option>${cards.map(c=>`<option value="${shEsc(c.id)}">${shEsc(c.name)}</option>`).join('')}</select></label></aside>
-      <main class="hp-main"><div class="hp-news"><section><h2>Updated news</h2><ul>${(rec.length?rec:cards).slice(0,4).map((c,i)=>`<li><a href="#" data-appcard="${shEsc(c.id)}">${i<2?'<em>N</em>':''}${shEsc(c.name)}</a><small>${shEsc(c.updated||'')}</small></li>`).join('')||'<li>아직 카드가 없어요</li>'}</ul></section>
-        <section class="hp-stat"><span>카드 <b>${cards.length}</b></span><span>대화 <b>${sum('logs')}</b></span><span>OOC <b>${sum('ooc')}</b></span><span>사진 <b>${sum('pics')}</b></span></section></div>
-        <section class="hp-album"><div class="hp-ah"><h2>사진첩 · 카드 보관함</h2><nav aria-label="폴더">${fl.map(([f,l,n])=>`<a href="#" data-shf="${shEsc(f)}" class="${SHELF.folder===f?'on':''}">${shEsc(l)}<small>(${n})</small></a>`).join('')}</nav>${shSearch('카드 검색')}${newBtn('새 카드')}</div>
+    const st=[['st1',cards.length],['st2',sum('logs')],['st3',sum('ooc')],['st4',sum('pics')]].filter(([kk])=>SHELF.edit||shT(kk));
+    const tabs=[['tab1','class="on"'],['tab2','data-shsort="recent"'],['tab3','data-appnav="backup"'],['tab4','data-appnav="settings"']].filter(([kk])=>SHELF.edit||shT(kk));
+    html=`<div class="hp-frame"><div class="hp-top"><span>${tx('today',V)} <b>${rec.length}</b> | ${tx('total',V)} <b>${cards.length}</b></span>${tx('title',V,'h1')}${tx('url',V,'span','hp-url')}</div>
+      <div class="hp-body"><aside class="hp-side"><div class="hp-mood">${tx('mood',V)} <b>${h.mood&&!SHELF.edit?shEsc(h.mood):tx('moodv',V)}</b></div><div class="hp-pf" style="${h.photo?`background-image:url('${shEsc(h.photo)}')`:''}"></div>
+        ${h.line&&!SHELF.edit?`<p>${shEsc(h.line)}</p>`:tx('line',V,'p')}${tx('cnt',V,'small')}<span class="hp-sp"></span>
+        ${SHELF.edit||shT('wave')?`<label class="hp-wave">${tx('wave',V)}<select id="shWave"><option value="">${txs('wavePh')}</option>${cards.map(c=>`<option value="${shEsc(c.id)}">${shEsc(c.name)}</option>`).join('')}</select>${SHELF.edit?`<span class="sh-phed">안내: ${tx('wavePh')}</span>`:''}</label>`:''}</aside>
+      <main class="hp-main">${shTools()}<div class="hp-news"><section>${tx('news',V,'h2')}<ul>${(rec.length?rec:cards).slice(0,4).map((c,i)=>`<li><a href="#" data-appcard="${shEsc(c.id)}">${i<2?'<em>N</em>':''}${shEsc(c.name)}</a><small>${shEsc(c.updated||'')}</small></li>`).join('')||`<li>${txs('empty')}</li>`}</ul></section>
+        ${st.length?`<section class="hp-stat">${st.map(([kk,n])=>`<span>${tx(kk,V)} <b>${n}</b></span>`).join('')}</section>`:''}</div>
+        <section class="hp-album"><div class="hp-ah">${tx('album',V,'h2')}<nav aria-label="폴더">${fl.map(([f,l,n])=>`<a href="#" data-shf="${shEsc(f)}" class="${SHELF.folder===f?'on':''}">${shEsc(l)}<small>(${n})</small></a>`).join('')}</nav>${shSearch()}${newBtn()}</div>
         <div class="sh-grid" id="shGrid">${shelfGrid()}</div></section></main></div>
-      <nav class="hp-tabs" aria-label="메뉴"><a href="#" class="on">홈</a><a href="#" data-shsort="recent">최근 열람</a><a href="#" data-appnav="backup">백업·복원</a><a href="#" data-appnav="settings">앱 설정</a></nav></div>`}
+      ${tabs.length?`<nav class="hp-tabs" aria-label="메뉴">${tabs.map(([kk,at])=>`<a href="#" ${at}>${tx(kk,V)}</a>`).join('')}</nav>`:''}</div>`}
   el.innerHTML=html;
   const q=el.querySelector('#shQ');if(q)q.oninput=()=>{SHELF.q=q.value;el.querySelector('#shGrid').innerHTML=shelfGrid()};
   const so=el.querySelector('#shSort');if(so)so.onchange=e=>{SHELF.sort=e.target.value;el.querySelector('#shGrid').innerHTML=shelfGrid()};
   const wv=el.querySelector('#shWave');if(wv)wv.onchange=e=>{if(e.target.value&&window.parent!==window)parent.postMessage({v116:'open',id:e.target.value},'*')}}
+// 문구 저장: 앱 안이면 앱 데이터(서버까지)에, 따로 열었으면 이 브라우저에
+function shTxtSet(key,val){const h=SHELF.h;h.txt=Object.assign({},h.txt||{});if(val===undefined)delete h.txt[key];else h.txt[key]=val;if(h.txtAll)h.txtAll[SHELF.k]=h.txt;
+  if(window.parent!==window)parent.postMessage({v116:'txt',kind:SHELF.k,txt:h.txt},'*');else{try{localStorage.setItem('sh-txt-'+SHELF.k,JSON.stringify(h.txt))}catch(e){}}}
+document.addEventListener('click',e=>{const t=e.target;
+  if(t.closest('[data-shedit]')){e.preventDefault();SHELF.edit=!SHELF.edit;shelfShow(SHELF.h);return}
+  const del=t.closest('[data-tkdel]');if(del){e.preventDefault();e.stopImmediatePropagation();shTxtSet(del.dataset.tkdel,null);shelfShow(SHELF.h);return}
+  const bk=t.closest('[data-tkback]');if(bk){e.preventDefault();shTxtSet(bk.dataset.tkback,undefined);shelfShow(SHELF.h);return}
+  if(t.closest('[data-tkreset]')){e.preventDefault();SHELF.h.txt={};shTxtSet('__',undefined);shelfShow(SHELF.h);return}
+  if(SHELF.edit&&t.closest('[data-tk]')){e.preventDefault();e.stopImmediatePropagation()}},true);
+document.addEventListener('focusout',e=>{const el=e.target.closest&&e.target.closest('[data-tk]');if(!el)return;const v=el.textContent.replace(/\s+\n/g,' ').trim();const k=el.dataset.tk;
+  const d=(HT_DEFS[SHELF.k]||[]).find(x=>x[0]===k);if(d&&v===d[2])shTxtSet(k,undefined);else if(!v)shTxtSet(k,null);else shTxtSet(k,v);setTimeout(()=>{if(!document.activeElement||!document.activeElement.closest('[data-tk]'))shelfShow(SHELF.h)},0)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('[data-tk]')){e.preventDefault();e.target.blur()}});
 function shelfHide(){document.body.classList.remove('shelf-on')}
 document.addEventListener('click',e=>{const ed=e.target.closest('[data-appdeco]');if(ed){e.preventDefault();e.stopPropagation();if(window.parent!==window)parent.postMessage({v116:'deco',id:ed.dataset.appdeco},'*');return}const f=e.target.closest('[data-shf]');if(f){e.preventDefault();SHELF.folder=f.dataset.shf;shelfShow(SHELF.h);return}
   const s=e.target.closest('[data-shsort]');if(s){e.preventDefault();SHELF.sort=s.dataset.shsort;shelfShow(SHELF.h)}});
@@ -861,6 +911,13 @@ body.shelf-on{overflow:auto!important;height:auto!important;display:block!import
 .sh-new{height:40px;padding:0 18px;border:0;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .sh-grid{display:grid;align-content:start}.sh-empty{grid-column:1/-1;color:var(--soft);text-align:center;padding:40px 0}
 .sh-mt{font-size:11.5px;color:var(--soft);padding-left:4px}
+/* ===== 문구 고치기 ===== */
+.sh-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px}.sh-tbtn{height:32px;padding:0 12px;border-radius:16px;border:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent);background:rgba(255,255,255,.7);color:var(--ink);font:inherit;font-size:12px;cursor:pointer}.sh-tools.on .sh-tbtn:first-child{background:var(--ink);color:#fff;border-style:solid}.sh-tbtn.ghost{background:transparent}
+.sh-hint{color:var(--soft);flex:1 1 220px}.sh-hid{display:flex;flex-wrap:wrap;gap:4px;align-items:center;color:var(--soft)}.sh-hid button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:2px 8px;font:inherit;font-size:11.5px;cursor:pointer;color:var(--ink)}
+#shelf.sh-editing .sh-tk{outline:1.5px dashed var(--acc,#C2646E);outline-offset:2px;border-radius:3px;cursor:text;min-width:1em;display:inline-block}#shelf.sh-editing .sh-tk:focus{outline-style:solid;background:rgba(255,255,255,.85)}
+.sh-tkx{width:18px;height:18px;border-radius:50%;border:0;background:#C2646E;color:#fff;font-size:12px;line-height:18px;padding:0;margin:0 4px 0 2px;cursor:pointer;vertical-align:middle;display:inline-grid;place-items:center}
+.sh-phed{font-size:11.5px;color:var(--soft);display:inline-flex;align-items:center;gap:4px}
+.rg-rec ul{border-top:1px dashed var(--line);padding-top:8px!important}.rg-rec a{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:12.5px}.rg-rec i{width:6px;height:6px;border-radius:50%;background:var(--acc)}.rg-rec span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rg-rec small{font-size:11px;color:var(--soft)}
 /* ===== 카드별 꾸미기 ===== */
 .sh-cell{position:relative;min-width:0}.sh-cell>.sh-it{display:flex;flex-direction:column}
 .sh-ed{position:absolute;right:-6px;top:-8px;z-index:4;width:30px;height:30px;border-radius:50%;border:0;background:#fff;color:#4A3F3A;box-shadow:0 2px 6px rgba(0,0,0,.25);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .15s}
@@ -964,10 +1021,11 @@ function shOpenAlone(id){const c=SH_SAMPLE.cards.find(x=>x.id===id);if(!c)return
   shelfHide();try{apply()}catch(e){}scrollTo(0,0)}
 function shGoHome(){if(SH_ALONE)shelfShow(SH_SAMPLE,SH_KIND);else parent.postMessage({v116:'nav',view:'home'},'*')}
 if(SH_ALONE){document.addEventListener('click',e=>{const c=e.target.closest('#shelf [data-appcard]');if(c){e.preventDefault();e.stopPropagation();shOpenAlone(c.dataset.appcard);return}
-  if(e.target.closest('#shelf [data-appnew],#shelf [data-appnav],#shelf [data-appdeco]')){e.preventDefault();e.stopPropagation()}},true)}
+  if(e.target.closest('#shelf [data-appnew],#shelf [data-appnav]')){e.preventDefault();e.stopPropagation()}},true)}
 (()=>{const b=document.createElement('button');b.type='button';b.id='shBack';b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>카드 보관함';b.onclick=shGoHome;
   const st=document.createElement('style');st.textContent=`#shBack{position:fixed;left:62px;top:12px;z-index:30;height:38px;padding:0 14px 0 10px;border-radius:19px;border:0;background:rgba(255,255,255,.92);color:#3A2F2B;font:600 12.5px 'IBM Plex Sans KR',system-ui,sans-serif;display:inline-flex;align-items:center;gap:4px;box-shadow:0 3px 10px rgba(0,0,0,.18);cursor:pointer}body.sm-right #shBack,body.smp-tr #shBack{left:12px}body.embedded #shBack{display:none}@media (max-width:760px){#shBack{top:10px;height:34px}}`;
   const go=()=>{document.head.appendChild(st);document.body.appendChild(b)};if(document.body)go();else addEventListener('DOMContentLoaded',go)})();
+if(SH_ALONE){try{SH_SAMPLE.txt=JSON.parse(localStorage.getItem('sh-txt-'+SH_KIND)||'{}')}catch(e){}}
 if(SH_ALONE)setTimeout(()=>{try{shelfShow(SH_SAMPLE,SH_KIND)}catch(e){console.error(e)}},0);
 // ---------- 앱 안에서: 실제 카드 데이터로 채우기 ----------
 if(EMBED)document.body.classList.add('embedded');

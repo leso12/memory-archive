@@ -1,0 +1,9 @@
+{
+  "name": "memory-archive",
+  "private": true,
+  "type": "module",
+  "description": "추억보관함 — 단일 HTML 앱 + 갠홈 서버 (PHP · Node/Render · Cloudflare · 나루)",
+  "scripts": { "start": "node server/node/server.js" },
+  "engines": { "node": ">=18" },
+  "optionalDependencies": { "pg": "^8.13.0" }
+}

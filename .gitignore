@@ -1,0 +1,5 @@
+node_modules/
+.naru-dev/
+.wrangler/
+data/
+_naru/types/

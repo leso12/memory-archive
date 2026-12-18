@@ -1,0 +1,1 @@
+{ "version": 1, "include": ["/save.php", "/api/save", "/data/*"], "exclude": [] }
