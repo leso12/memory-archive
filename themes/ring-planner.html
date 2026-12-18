@@ -552,7 +552,7 @@ const SRC={home:'카드 홈',intro:'인트로',chars:'캐릭터',world:'세계�
 const SRCHEAD=k=>({intro:['INTRO','인트로','카드 소개'],chars:['CHARACTERS','캐릭터','등장인물 '+CHARS.length+'명'],world:[MODE==='bujo'?'COLLECTION':'WORLD · CONTENTS','세계관','설정 모음'],backup:['EPISODES','대화 백업','회차 '+EPS.length+'개 · 최근 순'],events:['EVENTS','사건 요약','중요한 사건 '+EVENTS.length+'개'],
   ooc:[MODE==='bujo'?'DECEMBER · LOG':'EPISODES · OOC',MODE==='bujo'?'12월 로그':'OOC 에피소드','OOC '+OOC.length+'편 · 누르면 그 장으로'],memo:['DAILY · LOG',MODE==='bujo'?'데일리 로그':'일기 · 메모','일기 · 메모'],gallery:['GALLERY','갤러리','앱 갤러리 사진이 들어가요'],music:['PLAYLIST','음악','눌러서 재생']}[k]||['','','']);
 function homeBlocks(){return MODE==='bujo'?[{t:'profile'},{t:'head',text:'Index',sub:''},{t:'index'},Object.assign(NEWB.key(),{title:'Key',sub:'기호 풀이'}),{t:'tracker',title:'Tracker',sub:'12월 습관',days:17,text:'백업: 1 2 4 5 8 9 10 12 15 16 17\n읽기: 1 3 6 7 9 11 13 14 17\n메모: 2 5 8 12 14 17'},{t:'note',text:'무도회 다음 날 아침 —\n카이런이 먼저 말을 걸게.'}]
-  :[{t:'profile'},{t:'recent',n:4},{t:'note',text:MEMO[0][1]},{t:'calendar',ym:'2026-12',marks:'17'}]}
+  :[{t:'profile'},{t:'recent',n:4},{t:'note',text:MEMO[0]?MEMO[0][1]:'짧은 메모'},{t:'calendar',ym:'2026-12',marks:'17'}]}
 function autoSec(k){return {id:k,src:k,title:SRC[k],tab:true,blocks:k==='home'?homeBlocks():[]}}
 function defaultSecs(){const s=Object.keys(SRC).map(autoSec);if(MODE==='bujo')s.push({id:'u-black',title:'블랙리스트',tab:true,blocks:[{t:'list',title:'블랙리스트',sub:'캐릭터가 절대 안 할 말·행동',style:'ban',text:'카이런이 존댓말 쓰기\n에레나가 먼저 정체 밝히기\n루시안이 비밀 누설하기'},Object.assign(NEWB.schedule(),{title:'12월 일정',sub:''})]});return s}
 if(!Array.isArray(cfg.secs)||cfg.secV!==2){const old=Array.isArray(cfg.secs)?cfg.secs:[];const s=defaultSecs();const h=old.find(x=>x.id==='home');if(h)s[0].blocks=h.blocks;old.filter(x=>x.id!=='home'&&!x.src&&!s.some(y=>y.id===x.id)).forEach(x=>s.push(x));cfg.secs=s;cfg.secV=2}
@@ -1083,7 +1083,7 @@ function homeSecs(){return [
   {id:'app-backup',src:'app-backup',title:'백업·복원',tab:true,group:'앱',eyebrow:'BACKUP',head:'백업·복원',sub:'',blocks:[]},
   {id:'app-settings',src:'app-settings',title:'앱 설정',tab:true,group:'앱',eyebrow:'SETTINGS',head:'앱 설정',sub:'',blocks:[]}]}
 const _autoRows0=autoRows;
-autoRows=function(s){const k=s.src;
+autoRows=function(s){const k=s.src;if(!HOME&&['ahome','cards','arecent','app-backup','app-settings'].includes(k))return [];
   if(k==='ahome'){const rec=HOME.recent.map(id=>HCARDS.find(c=>c.id===id)).filter(Boolean);const L=(rec.length?rec:HCARDS).slice(0,6);
     return [...blockRows({t:'profile',btn:false,eyebrow:MODE==='bujo'?'MY ARCHIVE —':'MY ARCHIVE · '+new Date().toISOString().slice(0,10).replace(/-/g,'. ')},s.id+':p'),`<div class="eyebrow" style="margin-top:14px">${rec.length?'최근에 연 카드':'카드'}</div>`,...L.map(hcRow),...(HOME.owner!==false?[`<div class="btns"><button class="p" data-appnew>＋ 새 카드</button><button data-go-cards>카드 전부 보기</button></div>`]:[])]}
   if(k==='cards')return HCARDS.length?HCARDS.map(hcRow):[`<p class="b-text" style="color:var(--soft)">아직 카드가 없어요.</p>`];
@@ -1108,6 +1108,8 @@ document.addEventListener('click',e=>{if(!EMBED||document.body.classList.contain
   const t=e.target.closest('[data-tab]');if(t&&HOME){const p=pages[+t.dataset.tab];if(p&&/^app-/.test(p.sec))return P({v116:'nav',view:p.sec.slice(4)})}
   if(HOME&&e.target.closest('[data-appedit]'))return P({v116:'go',tab:'home'})},true);
 (()=>{const st=document.createElement('style');st.textContent=`.b-card{display:flex;gap:12px;align-items:center;padding:8px 2px;border-bottom:1px dashed color-mix(in srgb,var(--soft) 35%,transparent);cursor:pointer}.b-card i{width:42px;height:42px;border-radius:50%;flex:none;background:#E9C9C6 center/cover;box-shadow:0 0 0 2px #fff,0 1px 3px rgba(0,0,0,.15)}.b-card div{min-width:0;flex:1}.b-card b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.b-card small{font-family:'IBM Plex Sans KR',sans-serif;font-size:11.5px;color:var(--soft)}.b-card:hover b{color:var(--acc)}`;document.head.appendChild(st)})();
+
+if(Array.isArray(cfg.secs)&&cfg.secs.some(x=>x.src==='cards')){cfg.secs=defaultSecs()}
 // ---------- 실제 화면처럼: 시안용 조작판 대신 앱 모양 ----------
 (function(){const bar=document.querySelector('.bar');if(!bar)return;
   const top=document.createElement('div');top.className='apptop';document.body.prepend(top);
