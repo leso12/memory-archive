@@ -497,7 +497,7 @@ const TI={
  box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
  lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
  film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>'};
-const TI_DEF={home:'home',intro:'book',chars:'users',world:'globe',backup:'chat',events:'bolt',ooc:'mail',memo:'pen',gallery:'image',music:'music',guest:'note'};
+const TI_DEF={ahome:'home',cards:'book',arecent:'cal',arecent2:'cal','app-backup':'box','app-settings':'key',home:'home',intro:'book',chars:'users',world:'globe',backup:'chat',events:'bolt',ooc:'mail',memo:'pen',gallery:'image',music:'music',guest:'note'};
 function tabIconOf(t){return t.icon||('svg:'+(TI_DEF[t.src]||(/블랙/.test(t.title||'')?'ban':'spark')))}
 function iconHTML(icon,url){if(!icon)return '';
   if(icon.startsWith('svg:'))return `<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TI[icon.slice(4)]||TI.spark}</svg>`;
@@ -1073,6 +1073,41 @@ const APPTAB={home:'home',intro:'intro',chars:'characters',world:'world',backup:
 function toApp(msg){if(EMBED)parent.postMessage(Object.assign({v116:'go'},msg),'*')}
 book.addEventListener('click',e=>{const l=e.target.closest('[data-applog]');if(l&&EMBED&&!document.body.classList.contains('editing')){e.stopPropagation();toApp({tab:'logs',id:l.dataset.applog})}},true);
 document.addEventListener('click',e=>{if(e.target.closest('[data-appedit]')){e.preventDefault();smClose();const p=pages[cur];const sid=p?p.sec.split(':')[0]:'home';const s=cfg.secs.find(x=>x.id===sid);toApp({tab:(s&&APPTAB[s.src])||'home'})}},true);
+// ---------- 앱 첫 화면(카드 보관함)도 책으로 ----------
+let HOME=null,HCARDS=[];const PFX=MODE==='bujo'?'bj':'rb';
+function hcRow(c){return `<div class="b-card" data-appcard="${esc(c.id)}"><i style="${c.photo?`background-image:url('${esc(c.photo)}')`:''}"></i><div><b>${c.fav?'★ ':''}${esc(c.name)}</b><small>${esc([c.dday,'대화 '+(c.logs||0),c.updated].filter(Boolean).join(' · '))}</small></div></div>`}
+function homeSecs(){return [
+  {id:'h-home',src:'ahome',title:'홈',tab:true,group:'',eyebrow:'',head:'',sub:'',blocks:[]},
+  {id:'h-cards',src:'cards',title:'카드 보관함',tab:true,group:'',eyebrow:'CARDS',head:'카드 보관함',sub:'',blocks:[]},
+  {id:'h-recent',src:'arecent',title:'최근 열람',tab:true,group:'',eyebrow:'RECENT',head:'최근 열람',sub:'',blocks:[]},
+  {id:'app-backup',src:'app-backup',title:'백업·복원',tab:true,group:'앱',eyebrow:'BACKUP',head:'백업·복원',sub:'',blocks:[]},
+  {id:'app-settings',src:'app-settings',title:'앱 설정',tab:true,group:'앱',eyebrow:'SETTINGS',head:'앱 설정',sub:'',blocks:[]}]}
+const _autoRows0=autoRows;
+autoRows=function(s){const k=s.src;
+  if(k==='ahome'){const rec=HOME.recent.map(id=>HCARDS.find(c=>c.id===id)).filter(Boolean);const L=(rec.length?rec:HCARDS).slice(0,6);
+    return [...blockRows({t:'profile',btn:false,eyebrow:MODE==='bujo'?'MY ARCHIVE —':'MY ARCHIVE · '+new Date().toISOString().slice(0,10).replace(/-/g,'. ')},s.id+':p'),`<div class="eyebrow" style="margin-top:14px">${rec.length?'최근에 연 카드':'카드'}</div>`,...L.map(hcRow),...(HOME.owner!==false?[`<div class="btns"><button class="p" data-appnew>＋ 새 카드</button><button data-go-cards>카드 전부 보기</button></div>`]:[])]}
+  if(k==='cards')return HCARDS.length?HCARDS.map(hcRow):[`<p class="b-text" style="color:var(--soft)">아직 카드가 없어요.</p>`];
+  if(k==='arecent'){const L=HOME.recent.map(id=>HCARDS.find(c=>c.id===id)).filter(Boolean);return L.length?L.map(hcRow):[`<p class="b-text" style="color:var(--soft)">아직 연 카드가 없어요.</p>`]}
+  if(k==='app-backup')return [`<p class="b-text">앱의 백업·복원 화면으로 가요.</p>`,`<div class="btns"><button class="p" data-appnav="backup">백업·복원 열기</button></div>`];
+  if(k==='app-settings')return [`<p class="b-text">앱 설정 화면으로 가요.</p>`,`<div class="btns"><button class="p" data-appnav="settings">앱 설정 열기</button></div>`];
+  return _autoRows0(s)};
+function applyHome(h){document.body.classList.toggle('visitor',h.owner===false);document.body.classList.add('homemode');HOME=h;HCARDS=h.cards||[];CID='';
+  CARDINFO={name:h.name,dday:'카드 '+HCARDS.length+'장',since:h.line||'',desc:h.line||'',photo:h.photo||''};GAL=[];
+  let per=null;try{per=JSON.parse(localStorage.getItem(PFX+'-home')||'null')}catch{}
+  cfg.secs=per&&Array.isArray(per.secs)&&per.secs.some(x=>x.src==='cards')?per.secs:homeSecs();cfg.rib=per?per.rib:null;apply()}
+const _applyCard0=applyCard;applyCard=function(c){HOME=null;document.body.classList.remove('homemode');_applyCard0(c)};
+const _saveCfg1=saveCfg;saveCfg=function(){if(HOME){const keep=cfg.secs;try{localStorage.setItem(PFX+'-home',JSON.stringify({secs:cfg.secs,rib:cfg.rib}))}catch{}
+  // 전역 설정은 저장하되 카드 탭은 건드리지 않게
+  _saveCfg0();return}_saveCfg1()};
+addEventListener('message',e=>{const d=e.data;if(d&&d.v116home)applyHome(d.v116home)});
+document.addEventListener('click',e=>{if(!EMBED||document.body.classList.contains('editing'))return;const P=m=>{e.preventDefault();e.stopPropagation();try{smClose()}catch{}parent.postMessage(m,'*')};
+  const c=e.target.closest('[data-appcard]');if(c)return P({v116:'open',id:c.dataset.appcard});
+  const n=e.target.closest('[data-appnav]');if(n)return P({v116:'nav',view:n.dataset.appnav});
+  if(e.target.closest('[data-appnew]'))return P({v116:'new'});
+  if(e.target.closest('[data-go-cards]')){e.preventDefault();e.stopPropagation();const i=pages.findIndex(p=>p.sec==='h-cards');if(i>=0)go(i);return}
+  const t=e.target.closest('[data-tab]');if(t&&HOME){const p=pages[+t.dataset.tab];if(p&&/^app-/.test(p.sec))return P({v116:'nav',view:p.sec.slice(4)})}
+  if(HOME&&e.target.closest('[data-appedit]'))return P({v116:'go',tab:'home'})},true);
+(()=>{const st=document.createElement('style');st.textContent=`.b-card{display:flex;gap:12px;align-items:center;padding:8px 2px;border-bottom:1px dashed color-mix(in srgb,var(--soft) 35%,transparent);cursor:pointer}.b-card i{width:42px;height:42px;border-radius:50%;flex:none;background:#E9C9C6 center/cover;box-shadow:0 0 0 2px #fff,0 1px 3px rgba(0,0,0,.15)}.b-card div{min-width:0;flex:1}.b-card b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.b-card small{font-family:'IBM Plex Sans KR',sans-serif;font-size:11.5px;color:var(--soft)}.b-card:hover b{color:var(--acc)}`;document.head.appendChild(st)})();
 // ---------- 실제 화면처럼: 시안용 조작판 대신 앱 모양 ----------
 (function(){const bar=document.querySelector('.bar');if(!bar)return;
   const top=document.createElement('div');top.className='apptop';document.body.prepend(top);

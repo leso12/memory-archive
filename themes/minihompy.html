@@ -334,8 +334,9 @@ const STK={
  bubble:'<svg viewBox="0 0 70 44"><path d="M8 4h54a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H24l-10 8 2-8H8a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z" fill="#fff" stroke="#333" stroke-width="2"/><text x="35" y="24" font-size="12" text-anchor="middle" font-family="Gaegu,cursive" fill="#333">안녕!</text></svg>'};
 // ---------- 저장 ----------
 const DEF={skin:'classic',ov:{},bgImg:'',bgMode:'cover',bgPat:'skin',pf:'',mood:'설렘',intro:'남장 부집사와 공작가의 비밀 기록.\n서재에서 들킨 비밀부터 겨울 무도회까지.',title:'에레나 & 카이런의 미니홈피',room:true,roomImg:'',stickers:[],font:'skin',userFont:'',tracks:[],cur:0,gb:[['카이런','내일 아침 차는 네가 올려.'],['루시안','서재 열쇠 챙겨 두었습니다.']],gal:[],pal:[],themeImg:'',themeBg:false,themePf:false,palVar:0};
-let cfg;try{cfg=Object.assign({},DEF,JSON.parse(localStorage.getItem('hp-cfg')||'{}'))}catch{cfg=Object.assign({},DEF)}
-const saveCfg=()=>{try{localStorage.setItem('hp-cfg',JSON.stringify(cfg))}catch{}};
+const HPK=window.__V116VAR==='room'?'hp-cfg-room':'hp-cfg';if(window.__V116VAR==='room'){DEF.skin='pink';DEF.title='우리의 미니룸'}
+let cfg;try{cfg=Object.assign({},DEF,JSON.parse(localStorage.getItem(HPK)||'{}'))}catch{cfg=Object.assign({},DEF)}
+const saveCfg=()=>{try{localStorage.setItem(HPK,JSON.stringify(cfg))}catch{}};
 let dbp=null;
 function db(){if(dbp)return dbp;dbp=new Promise((ok,no)=>{try{const r=indexedDB.open('hompy',1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});return dbp}
 async function putFile(blob){const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const d=await db();await new Promise((ok,no)=>{const t=d.transaction('files','readwrite');t.objectStore('files').put(blob,id);t.oncomplete=ok;t.onerror=()=>no(t.error)});return id}
@@ -404,7 +405,7 @@ const TI={
  box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
  lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
  film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>'};
-const TI_DEF={home:'home',intro:'book',chars:'users',world:'globe',backup:'chat',events:'bolt',ooc:'mail',memo:'pen',gallery:'image',music:'music',guest:'note'};
+const TI_DEF={ahome:'home',cards:'book',arecent:'cal',arecent2:'cal','app-backup':'box','app-settings':'key',home:'home',intro:'book',chars:'users',world:'globe',backup:'chat',events:'bolt',ooc:'mail',memo:'pen',gallery:'image',music:'music',guest:'note'};
 function tabIconOf(t){return t.icon||('svg:'+(TI_DEF[t.src]||(/블랙/.test(t.title||'')?'ban':'spark')))}
 function iconHTML(icon,url){if(!icon)return '';
   if(icon.startsWith('svg:'))return `<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TI[icon.slice(4)]||TI.spark}</svg>`;
@@ -535,6 +536,7 @@ async function renderMain(){applyNav(761);let h='';const T=curTab();view=T.id;co
   if(src==='events')h=`${secT(T,'Events','사건 요약')}<div class="tl">${EVENTS.map(e=>`<div><b>${e[0]}</b><span>${esc(e[1])}</span><small>${esc(e[2])}</small></div>`).join('')}</div>`;
   if(src==='music')h=`${secT(T,'Music','BGM 목록')}${cfg.tracks.length?`<table class="board"><tbody>${cfg.tracks.map((t,i)=>`<tr class="r" data-tplay="${i}"><td class="no">${i===cfg.cur&&playing?'♪':i+1}</td><td>${esc(t.title)}</td><td class="dt">${t.type==='yt'?'유튜브':'MP3'}</td></tr>`).join('')}</tbody></table>`:'<p style="color:var(--soft)">꾸미기 › BGM에서 MP3나 유튜브 링크를 넣으면 여기에 목록이 생겨요.</p>'}`;
   if(src==='custom')h=`${secT(T,T.title,'')}<div class="post">${esc(T.body||'')}</div>`;
+  if(HOME&&HOMEH[src])h=await HOMEH[src](T);
   $('#main').innerHTML=h;renderSide();
   if(src==='intro'&&cfg.pf){const u=await fileURL(cfg.pf);const e=$('#pf2');if(e)e.style.backgroundImage=`url('${u}')`}
   const vis=cfg.tabs.filter(t=>t.show!==false);const mob=innerWidth<=760;const side=['right','left','top'].includes(cfg.tabPos)?cfg.tabPos:'right';const fold=cfg.tabFold==='always'||((cfg.tabFold||'narrow')==='narrow'&&mob);const TP=fold?'fold':side;['right','left','top','fold'].forEach(k=>document.body.classList.toggle('tp-'+k,k===side||(k==='fold'&&fold)));const need=Math.max(...vis.map(t=>t.title.length))*11.5+18;
@@ -566,7 +568,7 @@ async function apply(){const sk=SKINS[cfg.skin]||SKINS.classic;const v=Object.as
   const bi=await fileURL(cfg.bgImg);
   B.classList.add('bg-'+(bi?'img':(cfg.bgPat==='skin'?sk.bg:cfg.bgPat)),'fr-'+sk.frame,'tb-'+sk.tabs);
   B.classList.toggle('tile',cfg.bgMode==='tile');B.style.backgroundImage=bi?`url("${bi}")`:'';
-  $('#htitle').textContent=(EMBED&&CI.name)?CI.name+'의 미니홈피':cfg.title;$('#cnt').textContent=LB('cnt');$('.top .url').textContent=LB('url');
+  $('#htitle').textContent=(EMBED&&CI.name)?CI.name+(window.__V116VAR==='room'?'의 미니룸':'의 미니홈피'):cfg.title;$('#cnt').textContent=LB('cnt');$('.top .url').textContent=LB('url');
   applyCSS();await renderSide();await renderMain();await renderStickers()}
 // ---------- 꾸미기 서랍 ----------
 const D=$('#drawer');let dtab='theme';
@@ -763,6 +765,35 @@ if(EMBED)parent.postMessage({v116:'ready'},'*');
 const APPTAB={home:'home',intro:'intro',chars:'characters',world:'world',backup:'logs',events:'summaries',ooc:'ooc',memo:'diary',gallery:'gallery',guest:'home'};
 document.addEventListener('click',e=>{const l=e.target.closest('[data-applog]');if(l&&EMBED){e.stopPropagation();parent.postMessage({v116:'go',tab:'logs',id:l.dataset.applog},'*');return}
   if(e.target.closest('[data-appedit]')){e.preventDefault();smClose();const T=curTab();parent.postMessage({v116:'go',tab:APPTAB[T.src]||'home'},'*')}},true);
+// ---------- 앱 첫 화면(카드 보관함)도 미니홈피로 ----------
+var HOME=null,HCARDS=[];
+const HTABS=()=>[{id:'h-home',src:'home',title:'홈',show:true},{id:'h-cards',src:'cards',title:'카드 보관함',show:true},{id:'h-recent',src:'arecent',title:'최근 열람',show:true},{id:'h-guest',src:'guest',title:'방명록',show:true},{id:'app-backup',src:'app-backup',title:'백업·복원',show:true,group:'앱'},{id:'app-settings',src:'app-settings',title:'앱 설정',show:true,group:'앱'}];
+const isHomeTabs=t=>Array.isArray(t)&&t.some(x=>x.src==='cards');
+function cardRow(c,i){return `<tr class="r" data-appcard="${esc(c.id)}"><td class="no">${i+1}</td><td><span class="hc-av" style="${c.photo?`background-image:url('${esc(c.photo)}')`:''}"></span>${c.fav?'<em class="hc-fav">★</em>':''}${esc(c.name)} <small style="color:var(--soft)">${esc(c.dday||'')}</small></td><td class="dt">${esc(c.updated||'')}</td></tr>`}
+var HOMEH={
+ home:async T=>{let room='';if(cfg.room){const ri=await fileURL(cfg.roomImg);room=`<div class="room"><div class="rh"><b>${esc(LB('room'))}</b><span>${ri?'':esc(LB('roomSub'))}</span></div>${ri?`<img src="${ri}" alt="미니룸">`:roomSVG()}</div>`}
+   const rec=HOME.recent.map(id=>HCARDS.find(c=>c.id===id)).filter(Boolean).slice(0,4);const L=rec.length?rec:HCARDS.slice(0,4);const sum=k=>HCARDS.reduce((a,c)=>a+(c[k]||0),0);
+   return `<div class="news"><div style="flex:1;min-width:0"><div class="sec-t">${esc(LB('news'))}</div><ul>${L.map((c,i)=>`<li data-appcard="${esc(c.id)}">${i<2?'<em>N</em>':''}${esc(c.name)}</li>`).join('')||'<li>아직 카드가 없어요</li>'}</ul></div>
+     <div class="stats"><span>카드 <b>${HCARDS.length}</b></span><span>대화 <b>${sum('logs')}</b></span><span>OOC <b>${sum('ooc')}</b></span><span>사진 <b>${sum('pics')}</b></span></div></div>${room}
+     <div><div class="sec-t">${esc(LB('friends'))} <small>${esc(LB('friendsSub'))}</small></div><ul class="gb" style="margin-top:6px">${cfg.gb.slice(-3).map(g=>`<li>· <b>${esc(g[0])}</b> — ${esc(g[1])}</li>`).join('')}</ul></div>`},
+ cards:async T=>`${secT(T,'Cards','카드 보관함 · '+HCARDS.length+'장')}${HOME.owner!==false?'<div class="hc-new"><button type="button" data-appnew>＋ 새 카드</button></div>':''}<table class="board"><thead><tr><th>번호</th><th>카드</th><th class="dt" style="text-align:right">수정</th></tr></thead><tbody>${HCARDS.map(cardRow).join('')}</tbody></table>`,
+ arecent:async T=>{const L=HOME.recent.map(id=>HCARDS.find(c=>c.id===id)).filter(Boolean);return `${secT(T,'Recent','최근 열람')}<table class="board"><tbody>${L.map(cardRow).join('')||'<tr><td>아직 연 카드가 없어요</td></tr>'}</tbody></table>`},
+ 'app-backup':async T=>`${secT(T,'Backup','백업·복원')}<p class="post">앱의 백업·복원 화면으로 가요.</p><div class="hc-new"><button type="button" data-appnav="backup">백업·복원 열기</button></div>`,
+ 'app-settings':async T=>`${secT(T,'Settings','앱 설정')}<p class="post">앱 설정 화면으로 가요.</p><div class="hc-new"><button type="button" data-appnav="settings">앱 설정 열기</button></div>`};
+function applyHome(h){document.body.classList.toggle('visitor',h.owner===false);document.body.classList.add('homemode');
+  if(!HOME&&!isHomeTabs(cfg.tabs))cfg.cardTabs=cfg.tabs;HOME=h;HCARDS=h.cards||[];
+  cfg.tabs=isHomeTabs(cfg.homeTabs)?cfg.homeTabs:HTABS();cfg.homeTabs=cfg.tabs;if(!cfg.tabs.some(t=>t.id===view))view=cfg.tabs[0].id;
+  CI={name:h.name,desc:h.line||'',photo:h.photo||'',line:'카드 '+HCARDS.length+'장'};CGAL=[];apply()}
+const _applyCard0=applyCard;
+applyCard=function(c){document.body.classList.remove('homemode');if(HOME||isHomeTabs(cfg.tabs)){cfg.homeTabs=cfg.tabs;cfg.tabs=Array.isArray(cfg.cardTabs)&&!isHomeTabs(cfg.cardTabs)?cfg.cardTabs:Object.keys(SRCS).map(k=>({id:k,src:k,title:SRCS[k],show:true}));view=cfg.tabs[0].id}HOME=null;_applyCard0(c)};
+addEventListener('message',e=>{const d=e.data;if(d&&d.v116home)applyHome(d.v116home)});
+document.addEventListener('click',e=>{if(!EMBED)return;const P=m=>{e.preventDefault();e.stopPropagation();try{smClose()}catch{}parent.postMessage(m,'*')};
+  const c=e.target.closest('[data-appcard]');if(c)return P({v116:'open',id:c.dataset.appcard});
+  const n=e.target.closest('[data-appnav]');if(n)return P({v116:'nav',view:n.dataset.appnav});
+  if(e.target.closest('[data-appnew]'))return P({v116:'new'});
+  const v=e.target.closest('[data-view]');if(v&&HOME&&/^app-/.test(v.dataset.view))return P({v116:'nav',view:v.dataset.view.slice(4)});
+  if(HOME&&e.target.closest('[data-appedit]'))return P({v116:'go',tab:'home'})},true);
+(()=>{const st=document.createElement('style');st.textContent=`.hc-av{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--b1,#ddd) center/cover;vertical-align:middle;margin-right:8px}.hc-fav{color:#D9A23C;font-style:normal;margin-right:4px}.hc-new{margin:8px 0 10px;text-align:right}.hc-new button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--pt);border-radius:var(--r3,6px);padding:6px 12px;cursor:pointer}[data-appcard]{cursor:pointer}`;document.head.appendChild(st)})();
 // ---------- 실제 화면처럼: 시안용 조작판 대신 앱 모양 ----------
 (function(){const bar=document.querySelector('.bar');if(!bar)return;
   const top=document.createElement('div');top.className='apptop';document.body.prepend(top);
