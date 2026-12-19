@@ -494,15 +494,15 @@ function roomSVG(){return `<svg viewBox="0 0 560 230" preserveAspectRatio="xMidY
   <g class="hit" data-v="memo"><rect x="40" y="150" width="170" height="44" rx="10" fill="var(--bed)"/><rect x="40" y="140" width="46" height="24" rx="8" fill="#fff"/><title>침대 — 다이어리</title></g>
   <ellipse cx="300" cy="200" rx="90" ry="18" fill="var(--rug)"/>
   <g class="hit" data-v="chars"><circle cx="292" cy="160" r="15" fill="#3A2F2B"/><rect x="280" y="174" width="24" height="26" rx="8" fill="var(--pt)"/><circle cx="326" cy="162" r="14" fill="#D8D8E0"/><rect x="314" y="175" width="24" height="26" rx="8" fill="#4A5A78"/><title>캐릭터</title></g></svg>`}
-const chip=t=>`<span class="chip" style="background:${TG[t][0]};color:${TG[t][1]}">${t}</span>`;
+const chip=t=>{const c=TG[t]||['#EEE8E2','#6E645D'];return `<span class="chip" style="background:${c[0]};color:${c[1]}">${esc(t)}</span>`};
 let oocCat='';
 const sideMode=()=>cfg.sideMode||(cfg.sideAll==='home'?'home':cfg.sideAll==='all'?'all':'cy');
 async function renderSide(){const pf=(await fileURL(cfg.pf))||CI.photo||'';const T=curTab(),src=T.src||'custom';
   if(sideMode()==='cy'&&src!=='home'){
     const F=(items)=>`<ul class="fold-l">${items.map(([lab,attr,cur])=>`<li ${attr} aria-current="${!!cur}">${esc(lab)}</li>`).join('')}</ul>`;let L='';
     if(src==='world')L=F(WORLD.map((w,i)=>[w[0],`data-sub="${i}"`,(sub??0)===i]));
-    else if(src==='ooc')L=F([['전체','data-ocat=""',!oocCat],...['비하인드','외전','설정'].map(c=>[c+' ('+OOC.filter(o=>o[2]===c).length+')',`data-ocat="${c}"`,oocCat===c])]);
-    else if(src==='intro')L=F([['카드 소개','',true],['등장인물 '+CHARS.length+'명','',false],['D+715 · 2025.01.01부터','',false]]);
+    else if(src==='ooc')L=F([['전체','data-ocat=""',!oocCat],...(EMBED?[...new Set(OOC.map(o=>o[2]).filter(Boolean))]:['비하인드','외전','설정']).map(c=>[c+' ('+OOC.filter(o=>o[2]===c).length+')',`data-ocat="${c}"`,oocCat===c])]);
+    else if(src==='intro')L=F([['카드 소개','',true],['등장인물 '+CHARS.length+'명','',false],[[CI.dday,CI.since].filter(Boolean).join(' · ')||(EMBED?'':'D+715 · 2025.01.01부터'),'',false]]);
     else if(src==='chars')L=F(CHARS.map(c=>[c[0],'',false]));
     else if(src==='backup')L=F(EPS.map(e=>[e[0]+' '+e[1],'',false]));
     else if(src==='events')L=F(EVENTS.map(e=>[e[0]+' '+e[1],'',false]));
@@ -512,18 +512,18 @@ async function renderSide(){const pf=(await fileURL(cfg.pf))||CI.photo||'';const
     else if(src==='guest')L=`<p class="intro" style="font-size:12px;color:var(--soft)">방명록 ${cfg.gb.length}개</p>`;
     else L=`<p class="intro">${esc(T.title)}</p>`;
     $('#side').innerHTML=`<div class="fold-h">${esc(T.title)}</div>${L}<div class="surf">${esc(LB('surf'))}</div>`;return}
-  $('#side').innerHTML=`<div class="today">${esc(LB('today'))} <b>${esc(cfg.mood)}</b></div>
+  $('#side').innerHTML=`${cfg.mood?`<div class="today">${esc(LB('today'))} <b>${esc(cfg.mood)}</b></div>`:''}
    <div class="pf ${pf?'':'empty'}" style="${pf?`background-image:url('${pf}')`:''}"></div>
-   <div class="pb"><p class="intro">${esc((EMBED&&CI.desc)||cfg.intro)}</p><div class="today">${esc(CI.line||'에레나 · 카이런 · D+715')}</div></div>
+   <div class="pb"><p class="intro">${esc((EMBED&&CI.desc)||cfg.intro)}</p><div class="today">${esc(CI.line||(EMBED?'':'에레나 · 카이런 · D+715'))}</div></div>
    <div class="surf">${esc(LB('surf'))}</div>`}
 async function renderMain(){applyNav(761);let h='';const T=curTab();view=T.id;const src=T.src||'custom';document.body.classList.toggle('side-home',sideMode()==='home'&&src!=='home');
   if(src==='home'){let room='';
     if(cfg.room){const ri=await fileURL(cfg.roomImg);room=`<div class="room"><div class="rh"><b>${esc(LB('room'))}</b><span>${ri?'':esc(LB('roomSub'))}</span></div>${ri?`<img src="${ri}" alt="미니룸">`:roomSVG()}</div>`}
     h=`<div class="news"><div style="flex:1;min-width:0"><div class="sec-t">${esc(LB('news'))}</div><ul>${OOC.slice(0,4).map((o,i)=>`<li data-ooc="${i}">${i<2?'<em>N</em>':''}${esc(o[1])}</li>`).join('')}</ul></div>
-     <div class="stats"><span>대화 <b>20</b></span><span>OOC <b>${OOC.length}</b></span><span>사건 <b>6</b></span><span>사진 <b>${cfg.gal.length}</b></span></div></div>
+     <div class="stats"><span>대화 <b>${EMBED?EPS.length:20}</b></span><span>OOC <b>${OOC.length}</b></span><span>사건 <b>${EMBED?EVENTS.length:6}</b></span><span>사진 <b>${EMBED?(CGAL||[]).length:cfg.gal.length}</b></span></div></div>
      ${room}
-     <div><div class="sec-t">${esc(LB('friends'))} <small>${esc(LB('friendsSub'))}</small></div><ul class="gb" style="margin-top:6px">${cfg.gb.slice(-3).map(g=>`<li>· <b>${esc(g[0])}</b> — ${esc(g[1])}</li>`).join('')}</ul></div>`}
-  if(src==='intro')h=`${secT(T,'Profile','인트로')}<div style="display:flex;gap:16px;flex-wrap:wrap"><div style="width:180px"><div class="pf ${cfg.pf?'':'empty'}" id="pf2"></div></div><div style="flex:1;min-width:200px;line-height:2"><div><b>제목</b> · ${esc(cfg.title)}</div><div><b>오늘 기분</b> · ${esc(cfg.mood)}</div><div class="post" style="margin-top:8px">${esc(cfg.intro)}</div><div style="margin-top:8px;color:var(--soft)">2025.01.01부터 · D+715</div></div></div>`;
+     <div><div class="sec-t">${esc(LB('friends'))} <small>${esc(LB('friendsSub'))}</small></div><ul class="gb" style="margin-top:6px">${(cfg.gb.slice(-3).map(g=>`<li>· <b>${esc(g[0])}</b> — ${esc(g[1])}</li>`).join('')||'<li style="color:var(--soft)">아직 일촌평이 없어요. 방명록에 한마디 남겨 보세요.</li>')}</ul></div>`}
+  if(src==='intro')h=`${secT(T,'Profile','인트로')}<div style="display:flex;gap:16px;flex-wrap:wrap"><div style="width:180px"><div class="pf ${cfg.pf?'':'empty'}" id="pf2"></div></div><div style="flex:1;min-width:200px;line-height:2"><div><b>제목</b> · ${esc((EMBED&&CI.name)||cfg.title)}</div>${cfg.mood?`<div><b>오늘 기분</b> · ${esc(cfg.mood)}</div>`:''}<div class="post" style="margin-top:8px;white-space:pre-wrap">${esc((EMBED&&(CI.intro||CI.desc))||cfg.intro||(EMBED?'아직 인트로가 없어요.':''))}</div><div style="margin-top:8px;color:var(--soft)">${esc(EMBED?[CI.since,CI.dday].filter(Boolean).join(' · '):'2025.01.01부터 · D+715')}</div></div></div>`;
   if(src==='chars')h=`${secT(T,'Characters','캐릭터')}<div class="chars">${CHARS.map(c=>`<div class="ch"><i style="background:${c[2]}"></i><div><b>${c[0]}</b><p>${c[1]}</p></div></div>`).join('')}</div>`;
   if(src==='world'&&!WORLD.length)h=`${secT(T,'World','세계관 폴더')}<p class="post" style="color:var(--soft)">아직 세계관이 없어요.</p>`;
   else if(src==='world'){const i=Math.min(sub??0,WORLD.length-1);h=`${secT(T,'World','세계관 폴더')}<div class="folders"><ul>${WORLD.map((w,k)=>`<li data-sub="${k}" aria-current="${k===i}">${esc(w[0])}</li>`).join('')}</ul><article><h3 style="margin:0 0 8px;font-family:var(--tfont);color:var(--pt)">${esc(WORLD[i][0])}</h3><div class="post">${esc(WORLD[i][1])}</div></article></div>`}
@@ -1020,12 +1020,12 @@ function shOpenAlone(id){const c=SH_SAMPLE.cards.find(x=>x.id===id);if(!c)return
   try{if(typeof CI!=='undefined'){CI.name=c.name}}catch(e){}
   window.__shAloneName=true;
   shelfHide();try{apply()}catch(e){}scrollTo(0,0)}
-function shGoHome(){if(SH_ALONE)shelfShow(SH_SAMPLE,SH_KIND);else parent.postMessage({v116:'nav',view:'home'},'*')}
+function shGoHome(){if(SH_ALONE)shelfShow(SH_SAMPLE,SH_KIND);else parent.postMessage({v116:'back'},'*')}
 if(SH_ALONE){document.addEventListener('click',e=>{const c=e.target.closest('#shelf [data-appcard]');if(c){e.preventDefault();e.stopPropagation();shOpenAlone(c.dataset.appcard);return}
   if(e.target.closest('#shelf [data-appnew],#shelf [data-appnav]')){e.preventDefault();e.stopPropagation()}},true)}
 (()=>{const b=document.createElement('button');b.type='button';b.id='shBack';b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>카드 보관함';b.onclick=shGoHome;
-  const st=document.createElement('style');st.textContent=`#shBack{position:fixed;left:62px;top:12px;z-index:30;height:38px;padding:0 14px 0 10px;border-radius:19px;border:0;background:rgba(255,255,255,.92);color:#3A2F2B;font:600 12.5px 'IBM Plex Sans KR',system-ui,sans-serif;display:inline-flex;align-items:center;gap:4px;box-shadow:0 3px 10px rgba(0,0,0,.18);cursor:pointer}body.sm-right #shBack,body.smp-tr #shBack{left:12px}body.embedded #shBack{display:none}@media (max-width:760px){#shBack{top:auto;bottom:16px;left:14px;height:38px}}`;
-  const go=()=>{document.head.appendChild(st);document.body.appendChild(b)};if(document.body)go();else addEventListener('DOMContentLoaded',go)})();
+  const st=document.createElement('style');st.textContent=`#shBack{position:fixed;left:62px;top:12px;z-index:30;height:38px;padding:0 14px 0 10px;border-radius:19px;border:0;background:rgba(255,255,255,.92);color:#3A2F2B;font:600 12.5px 'IBM Plex Sans KR',system-ui,sans-serif;display:inline-flex;align-items:center;gap:4px;box-shadow:0 3px 10px rgba(0,0,0,.18);cursor:pointer}body.sm-right #shBack,body.smp-tr #shBack{left:12px}body.shelf-on #shBack{display:none}body.embedded #shBack{z-index:2147482000}@media (max-width:760px){#shBack{top:auto;bottom:16px;left:14px;height:38px}}@media (max-width:760px){body.sh-backtop #shBack{top:12px;bottom:auto;left:62px}}`;
+  const go=()=>{document.head.appendChild(st);document.body.appendChild(b);if(document.getElementById('book'))document.body.classList.add('sh-backtop')};if(document.body)go();else addEventListener('DOMContentLoaded',go)})();
 if(SH_ALONE){try{SH_SAMPLE.txt=JSON.parse(localStorage.getItem('sh-txt-'+SH_KIND)||'{}')}catch(e){}}
 if(SH_ALONE)setTimeout(()=>{try{shelfShow(SH_SAMPLE,SH_KIND)}catch(e){console.error(e)}},0);
 /* 시안 페이지 안내 줄: 예시 데이터라는 것 + 내 추억보관함(앱)으로 가는 길 */
@@ -1042,7 +1042,11 @@ if(SH_ALONE){(function(){
 
 // ---------- 앱 안에서: 실제 카드 데이터로 채우기 ----------
 if(EMBED)document.body.classList.add('embedded');
-function applyCard(c){document.body.classList.toggle('visitor',c.owner===false);CI={name:c.name,desc:c.desc,photo:c.photo||'',line:c.name+' · '+c.dday};
+/* 앱 안(EMBED)에서는 시안용 예시(기분·소개·방명록·방문자 수·주소·예시 글)를 쓰지 않음 */
+const HP_SAMPLE={mood:'설렘',intro:DEF.intro,title:DEF.title,gb:JSON.stringify(DEF.gb)};
+function hpClean(){if(!EMBED)return;try{if(cfg.mood===HP_SAMPLE.mood)cfg.mood='';if(cfg.intro===HP_SAMPLE.intro)cfg.intro='';if(cfg.title===HP_SAMPLE.title)cfg.title='';if(JSON.stringify(cfg.gb)===HP_SAMPLE.gb)cfg.gb=[]}catch(e){}}
+if(EMBED){try{Object.keys(TG).forEach(k=>delete TG[k]);DEF.mood='';DEF.intro='';DEF.title='';DEF.gb=[];LB0.cnt='';LB0.url='';[OOC,WORLD,MEMO,CHARS,EPS,EVENTS].forEach(a=>{if(Array.isArray(a))a.length=0});CGAL=[];hpClean()}catch(e){}}
+function applyCard(c){document.body.classList.toggle('visitor',c.owner===false);CI={name:c.name,desc:c.desc,photo:c.photo||'',line:[c.name,c.dday].filter(Boolean).join(' · '),dday:c.dday||'',since:c.since||'',intro:c.intro||''};hpClean();
   OOC.length=0;c.ooc.forEach(o=>OOC.push([o.md,o.title,o.tag,o.body,o.id]));
   WORLD.length=0;c.world.forEach(w=>WORLD.push([w.t,w.b]));
   MEMO.length=0;c.memo.forEach(m=>MEMO.push([m.day,m.t,m.d]));
@@ -1067,7 +1071,7 @@ var HOMEH={
    const rec=HOME.recent.map(id=>HCARDS.find(c=>c.id===id)).filter(Boolean).slice(0,4);const L=rec.length?rec:HCARDS.slice(0,4);const sum=k=>HCARDS.reduce((a,c)=>a+(c[k]||0),0);
    return `<div class="news"><div style="flex:1;min-width:0"><div class="sec-t">${esc(LB('news'))}</div><ul>${L.map((c,i)=>`<li data-appcard="${esc(c.id)}">${i<2?'<em>N</em>':''}${esc(c.name)}</li>`).join('')||'<li>아직 카드가 없어요</li>'}</ul></div>
      <div class="stats"><span>카드 <b>${HCARDS.length}</b></span><span>대화 <b>${sum('logs')}</b></span><span>OOC <b>${sum('ooc')}</b></span><span>사진 <b>${sum('pics')}</b></span></div></div>${room}
-     <div><div class="sec-t">${esc(LB('friends'))} <small>${esc(LB('friendsSub'))}</small></div><ul class="gb" style="margin-top:6px">${cfg.gb.slice(-3).map(g=>`<li>· <b>${esc(g[0])}</b> — ${esc(g[1])}</li>`).join('')}</ul></div>`},
+     <div><div class="sec-t">${esc(LB('friends'))} <small>${esc(LB('friendsSub'))}</small></div><ul class="gb" style="margin-top:6px">${(cfg.gb.slice(-3).map(g=>`<li>· <b>${esc(g[0])}</b> — ${esc(g[1])}</li>`).join('')||'<li style="color:var(--soft)">아직 일촌평이 없어요. 방명록에 한마디 남겨 보세요.</li>')}</ul></div>`},
  cards:async T=>`${secT(T,'Cards','카드 보관함 · '+HCARDS.length+'장')}${HOME.owner!==false?'<div class="hc-new"><button type="button" data-appnew>＋ 새 카드</button></div>':''}<table class="board"><thead><tr><th>번호</th><th>카드</th><th class="dt" style="text-align:right">수정</th></tr></thead><tbody>${HCARDS.map(cardRow).join('')}</tbody></table>`,
  arecent:async T=>{const L=HOME.recent.map(id=>HCARDS.find(c=>c.id===id)).filter(Boolean);return `${secT(T,'Recent','최근 열람')}<table class="board"><tbody>${L.map(cardRow).join('')||'<tr><td>아직 연 카드가 없어요</td></tr>'}</tbody></table>`},
  'app-backup':async T=>`${secT(T,'Backup','백업·복원')}<p class="post">앱의 백업·복원 화면으로 가요.</p><div class="hc-new"><button type="button" data-appnav="backup">백업·복원 열기</button></div>`,
