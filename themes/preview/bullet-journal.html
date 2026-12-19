@@ -1407,6 +1407,10 @@ document.addEventListener('click',e=>{if(!EMBED||document.body.classList.contain
 
 if(Array.isArray(cfg.secs)&&cfg.secs.some(x=>x.src==='cards')){cfg.secs=defaultSecs()}
 
+
+/* 꾸미기 파일도 추억보관함 데이터로 (앱 안에서) */
+if(window.__TSB){putFile=b=>window.__TSB.putFile(b);getFile=id=>window.__TSB.getFile(id)}
+window.__thm={get cfg(){return cfg},saveCfg:()=>saveCfg(),putFile:b=>putFile(b),getFile:i=>getFile(i)};
 // ---------- 실제 화면처럼: 시안용 조작판 대신 앱 모양 ----------
 (function(){const bar=document.querySelector('.bar');if(!bar)return;
   const top=document.createElement('div');top.className='apptop';document.body.prepend(top);
