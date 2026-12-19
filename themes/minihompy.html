@@ -896,7 +896,7 @@ function shelfHide(){document.body.classList.remove('shelf-on')}
 document.addEventListener('click',e=>{const ed=e.target.closest('[data-appdeco]');if(ed){e.preventDefault();e.stopPropagation();if(window.parent!==window)parent.postMessage({v116:'deco',id:ed.dataset.appdeco},'*');return}const f=e.target.closest('[data-shf]');if(f){e.preventDefault();SHELF.folder=f.dataset.shf;shelfShow(SHELF.h);return}
   const s=e.target.closest('[data-shsort]');if(s){e.preventDefault();SHELF.sort=s.dataset.shsort;shelfShow(SHELF.h)}});
 (()=>{const st=document.createElement('style');st.textContent=`
-body.shelf-on>*:not(#shelf):not(script):not(style){display:none!important}
+body.shelf-on>*:not(#shelf):not(script):not(style):not(#shDemo){display:none!important}
 body:not(.shelf-on) #shelf{display:none}
 body.shelf-on{overflow:auto!important;height:auto!important;display:block!important;padding:0!important}
 #shelf{width:100%;min-height:100vh;box-sizing:border-box;font-family:'IBM Plex Sans KR',system-ui,sans-serif;color:var(--ink)}
@@ -917,7 +917,7 @@ body.shelf-on{overflow:auto!important;height:auto!important;display:block!import
 #shelf.sh-editing .sh-tk{outline:1.5px dashed var(--acc,#C2646E);outline-offset:2px;border-radius:3px;cursor:text;min-width:1em;display:inline-block}#shelf.sh-editing .sh-tk:focus{outline-style:solid;background:rgba(255,255,255,.85)}
 .sh-tkx{width:18px;height:18px;border-radius:50%;border:0;background:#C2646E;color:#fff;font-size:12px;line-height:18px;padding:0;margin:0 4px 0 2px;cursor:pointer;vertical-align:middle;display:inline-grid;place-items:center}
 .sh-phed{font-size:11.5px;color:var(--soft);display:inline-flex;align-items:center;gap:4px}
-.rg-rec ul{border-top:1px dashed var(--line);padding-top:8px!important}.rg-rec a{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:12.5px}.rg-rec i{width:6px;height:6px;border-radius:50%;background:var(--acc)}.rg-rec span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rg-rec small{font-size:11px;color:var(--soft)}
+.rg-rec ul{border-top:1px dashed var(--line);padding-top:8px!important}.rg-rec a{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:12.5px;min-width:0;max-width:100%}#shelf .rg-rec,#shelf .rg-rec ul,#shelf .rg-rec li{min-width:0;max-width:100%}#shelf .rg-rec small,#shelf .rg-rec i{flex:none}.rg-rec i{width:6px;height:6px;border-radius:50%;background:var(--acc)}.rg-rec span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rg-rec small{font-size:11px;color:var(--soft)}
 /* ===== 카드별 꾸미기 ===== */
 .sh-cell{position:relative;min-width:0}.sh-cell>.sh-it{display:flex;flex-direction:column}
 .sh-ed{position:absolute;right:-6px;top:-8px;z-index:4;width:30px;height:30px;border-radius:50%;border:0;background:#fff;color:#4A3F3A;box-shadow:0 2px 6px rgba(0,0,0,.25);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .15s}
@@ -1028,6 +1028,18 @@ if(SH_ALONE){document.addEventListener('click',e=>{const c=e.target.closest('#sh
   const go=()=>{document.head.appendChild(st);document.body.appendChild(b)};if(document.body)go();else addEventListener('DOMContentLoaded',go)})();
 if(SH_ALONE){try{SH_SAMPLE.txt=JSON.parse(localStorage.getItem('sh-txt-'+SH_KIND)||'{}')}catch(e){}}
 if(SH_ALONE)setTimeout(()=>{try{shelfShow(SH_SAMPLE,SH_KIND)}catch(e){console.error(e)}},0);
+/* 시안 페이지 안내 줄: 예시 데이터라는 것 + 내 추억보관함(앱)으로 가는 길 */
+if(SH_ALONE){(function(){
+  const onSite=/\/themes\/[^/]*$/.test(location.pathname)&&/^https?:$/.test(location.protocol);
+  const NM={ring:'링 플래너',bujo:'불렛 저널',hompy:'미니홈피',room:'미니홈피'}[SH_KIND]||'테마';
+  const st=document.createElement('style');st.textContent='#shDemo{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2147483000;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;background:rgba(43,38,34,.94);color:#F6F1EA;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);font:12.5px/1.35 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;max-width:640px;margin:0 auto}#shDemo span{flex:1 1 auto;min-width:0}#shDemo b{font-weight:700}#shDemo em{font-style:normal;opacity:.75}#shDemo a{color:#2B2622;background:#F6F1EA;border-radius:99px;padding:7px 11px;text-decoration:none;font-weight:600;white-space:nowrap;font-size:12px}#shDemo a.go{background:#E9B8B0}#shDemo button{background:none;border:0;color:inherit;font-size:15px;opacity:.7;cursor:pointer;padding:4px 6px}html.sh-demo #shBack{bottom:calc(76px + env(safe-area-inset-bottom))!important}@media(max-width:520px){#shDemo em{display:none}}';
+  document.head.appendChild(st);
+  const d=document.createElement('div');d.id='shDemo';
+  d.innerHTML='<span><b>'+NM+' 시안</b> · 예시 데이터<em> — 내 카드는 추억보관함 앱에서 이 테마로 볼 수 있어요</em></span>'+(onSite?'<a href="../">내 보관함</a><a class="go" href="../?theme='+SH_KIND+'">이 테마로 쓰기</a>':'')+'<button type="button" aria-label="안내 닫기">✕</button>';
+  d.querySelector('button').onclick=()=>{d.remove();document.documentElement.classList.remove('sh-demo')};
+  document.body.appendChild(d);document.documentElement.classList.add('sh-demo');
+})()}
+
 // ---------- 앱 안에서: 실제 카드 데이터로 채우기 ----------
 if(EMBED)document.body.classList.add('embedded');
 function applyCard(c){document.body.classList.toggle('visitor',c.owner===false);CI={name:c.name,desc:c.desc,photo:c.photo||'',line:c.name+' · '+c.dday};
