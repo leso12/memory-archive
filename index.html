@@ -34544,7 +34544,9 @@ function packHome(){let hl={};try{hl=__v21062.deco().homeLay||{}}catch(e){}
     cards:cards.map(c=>({id:c.id,name:c.name||'이름 없는 카드',desc:c.description||'',photo:c.avatar||c.cover||'',dday:ds(c),logs:(c.logBackups||[]).length,ooc:(c.oocEpisodes||[]).length,pics:(c.galleryItems||[]).length,updated:md(c.updatedAt),fav:!!c.favorite,opened:c.lastOpenedAt?md(c.lastOpenedAt):'',deco:(c.settings&&c.settings.shelf)||{},folder:c.folder||''})),
     recent:[...(state.cards||[])].filter(c=>c.lastOpenedAt).sort((a,b)=>b.lastOpenedAt.localeCompare(a.lastOpenedAt)).slice(0,12).map(c=>c.id)}}
 function place(){const m=document.querySelector('.main');if(!m||!box)return;const r=m.getBoundingClientRect();const top=Math.max(0,r.top);
-  Object.assign(box.style,{left:r.left+'px',top:top+'px',width:r.width+'px',height:Math.max(200,innerHeight-top-(document.querySelector('.v21099-mnav .sidebar')?0:0))+'px'})}
+  Object.assign(box.style,{left:r.left+'px',top:top+'px',width:r.width+'px',height:Math.max(200,innerHeight-top-navOv())+'px'})}
+/* 폰 아래 메뉴바가 떠 있으면 그만큼 테마 화면 높이를 줄여 맨 아래 내용이 가려지지 않게 */
+function navOv(){try{const a=document.querySelector('#app aside.sidebar');if(!a||!H.classList.contains('v21099-mnav'))return 0;const c=getComputedStyle(a);if(c.display==='none'||c.position!=='fixed'||c.visibility==='hidden')return 0;const r=a.getBoundingClientRect();if(r.height<10||r.top>=innerHeight)return 0;return Math.max(0,Math.round(innerHeight-r.top+6))}catch(e){return 0}}
 function send(force){if(!fr||!ready)return;const c=inCard();
   if(!c){const st=state.cards||[];const key=mode+'H'+JSON.stringify((state.settings&&state.settings.homeText)||0)+JSON.stringify(st.map(x=>x.settings&&x.settings.shelf||0))+st.length+st.map(x=>x.updatedAt||'').sort().pop()+(st.map(x=>x.lastOpenedAt||'').sort().pop()||'')+JSON.stringify((()=>{try{return __v21062.deco().homeLay}catch(e){return 0}})());if(!force&&key===sentKey)return;sentKey=key;try{fr.contentWindow.postMessage({v116home:packHome()},'*')}catch(e){}return}
   const key=mode+c.id+c.updatedAt;if(!force&&key===sentKey)return;sentKey=key;
@@ -34568,7 +34570,7 @@ addEventListener('message',e=>{if(!fr||e.source!==fr.contentWindow)return;const 
   if(d.v116==='deco'&&window.__v122deco){window.__v122deco(d.id,hero())}});
 const r0=window.render;window.render=function(){const x=r0.apply(this,arguments);requestAnimationFrame(sync);return x};
 let lastCard=null;setInterval(()=>{const c=(typeof currentCardId!=='undefined'?currentCardId:'')+'|'+(typeof currentView!=='undefined'?currentView:'');if(c!==lastCard){lastCard=c;window.__v116off=false}},400);
-addEventListener('resize',()=>{place()});addEventListener('scroll',place,true);
+addEventListener('resize',()=>{place()});addEventListener('scroll',place,true);(function wn(n){const a=document.querySelector('#app aside.sidebar');if(a&&window.ResizeObserver){new ResizeObserver(()=>place()).observe(a)}else if(n<60)setTimeout(()=>wn(n+1),250)})(0);if(window.visualViewport)visualViewport.addEventListener('resize',()=>place());
 new MutationObserver(()=>requestAnimationFrame(sync)).observe(H,{attributes:true,attributeFilter:['class']});
 requestAnimationFrame(sync);
 })();
@@ -35028,7 +35030,7 @@ const st=document.createElement('style');st.textContent=`
 .v122-in{width:100%;height:40px;border:1.5px solid #E6DFD9;border-radius:10px;padding:0 12px;font:inherit;font-size:13.5px;box-sizing:border-box}
 .v122-panel footer{display:flex;gap:8px;padding:12px 18px 16px;border-top:1px solid #EFE8E2}.v122-panel footer button{flex:1;height:44px;border-radius:12px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 .v122-reset{border:1.5px solid #E6DFD9;background:#fff;color:#2B2622}.v122-done{border:0;background:#2B2622;color:#fff}
-.v122-ed{position:absolute;right:-6px;top:-8px;z-index:4;width:30px;height:30px;border-radius:50%;border:0;background:#fff;color:#4A3F3A;box-shadow:0 2px 6px rgba(0,0,0,.25);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .15s}
+.v122-ed{position:absolute;right:6px;top:6px;z-index:4;width:30px;height:30px;border-radius:50%;border:0;background:#fff;color:#4A3F3A;box-shadow:0 2px 6px rgba(0,0,0,.25);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .15s}
 .v117-card:hover .v122-ed,.v122-ed:focus-visible{opacity:1}@media (hover:none){.v122-ed{opacity:.92}}
 .v117 .sh-stk{position:absolute;z-index:3;width:calc(38px * var(--ss,1));height:calc(38px * var(--ss,1));pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}.v117 .sh-stk svg{width:100%;height:100%;display:block}
 .v117 .sh-stk.p-tr{right:6px;top:6px;transform:rotate(12deg)}.v117 .sh-stk.p-tl{left:8px;top:6px;transform:rotate(-12deg)}.v117 .sh-stk.p-br{right:8px;bottom:8px}.v117 .sh-stk.p-bl{left:48px;bottom:8px}.v117 .sh-stk.p-c{left:50%;top:50%;transform:translate(-50%,-50%) rotate(-6deg)}
@@ -35062,6 +35064,29 @@ const st=document.createElement('style');st.textContent=`
     clean();
   }
   setTimeout(go,300);
+})();
+
+/* v2.10.127 폰 아래 메뉴바 — 좌우 여백이 있으면 폭을 그 안에 맞추고(오른쪽 잘림 방지),
+   화면 맨 아래 내용이 메뉴바에 가려지지 않게 실제 메뉴 높이만큼 아래 여백을 자동으로 둠 (글자 크기를 키운 폰 포함) */
+(function(){
+  var st=document.createElement('style');st.id='v21127-navfit-style';
+  st.textContent='html.v21099-mnav:not(#nf1):not(#nf2):not(#nf3):not(#nf4) body #app aside.sidebar{width:auto!important;max-width:none!important;box-sizing:border-box!important}'+
+    'html.v127-navpad:not(#nf1):not(#nf2):not(#nf3) body #app .main{padding-bottom:calc(var(--v127-navh,96px) + 18px)!important}';
+  document.head.appendChild(st);
+  var H=document.documentElement,raf=0,last='';
+  function fit(){raf=0;
+    var a=document.querySelector('#app aside.sidebar');
+    var on=!!a&&H.classList.contains('v21099-mnav')&&getComputedStyle(a).display!=='none'&&getComputedStyle(a).position==='fixed';
+    var r=on?a.getBoundingClientRect():null;
+    if(on&&(r.height<10||r.top>innerHeight))on=false;
+    var v=on?Math.round(innerHeight-r.top)+'px':'';
+    var key=(on?'1':'0')+v;if(key===last)return;last=key;
+    if(on){H.style.setProperty('--v127-navh',v);H.classList.add('v127-navpad')}else{H.classList.remove('v127-navpad')}
+  }
+  function q(){if(!raf)raf=requestAnimationFrame(fit)}
+  addEventListener('resize',q);if(window.visualViewport)visualViewport.addEventListener('resize',q);
+  new MutationObserver(q).observe(H,{attributes:true,attributeFilter:['class']});
+  var tries=0;(function wait(){var a=document.querySelector('#app aside.sidebar');if(a&&window.ResizeObserver){new ResizeObserver(q).observe(a);var app=document.getElementById('app');if(app)new MutationObserver(q).observe(app,{childList:true})}else if(tries++<100)setTimeout(wait,200);q()})();
 })();
 
 </script>
