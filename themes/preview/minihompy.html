@@ -523,7 +523,7 @@ async function renderMain(){applyNav(761);let h='';const T=curTab();view=T.id;co
   if(src==='home'){let room='';
     if(cfg.room){const ri=await fileURL(cfg.roomImg);room=`<div class="room"><div class="rh"><b>${esc(LB('room'))}</b><span>${ri?'':esc(LB('roomSub'))}</span></div>${ri?`<img src="${ri}" alt="미니룸">`:roomSVG()}</div>`}
     h=`<div class="news"><div style="flex:1;min-width:0"><div class="sec-t">${esc(LB('news'))}</div><ul>${OOC.slice(0,4).map((o,i)=>`<li data-ooc="${i}">${i<2?'<em>N</em>':''}${esc(o[1])}</li>`).join('')}</ul></div>
-     <div class="stats"><span>대화 <b>${EMBED?EPS.length:20}</b></span><span>OOC <b>${OOC.length}</b></span><span>사건 <b>${EMBED?EVENTS.length:6}</b></span><span>사진 <b>${EMBED?(CGAL||[]).length:cfg.gal.length}</b></span></div></div>
+     <div class="stats">${window.__appStat?`<span>${esc(window.__appStat)}</span>`:`<span>대화 <b>${EMBED?EPS.length:20}</b></span><span>OOC <b>${OOC.length}</b></span><span>사건 <b>${EMBED?EVENTS.length:6}</b></span><span>사진 <b>${EMBED?(CGAL||[]).length:cfg.gal.length}</b></span>`}</div></div>
      ${room}
      <div><div class="sec-t">${esc(LB('friends'))} <small>${esc(LB('friendsSub'))}</small></div><ul class="gb" style="margin-top:6px">${(cfg.gb.slice(-3).map(g=>`<li>· <b>${esc(g[0])}</b> — ${esc(g[1])}</li>`).join('')||'<li style="color:var(--soft)">아직 일촌평이 없어요. 방명록에 한마디 남겨 보세요.</li>')}</ul></div>`}
   if(src==='intro')h=`${secT(T,'Profile','인트로')}<div style="display:flex;gap:16px;flex-wrap:wrap"><div style="width:180px"><div class="pf ${cfg.pf?'':'empty'}" id="pf2"></div></div><div style="flex:1;min-width:200px;line-height:2"><div><b>제목</b> · ${esc((EMBED&&CI.name)||cfg.title)}</div>${cfg.mood?`<div><b>오늘 기분</b> · ${esc(cfg.mood)}</div>`:''}<div class="post" style="margin-top:8px;white-space:pre-wrap">${esc((EMBED&&(CI.intro||CI.desc))||cfg.intro||(EMBED?'아직 인트로가 없어요.':''))}</div><div style="margin-top:8px;color:var(--soft)">${esc(EMBED?[CI.since,CI.dday].filter(Boolean).join(' · '):'2025.01.01부터 · D+715')}</div></div></div>`;
@@ -1046,6 +1046,19 @@ if(SH_ALONE){(function(){
 
 /* 앱 아래 메뉴바 높이만큼 홈 맨 아래 여백 (앱이 알려 줌) */
 addEventListener('message',e=>{const d=e.data;if(d&&typeof d.v116pad==='number')document.documentElement.style.setProperty('--appnav',Math.max(0,d.v116pad)+'px')});
+/* 앱의 카드 꾸미기(포인트 색·안쪽 배경·숫자 표시)를 테마 화면에 반영 + 스크롤을 앱에 알려 커버 스티커가 같이 움직이게 */
+if(window.parent!==window){let st=null,rq=0;
+  addEventListener('scroll',()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;try{parent.postMessage({v116scroll:Math.round(scrollY)},'*')}catch(e){}})},{passive:true});
+  addEventListener('message',e=>{const d=e.data;if(!d||!d.v116look)return;const L=d.v116look;
+    if(!st){st=document.createElement('style');st.id='applook';document.head.appendChild(st)}
+    const a=L.acc&&/^#[0-9a-f]{3,8}$|^rgb|^hsl/i.test(L.acc)?L.acc:'';const bg=L.bg&&!/[<>{}]/.test(L.bg)?L.bg:'';
+    const K=SH_KIND;let css='';
+    if(a){css+=K==='hompy'?`:root{--pt:${a}!important;--tab:${a}!important;--frame:color-mix(in srgb,${a} 60%,#fff)!important}`
+      :`:root{--cover:${a}!important}#tabs button[aria-current=true]{background:${a}!important;color:#fff!important}.pager{color:${a}!important}`}
+    if(bg)css+=`html body{background:${bg}!important;background-attachment:fixed!important}`;
+    st.textContent=css;
+    const s=typeof L.stat==='string'&&L.stat?L.stat:'';if(window.__appStat!==s){window.__appStat=s;try{typeof renderMain==='function'&&SH_KIND==='hompy'&&renderMain()}catch(x){}}})}
+
 // ---------- 앱 안에서: 실제 카드 데이터로 채우기 ----------
 if(EMBED)document.body.classList.add('embedded');
 /* 앱 안(EMBED)에서는 시안용 예시(기분·소개·방명록·방문자 수·주소·예시 글)를 쓰지 않음 */

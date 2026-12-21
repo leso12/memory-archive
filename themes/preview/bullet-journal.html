@@ -1361,6 +1361,19 @@ if(SH_ALONE){(function(){
 
 /* 앱 아래 메뉴바 높이만큼 홈 맨 아래 여백 (앱이 알려 줌) */
 addEventListener('message',e=>{const d=e.data;if(d&&typeof d.v116pad==='number')document.documentElement.style.setProperty('--appnav',Math.max(0,d.v116pad)+'px')});
+/* 앱의 카드 꾸미기(포인트 색·안쪽 배경·숫자 표시)를 테마 화면에 반영 + 스크롤을 앱에 알려 커버 스티커가 같이 움직이게 */
+if(window.parent!==window){let st=null,rq=0;
+  addEventListener('scroll',()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;try{parent.postMessage({v116scroll:Math.round(scrollY)},'*')}catch(e){}})},{passive:true});
+  addEventListener('message',e=>{const d=e.data;if(!d||!d.v116look)return;const L=d.v116look;
+    if(!st){st=document.createElement('style');st.id='applook';document.head.appendChild(st)}
+    const a=L.acc&&/^#[0-9a-f]{3,8}$|^rgb|^hsl/i.test(L.acc)?L.acc:'';const bg=L.bg&&!/[<>{}]/.test(L.bg)?L.bg:'';
+    const K=SH_KIND;let css='';
+    if(a){css+=K==='hompy'?`:root{--pt:${a}!important;--tab:${a}!important;--frame:color-mix(in srgb,${a} 60%,#fff)!important}`
+      :`:root{--cover:${a}!important}#tabs button[aria-current=true]{background:${a}!important;color:#fff!important}.pager{color:${a}!important}`}
+    if(bg)css+=`html body{background:${bg}!important;background-attachment:fixed!important}`;
+    st.textContent=css;
+    const s=typeof L.stat==='string'&&L.stat?L.stat:'';if(window.__appStat!==s){window.__appStat=s;try{typeof renderMain==='function'&&SH_KIND==='hompy'&&renderMain()}catch(x){}}})}
+
 // ---------- 앱 안에서: 실제 카드 데이터로 채우기 ----------
 const EMBED=window.parent!==window;let CID='';
 /* 앱 안(EMBED)에서는 시안용 예시 데이터를 처음부터 비움 — 카드 데이터가 비어 있으면 빈 채로 보이게 */
