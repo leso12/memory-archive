@@ -700,7 +700,7 @@ function flip(dir,to){busy=true;flipping=true;
 // ---------- 크기 ----------
 function size(){const vw=innerWidth;applyNav(820);const TP=tabPos();['right','left','top','bottom'].forEach(k=>document.body.classList.toggle('tp-'+k,TP===k));document.body.classList.toggle('tfold',tabFolded());const horiz=TP==='top'||TP==='bottom',side=TP==='right'||TP==='left';const vh=innerHeight-90-(horiz?40:0);one=sw2.getAttribute('aria-checked')==='true'||vw<820;
   document.body.classList.toggle('one',one);
-  const ratio={a5:.712,b6:.64,sq:.9,wide:1.15}[cfg.ratio]||.712;let ph=Math.min(vh-40,one?(vw-100)/ratio:(vw-140)/(2*ratio));ph=Math.max(360,Math.min(ph,640));let pwF=0;if(vw<820){const bar=(document.querySelector('.bar')||{offsetHeight:56}).offsetHeight||56;const padX=42,padY=28;const hAv=Math.max(300,innerHeight-62-52-padY-14);if(cfg.phoneFit!==false){pwF=Math.max(220,vw-padX-20-(side?32:0));ph=hAv-(horiz?40:0)}else{ph=Math.max(300,Math.min((vw-padX-20-(side?32:0))/ratio,hAv-(horiz?40:0)))}}
+  const ratio={a5:.712,b6:.64,sq:.9,wide:1.15}[cfg.ratio]||.712;let ph=Math.min(vh-40,one?(vw-(vw<560?60:100))/ratio:(vw-140)/(2*ratio));ph=Math.max(360,Math.min(ph,640));let pwF=0;if(vw<820){const bar=(document.querySelector('.bar')||{offsetHeight:56}).offsetHeight||56;const padX=(window.parent!==window?16:42),padY=28;const hAv=Math.max(300,innerHeight-62-52-padY-14);if(cfg.phoneFit!==false){pwF=Math.max(220,vw-padX-20-(side?32:0));ph=hAv-(horiz?40:0)}else{ph=Math.max(300,Math.min((vw-padX-20-(side?32:0))/ratio,hAv-(horiz?40:0)))}}
   R.style.setProperty('--pw',Math.round(pwF||ph*ratio)+'px');R.style.setProperty('--ph',Math.round(ph)+'px');
   R.style.setProperty('--th',Math.min(Math.max(one?50:44,Math.round(ph/11)),Math.floor((ph-30)/Math.max(4,SECTIONS.length||4))-4)+'px');sw2.style.display=vw<820?'none':'';
   const keep=pages[cur]&&pages[cur].sec;build();
@@ -1341,7 +1341,7 @@ function shOpenAlone(id){const c=SH_SAMPLE.cards.find(x=>x.id===id);if(!c)return
 function shGoHome(){if(SH_ALONE)shelfShow(SH_SAMPLE,SH_KIND);else parent.postMessage({v116:'back'},'*')}
 if(SH_ALONE){document.addEventListener('click',e=>{const c=e.target.closest('#shelf [data-appcard]');if(c){e.preventDefault();e.stopPropagation();shOpenAlone(c.dataset.appcard);return}
   if(e.target.closest('#shelf [data-appnew],#shelf [data-appnav]')){e.preventDefault();e.stopPropagation()}},true)}
-(()=>{const b=document.createElement('button');b.type='button';b.id='shBack';b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>카드 보관함';b.onclick=shGoHome;
+(()=>{const b=document.createElement('button');b.type='button';b.id='shBack';b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>홈';b.onclick=shGoHome;
   const st=document.createElement('style');st.textContent=`#shBack{position:fixed;left:62px;top:12px;z-index:30;height:38px;padding:0 14px 0 10px;border-radius:19px;border:0;background:rgba(255,255,255,.92);color:#3A2F2B;font:600 12.5px 'IBM Plex Sans KR',system-ui,sans-serif;display:inline-flex;align-items:center;gap:4px;box-shadow:0 3px 10px rgba(0,0,0,.18);cursor:pointer}body.sm-right #shBack,body.smp-tr #shBack{left:12px}body.shelf-on #shBack{display:none}body.embedded #shBack{display:none!important}body.embedded #shelf{padding-bottom:calc(var(--appnav,0px) + 12px)!important}@media (max-width:760px){#shBack{top:auto;bottom:16px;left:14px;height:38px}}@media (max-width:760px){body.sh-backtop #shBack{top:12px;bottom:auto;left:62px}}`;
   const go=()=>{document.head.appendChild(st);document.body.appendChild(b);if(document.getElementById('book'))document.body.classList.add('sh-backtop')};if(document.body)go();else addEventListener('DOMContentLoaded',go)})();
 if(SH_ALONE){try{SH_SAMPLE.txt=JSON.parse(localStorage.getItem('sh-txt-'+SH_KIND)||'{}')}catch(e){}}
@@ -1370,10 +1370,28 @@ if(window.parent!==window){let st=null,rq=0;
     const K=SH_KIND;let css='';
     if(a){css+=K==='hompy'?`:root{--pt:${a}!important;--tab:${a}!important;--frame:color-mix(in srgb,${a} 60%,#fff)!important}`
       :`:root{--cover:${a}!important}#tabs button[aria-current=true]{background:${a}!important;color:#fff!important}.pager{color:${a}!important}`}
-    if(bg)css+=`html body{background:${bg}!important;background-attachment:fixed!important}`;
+    if(bg)css+=`html,html body,#shelf{background:transparent!important}#applookbg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:${bg};transform:translateZ(0)}`;
+    let lb=document.getElementById('applookbg');if(bg&&!lb){lb=document.createElement('div');lb.id='applookbg';document.body.prepend(lb)}if(!bg&&lb)lb.remove();
     st.textContent=css;
     const s=typeof L.stat==='string'&&L.stat?L.stat:'';if(window.__appStat!==s){window.__appStat=s;try{typeof renderMain==='function'&&SH_KIND==='hompy'&&renderMain()}catch(x){}}})}
 
+
+/* 테마 화면 안에서 구역(탭·메뉴)을 옮기면 앱 방문 기록에 남겨서, 폰 뒤로가기가 이전 구역으로 돌아가게 */
+if(window.parent!==window){let restoring=false;
+  const inCardMode=()=>!document.body.classList.contains('homemode')&&!document.body.classList.contains('shelf-on');
+  const send=s=>{if(restoring||!inCardMode())return;try{parent.postMessage({v116:'secnav',s},'*')}catch(e){}};
+  if(SH_KIND!=='hompy'){
+    document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#tabs [data-tab],#toc [data-tab],[data-go]');if(!t||!inCardMode())return;let before;try{before=cur}catch(x){return}
+      setTimeout(()=>{try{if(cur!==before)send('p:'+cur)}catch(x){}},(+cfg.speed||700)+200)},true);
+  }else{
+    setTimeout(()=>{if(typeof renderMain!=='function')return;const orig=renderMain;let lastK=null,lastCard=false;
+      renderMain=function(){const r=orig.apply(this,arguments);try{const k=view+'|'+(sub==null?'':sub);const cm=inCardMode();if(cm&&lastCard&&lastK!==null&&k!==lastK)send(k);lastK=k;lastCard=cm}catch(x){}return r}},0);
+  }
+  addEventListener('message',e=>{const d=e.data;if(!d||!('v116goto' in d))return;restoring=true;try{const g=d.v116goto;
+    if(SH_KIND!=='hompy'){const n=g?Math.max(0,parseInt(String(g).slice(2))||0):0;const s=typeof step==='function'?step():1;cur=Math.min(n-(n%s),Math.max(0,pages.length-1));render()}
+    else{const parts=g?String(g).split('|'):[cfg.tabs[0].id,''];view=cfg.tabs.some(t=>t.id===parts[0])?parts[0]:cfg.tabs[0].id;const sb=parts[1]||'';sub=sb===''?null:(isNaN(+sb)?sb:+sb);renderMain()}}catch(x){}
+    setTimeout(()=>{restoring=false},80)});
+}
 // ---------- 앱 안에서: 실제 카드 데이터로 채우기 ----------
 const EMBED=window.parent!==window;let CID='';
 /* 앱 안(EMBED)에서는 시안용 예시 데이터를 처음부터 비움 — 카드 데이터가 비어 있으면 빈 채로 보이게 */
@@ -1381,7 +1399,7 @@ if(EMBED){try{[OOC,WORLD,MEMO,CHARS,EPS,EVENTS].forEach(a=>{if(Array.isArray(a))
 /* 이어 읽기·새 백업 등 버튼 → 앱의 같은 동작 */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-appact]');if(!b||!EMBED||document.body.classList.contains('editing'))return;e.preventDefault();e.stopPropagation();const ds=Object.assign({},b.dataset);delete ds.appact;parent.postMessage({v116:'act',action:b.dataset.appact,ds},'*')},true);
 if(EMBED)document.body.classList.add('embedded');
-function applyCard(c){document.body.classList.toggle('visitor',c.owner===false);CID=c.id;CARDINFO={name:c.name,dday:c.dday,since:c.since,desc:c.desc,photo:c.photo||''};
+function applyCard(c){document.body.classList.toggle('visitor',c.owner===false);if(CID!==c.id){try{cur=0}catch(e){}}CID=c.id;CARDINFO={name:c.name,dday:c.dday,since:c.since,desc:c.desc,photo:c.photo||''};
   OOC.length=0;c.ooc.forEach(o=>OOC.push([o.d,o.w,o.title,o.sub,o.tag,o.body,o.id]));
   WORLD.length=0;c.world.forEach(w=>WORLD.push([w.t,w.b]));
   MEMO.length=0;c.memo.forEach(m=>MEMO.push([m.d,m.t]));
@@ -1419,7 +1437,7 @@ autoRows=function(s){const k=s.src;if(!HOME&&['ahome','cards','arecent','app-bac
   if(k==='app-backup')return [`<p class="b-text">앱의 백업·복원 화면으로 가요.</p>`,`<div class="btns"><button class="p" data-appnav="backup">백업·복원 열기</button></div>`];
   if(k==='app-settings')return [`<p class="b-text">앱 설정 화면으로 가요.</p>`,`<div class="btns"><button class="p" data-appnav="settings">앱 설정 열기</button></div>`];
   return _autoRows0(s)};
-function applyHome(h){document.body.classList.toggle('visitor',h.owner===false);document.body.classList.add('homemode');HOME=h;HCARDS=h.cards||[];CID='';
+function applyHome(h){document.body.classList.toggle('visitor',h.owner===false);if(CID||!HOME){try{cur=0}catch(e){}}document.body.classList.add('homemode');HOME=h;HCARDS=h.cards||[];CID='';
   CARDINFO={name:h.name,dday:'카드 '+HCARDS.length+'장',since:h.line||'',desc:h.line||'',photo:h.photo||''};GAL=[];
   let per=null;try{per=JSON.parse(localStorage.getItem(PFX+'-home')||'null')}catch{}
   cfg.secs=per&&Array.isArray(per.secs)&&per.secs.some(x=>x.src==='cards')?per.secs:homeSecs();cfg.rib=per?per.rib:null;shelfShow(h,MODE==='bujo'?'bujo':'ring')}

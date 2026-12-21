@@ -273,6 +273,7 @@ body.visitor [data-smutil=deco],body.visitor [data-appedit],body.visitor #drawer
 
 /* v2.10.127 버튼끼리 붙지 않게 */
 .tabs{gap:5px!important}.hp-tabs{gap:5px!important}
+@media (max-width:760px){html body .wrap{padding-left:12px;padding-right:12px}}
 </style>
 </head>
 <body class="bg-grid fr-dash tb-folder">
@@ -1026,7 +1027,7 @@ function shOpenAlone(id){const c=SH_SAMPLE.cards.find(x=>x.id===id);if(!c)return
 function shGoHome(){if(SH_ALONE)shelfShow(SH_SAMPLE,SH_KIND);else parent.postMessage({v116:'back'},'*')}
 if(SH_ALONE){document.addEventListener('click',e=>{const c=e.target.closest('#shelf [data-appcard]');if(c){e.preventDefault();e.stopPropagation();shOpenAlone(c.dataset.appcard);return}
   if(e.target.closest('#shelf [data-appnew],#shelf [data-appnav]')){e.preventDefault();e.stopPropagation()}},true)}
-(()=>{const b=document.createElement('button');b.type='button';b.id='shBack';b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>카드 보관함';b.onclick=shGoHome;
+(()=>{const b=document.createElement('button');b.type='button';b.id='shBack';b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>홈';b.onclick=shGoHome;
   const st=document.createElement('style');st.textContent=`#shBack{position:fixed;left:62px;top:12px;z-index:30;height:38px;padding:0 14px 0 10px;border-radius:19px;border:0;background:rgba(255,255,255,.92);color:#3A2F2B;font:600 12.5px 'IBM Plex Sans KR',system-ui,sans-serif;display:inline-flex;align-items:center;gap:4px;box-shadow:0 3px 10px rgba(0,0,0,.18);cursor:pointer}body.sm-right #shBack,body.smp-tr #shBack{left:12px}body.shelf-on #shBack{display:none}body.embedded #shBack{display:none!important}body.embedded #shelf{padding-bottom:calc(var(--appnav,0px) + 12px)!important}@media (max-width:760px){#shBack{top:auto;bottom:16px;left:14px;height:38px}}@media (max-width:760px){body.sh-backtop #shBack{top:12px;bottom:auto;left:62px}}`;
   const go=()=>{document.head.appendChild(st);document.body.appendChild(b);if(document.getElementById('book'))document.body.classList.add('sh-backtop')};if(document.body)go();else addEventListener('DOMContentLoaded',go)})();
 if(SH_ALONE){try{SH_SAMPLE.txt=JSON.parse(localStorage.getItem('sh-txt-'+SH_KIND)||'{}')}catch(e){}}
@@ -1055,10 +1056,28 @@ if(window.parent!==window){let st=null,rq=0;
     const K=SH_KIND;let css='';
     if(a){css+=K==='hompy'?`:root{--pt:${a}!important;--tab:${a}!important;--frame:color-mix(in srgb,${a} 60%,#fff)!important}`
       :`:root{--cover:${a}!important}#tabs button[aria-current=true]{background:${a}!important;color:#fff!important}.pager{color:${a}!important}`}
-    if(bg)css+=`html body{background:${bg}!important;background-attachment:fixed!important}`;
+    if(bg)css+=`html,html body,#shelf{background:transparent!important}#applookbg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:${bg};transform:translateZ(0)}`;
+    let lb=document.getElementById('applookbg');if(bg&&!lb){lb=document.createElement('div');lb.id='applookbg';document.body.prepend(lb)}if(!bg&&lb)lb.remove();
     st.textContent=css;
     const s=typeof L.stat==='string'&&L.stat?L.stat:'';if(window.__appStat!==s){window.__appStat=s;try{typeof renderMain==='function'&&SH_KIND==='hompy'&&renderMain()}catch(x){}}})}
 
+
+/* 테마 화면 안에서 구역(탭·메뉴)을 옮기면 앱 방문 기록에 남겨서, 폰 뒤로가기가 이전 구역으로 돌아가게 */
+if(window.parent!==window){let restoring=false;
+  const inCardMode=()=>!document.body.classList.contains('homemode')&&!document.body.classList.contains('shelf-on');
+  const send=s=>{if(restoring||!inCardMode())return;try{parent.postMessage({v116:'secnav',s},'*')}catch(e){}};
+  if(SH_KIND!=='hompy'){
+    document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#tabs [data-tab],#toc [data-tab],[data-go]');if(!t||!inCardMode())return;let before;try{before=cur}catch(x){return}
+      setTimeout(()=>{try{if(cur!==before)send('p:'+cur)}catch(x){}},(+cfg.speed||700)+200)},true);
+  }else{
+    setTimeout(()=>{if(typeof renderMain!=='function')return;const orig=renderMain;let lastK=null,lastCard=false;
+      renderMain=function(){const r=orig.apply(this,arguments);try{const k=view+'|'+(sub==null?'':sub);const cm=inCardMode();if(cm&&lastCard&&lastK!==null&&k!==lastK)send(k);lastK=k;lastCard=cm}catch(x){}return r}},0);
+  }
+  addEventListener('message',e=>{const d=e.data;if(!d||!('v116goto' in d))return;restoring=true;try{const g=d.v116goto;
+    if(SH_KIND!=='hompy'){const n=g?Math.max(0,parseInt(String(g).slice(2))||0):0;const s=typeof step==='function'?step():1;cur=Math.min(n-(n%s),Math.max(0,pages.length-1));render()}
+    else{const parts=g?String(g).split('|'):[cfg.tabs[0].id,''];view=cfg.tabs.some(t=>t.id===parts[0])?parts[0]:cfg.tabs[0].id;const sb=parts[1]||'';sub=sb===''?null:(isNaN(+sb)?sb:+sb);renderMain()}}catch(x){}
+    setTimeout(()=>{restoring=false},80)});
+}
 // ---------- 앱 안에서: 실제 카드 데이터로 채우기 ----------
 if(EMBED)document.body.classList.add('embedded');
 /* 앱 안(EMBED)에서는 시안용 예시(기분·소개·방명록·방문자 수·주소·예시 글)를 쓰지 않음 */
