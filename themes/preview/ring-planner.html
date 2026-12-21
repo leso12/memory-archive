@@ -328,6 +328,7 @@ body.visitor [data-smutil=deco],body.visitor [data-smutil=pedit],body.visitor [d
 .ti{width:16px;height:16px;display:block;flex:none}.ti.tt{width:auto;min-width:16px;height:auto;font-size:14px;line-height:1;text-align:center;font-weight:700}img.ti{object-fit:contain}
 .tipick{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.tipick button{aspect-ratio:1;border:1px solid #EEE7E2;border-radius:10px;background:#fff;display:grid;place-items:center;cursor:pointer;color:#2B2622;padding:0}.tipick button[aria-pressed=true]{border-color:#2B2622;background:#2B2622;color:#fff}.tipick .ti{width:20px;height:20px}
 .tiin{width:96px;height:38px;border:1px solid #E6DFD9;border-radius:10px;padding:0 10px;font:inherit;font-size:13px;text-align:center}
+body.nav-none #smCorner,body.nav-none #tabs,body.nav-none nav.tabs,body.nav-none .hp-tabs,body.nav-none .smtab,body.nav-none .foldtab{display:none!important}
 .navbox{border:1px solid #EEE7E2;border-radius:14px;padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}.navbox.now{border-color:#2B2622}.navbox .lab{margin:0!important}.navbox .lab em{font-style:normal;font-size:10.5px;background:#2B2622;color:#fff;border-radius:8px;padding:2px 7px;margin-left:6px;vertical-align:1px}.navbox .sub{font-size:11.5px;color:#6E645D}
 .smbrand{font-family:var(--sm-tfont);font-size:22px;color:var(--sm-fg);margin:0 4px 18px;line-height:1.2}.smbrand b{color:var(--sm-acc)}
 .smgroups{display:flex;flex-direction:column;gap:14px}
@@ -375,6 +376,7 @@ body.shell:has(.apptop>*){padding-top:62px}
 .pager{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;font-family:'IBM Plex Sans KR',sans-serif;font-size:12.5px;color:var(--soft,#76655D)}
 .pager button{width:34px;height:34px;border-radius:50%;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:color-mix(in srgb,#fff 70%,transparent);color:inherit;font-size:18px;line-height:1;cursor:pointer;padding:0}
 .pager button:disabled{opacity:.3;cursor:default}
+body.pg-num .pager button{display:none}body.pg-off .pager{display:none}
 .cdp{position:fixed!important;right:16px;bottom:16px;z-index:65;display:flex!important;flex-direction:row-reverse;align-items:center;gap:8px;height:auto!important;padding:0!important;border:0!important;background:none!important;max-width:none!important;box-shadow:none!important}
 .cdp .disc{width:58px!important;height:58px!important;border-radius:50%;cursor:pointer;flex:none;border:3px solid #fff;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);background:conic-gradient(#F3E9EE,#DCE6F2,#F2E6DA,#E8E0F3,#F3E9EE)!important;position:relative}
 .cdp .disc::after{content:"";position:absolute;inset:21px!important;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.08)}
@@ -707,7 +709,7 @@ function size(){const vw=innerWidth;applyNav(820);const TP=tabPos();['right','le
 const FONTS={gowun:"'Gowun Batang',serif",dodum:"'Gowun Dodum',sans-serif",gaegu:"'Gaegu',cursive",plex:"'IBM Plex Sans KR',sans-serif",pen:"'Nanum Pen Script',cursive"};
 const RING={silver:['#F6F6F6','#B9B9B9','#8E8E8E'],gold:['#FFF4C8','#D9B256','#A9822E'],rose:['#FFE6E0','#D9A093','#A9705F'],black:['#6A6A6A','#2E2E2E','#111'],clear:['#fff','#ddd','#bbb']};
 let userFontLoaded='';
-async function apply(){if(!Array.isArray(cfg.secs)||!cfg.secs.length)cfg.secs=(typeof HOME!=='undefined'&&HOME&&typeof homeSecs==='function')?homeSecs():defaultSecs();
+async function apply(){try{pagerMode()}catch(e){}if(!Array.isArray(cfg.secs)||!cfg.secs.length)cfg.secs=(typeof HOME!=='undefined'&&HOME&&typeof homeSecs==='function')?homeSecs():defaultSecs();
   R.style.setProperty('--cover',cfg.cover);R.style.setProperty('--paper',cfg.paperColor);R.style.setProperty('--ink',cfg.ink);
   R.style.setProperty('--acc',cfg.acc);R.style.setProperty('--band',cfg.band);R.style.setProperty('--ribbon',cfg.ribbon);R.style.setProperty('--soft',`color-mix(in srgb,${cfg.ink} 70%,${cfg.paperColor})`);R.style.setProperty('--line',`color-mix(in srgb,${cfg.ink} 14%,${cfg.paperColor})`);
   const rg=RING[cfg.ring]||RING.silver;R.style.setProperty('--ring1',rg[0]);R.style.setProperty('--ring2',rg[1]);R.style.setProperty('--ring3',rg[2]);
@@ -752,6 +754,8 @@ function drawer(){
     <div class="grp"><div class="lab">MP3 올리기</div><label class="up">MP3·M4A·OGG 여러 개 올리기<input type="file" accept="audio/*" multiple data-mp3></label></div>
     <div class="grp"><div class="lab">유튜브 링크</div><div class="addyt"><input id="ytin" placeholder="https://youtu.be/…" inputmode="url"><button class="btn" id="ytadd">넣기</button></div><p class="hint">유튜브는 작은 영상 창으로 함께 재생돼요. 광고가 나오는지는 영상·채널 설정에 따라 달라요.</p></div>`;
   if(dtab==='flip')h=`<div class="grp"><div class="lab">넘김 효과</div>${chips('anim',[[true,'켜기'],[false,'끄기']])}</div>
+    <div class="grp"><div class="lab">쪽 넘기는 방법</div>${chips('flipTap',[[true,'가장자리 누르기·끌기'],[false,'버튼으로만']])}<p class="hint" style="margin:6px 0 0">책 왼쪽·오른쪽 가장자리를 누르거나, 옆으로 끌어서 넘겨요.</p></div>
+    <div class="grp"><div class="lab">책 아래 쪽 표시</div>${chips('pager',[['full','‹ 쪽수 ›'],['num','쪽수만'],['off','숨기기']])}</div>
     <div class="grp"><label for="spd">넘기는 빠르기</label><input id="spd" type="range" min="350" max="1400" step="50" value="${cfg.speed}"></div>
     <div class="grp"><button class="btn" id="reset">꾸미기 처음으로</button></div>`;
   if(dtab==='menu')h=tabExtra();if(dtab==='paper')h+=paperExtra();if(dtab==='adv')h=advPanel();
@@ -812,6 +816,18 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches&&localStorage.getItem(
 syncSw();
 $('#pedit').onclick=()=>{dtab='page';D.classList.add('open');drawer()};
 $('#deco').onclick=()=>{D.classList.toggle('open');drawer()};
+/* 가장자리 누르기·끌어서 넘기기 */
+(function(){let sx=0,sy=0,st=0,sw=false;const tapOn=()=>cfg.flipTap!==false;
+  const skip=t=>t.closest('button,a,input,textarea,select,label,[contenteditable=true],[data-go],[data-tab],[data-appact],audio,video,iframe,.leaf');
+  book.addEventListener('pointerdown',e=>{if(!tapOn()||e.button>0)return;sx=e.clientX;sy=e.clientY;st=Date.now();sw=false},{passive:true});
+  book.addEventListener('pointerup',e=>{if(!tapOn()||!st)return;const dx=e.clientX-sx,dy=e.clientY-sy;st=0;
+    if(Math.abs(dx)>45&&Math.abs(dy)<Math.abs(dx)*.7){sw=true;go(dx<0?cur+step():cur-step())}},{passive:true});
+  book.addEventListener('click',e=>{if(sw){sw=false;e.stopPropagation();e.preventDefault();return}
+    if(!tapOn()||skip(e.target)||(getSelection&&String(getSelection()).length))return;
+    const r=book.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
+    if(x<.22){e.stopPropagation();go(cur-step())}else if(x>.78){e.stopPropagation();go(cur+step())}},true);
+  book.style.touchAction='pan-y'})();
+function pagerMode(){document.body.classList.remove('pg-full','pg-num','pg-off');document.body.classList.add('pg-'+(cfg.pager||'num'))}
 $('#prev').onclick=()=>go(cur-step());
 $('#next').onclick=()=>go(cur+step());
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)go(+b.dataset.tab)};
@@ -864,13 +880,13 @@ function smBtnPos(){['tl','tr','bl','br'].forEach(k=>document.body.classList.tog
 const NAV_DEF={wide:{type:'both',tab:'right',btn:'tl'},narrow:{type:'button',tab:'right',btn:'tl'}};
 function navNow(bp){const k=innerWidth<bp?'narrow':'wide';return Object.assign({},NAV_DEF[k],(cfg.nav||{})[k],{screen:k})}
 function applyNav(bp){const n=navNow(bp);cfg.tabPos=n.tab;cfg.tabFold=(n.type==='fold'||n.type==='button')?'always':'never';cfg.mBtn=(n.type==='button'||n.type==='both')?'corner':'tab';cfg.mBtnPos=n.btn;cfg.mSide='auto';return n}
-function navAfter(bp){const n=navNow(bp);if(n.type==='both')document.body.classList.add('smc');if(n.type!=='button')document.body.classList.remove('smt-off')}
+function navAfter(bp){const n=navNow(bp);if(n.type==='both')document.body.classList.add('smc');if(n.type!=='button')document.body.classList.remove('smt-off');document.body.classList.toggle('nav-none',n.type==='none')}
 function navSettings(bp,tabOpts){const cur=innerWidth<bp?'narrow':'wide';const one=k=>{const n=Object.assign({},NAV_DEF[k],(cfg.nav||{})[k]);const C=(f,opts)=>`<div class="chips">${opts.map(([v,l])=>`<button data-nav="${k}.${f}" data-v="${v}" aria-pressed="${n[f]===v}">${l}</button>`).join('')}</div>`;
     return `<div class="navbox ${k===cur?'now':''}"><div class="lab">${k==='wide'?'넓은 화면 (PC·태블릿 가로)':'좁은 화면 (폰)'}${k===cur?' <em>지금 화면</em>':''}</div>
-    ${C('type',[['tabs','색인 탭'],['fold','접힌 탭 하나'],['button','메뉴 버튼'],['both','탭 + 버튼']])}
-    ${n.type!=='button'?`<div class="sub">탭 위치</div>${C('tab',tabOpts)}`:''}
+    ${C('type',[['tabs','색인 탭'],['fold','접힌 탭 하나'],['button','메뉴 버튼'],['both','탭 + 버튼'],['none','메뉴 숨기기']])}
+    ${n.type!=='button'&&n.type!=='none'?`<div class="sub">탭 위치</div>${C('tab',tabOpts)}`:''}
     ${n.type==='button'||n.type==='both'?`<div class="sub">버튼 위치 · 버튼 쪽에서 메뉴가 열려요</div>${C('btn',[['tl','왼쪽 위'],['tr','오른쪽 위'],['bl','왼쪽 아래'],['br','오른쪽 아래']])}`:''}</div>`};
-  return `<div class="grp"><div class="lab">메뉴 보이는 방식</div><p class="hint" style="margin:0 0 8px">화면 크기마다 따로 정해요. 색인 탭은 늘 보이는 탭, 접힌 탭은 탭 하나만 남겨서 누르면 메뉴가 열리고, 메뉴 버튼은 ≡ 버튼으로 열어요.</p>${one('wide')}${one('narrow')}</div>`}
+  return `<div class="grp"><div class="lab">메뉴 보이는 방식</div><p class="hint" style="margin:0 0 8px">화면 크기마다 따로 정해요. 색인 탭은 늘 보이는 탭, 접힌 탭은 탭 하나만 남겨서 누르면 메뉴가 열리고, 메뉴 버튼은 ≡ 버튼으로 열어요. 폰에서만 ≡ 버튼을 쓰려면 넓은 화면은 '색인 탭'이나 '메뉴 숨기기'로, 좁은 화면은 '메뉴 버튼'으로 두면 돼요.</p>${one('wide')}${one('narrow')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;e.preventDefault();e.stopPropagation();const [k,f]=b.dataset.nav.split('.');cfg.nav=Object.assign({},cfg.nav);cfg.nav[k]=Object.assign({},NAV_DEF[k],cfg.nav[k],{[f]:b.dataset.v});saveCfg();typeof drawer==='function'&&drawer();typeof smRefresh==='function'&&smRefresh();typeof apply==='function'&&apply()},true);
 // ---------- 쪽 편집 ----------
 let peSec='home',peSel=-1,flipping=false;

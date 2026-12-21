@@ -270,6 +270,9 @@ body.smp-bl .cdp,body.smp-br .cdp{bottom:84px}
 @media (max-width:819px){body[data-mode] .cdp{top:8px;bottom:auto!important;right:12px}body[data-mode] .cdp .disc{width:44px!important;height:44px!important}body[data-mode] .cdp .disc::after{inset:15px!important}}
 body.embedded .cdp{display:none!important}
 body.visitor [data-smutil=deco],body.visitor [data-appedit],body.visitor #drawer{display:none!important}
+
+/* v2.10.127 버튼끼리 붙지 않게 */
+.tabs{gap:5px!important}.hp-tabs{gap:5px!important}
 </style>
 </head>
 <body class="bg-grid fr-dash tb-folder">
@@ -464,13 +467,13 @@ function smBtnPos(){['tl','tr','bl','br'].forEach(k=>document.body.classList.tog
 const NAV_DEF={wide:{type:'both',tab:'right',btn:'tl'},narrow:{type:'button',tab:'right',btn:'tl'}};
 function navNow(bp){const k=innerWidth<bp?'narrow':'wide';return Object.assign({},NAV_DEF[k],(cfg.nav||{})[k],{screen:k})}
 function applyNav(bp){const n=navNow(bp);cfg.tabPos=n.tab;cfg.tabFold=(n.type==='fold'||n.type==='button')?'always':'never';cfg.mBtn=(n.type==='button'||n.type==='both')?'corner':'tab';cfg.mBtnPos=n.btn;cfg.mSide='auto';return n}
-function navAfter(bp){const n=navNow(bp);if(n.type==='both')document.body.classList.add('smc');if(n.type!=='button')document.body.classList.remove('smt-off')}
+function navAfter(bp){const n=navNow(bp);if(n.type==='both')document.body.classList.add('smc');if(n.type!=='button')document.body.classList.remove('smt-off');document.body.classList.toggle('nav-none',n.type==='none')}
 function navSettings(bp,tabOpts){const cur=innerWidth<bp?'narrow':'wide';const one=k=>{const n=Object.assign({},NAV_DEF[k],(cfg.nav||{})[k]);const C=(f,opts)=>`<div class="chips">${opts.map(([v,l])=>`<button data-nav="${k}.${f}" data-v="${v}" aria-pressed="${n[f]===v}">${l}</button>`).join('')}</div>`;
     return `<div class="navbox ${k===cur?'now':''}"><div class="lab">${k==='wide'?'넓은 화면 (PC·태블릿 가로)':'좁은 화면 (폰)'}${k===cur?' <em>지금 화면</em>':''}</div>
-    ${C('type',[['tabs','색인 탭'],['fold','접힌 탭 하나'],['button','메뉴 버튼'],['both','탭 + 버튼']])}
-    ${n.type!=='button'?`<div class="sub">탭 위치</div>${C('tab',tabOpts)}`:''}
+    ${C('type',[['tabs','색인 탭'],['fold','접힌 탭 하나'],['button','메뉴 버튼'],['both','탭 + 버튼'],['none','메뉴 숨기기']])}
+    ${n.type!=='button'&&n.type!=='none'?`<div class="sub">탭 위치</div>${C('tab',tabOpts)}`:''}
     ${n.type==='button'||n.type==='both'?`<div class="sub">버튼 위치 · 버튼 쪽에서 메뉴가 열려요</div>${C('btn',[['tl','왼쪽 위'],['tr','오른쪽 위'],['bl','왼쪽 아래'],['br','오른쪽 아래']])}`:''}</div>`};
-  return `<div class="grp"><div class="lab">메뉴 보이는 방식</div><p class="hint" style="margin:0 0 8px">화면 크기마다 따로 정해요. 색인 탭은 늘 보이는 탭, 접힌 탭은 탭 하나만 남겨서 누르면 메뉴가 열리고, 메뉴 버튼은 ≡ 버튼으로 열어요.</p>${one('wide')}${one('narrow')}</div>`}
+  return `<div class="grp"><div class="lab">메뉴 보이는 방식</div><p class="hint" style="margin:0 0 8px">화면 크기마다 따로 정해요. 색인 탭은 늘 보이는 탭, 접힌 탭은 탭 하나만 남겨서 누르면 메뉴가 열리고, 메뉴 버튼은 ≡ 버튼으로 열어요. 폰에서만 ≡ 버튼을 쓰려면 넓은 화면은 '색인 탭'이나 '메뉴 숨기기'로, 좁은 화면은 '메뉴 버튼'으로 두면 돼요.</p>${one('wide')}${one('narrow')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;e.preventDefault();e.stopPropagation();const [k,f]=b.dataset.nav.split('.');cfg.nav=Object.assign({},cfg.nav);cfg.nav[k]=Object.assign({},NAV_DEF[k],cfg.nav[k],{[f]:b.dataset.v});saveCfg();typeof drawer==='function'&&drawer();typeof smRefresh==='function'&&smRefresh();typeof apply==='function'&&apply()},true);
 // ---------- 그리기 ----------
 let view='home',sub=null;
