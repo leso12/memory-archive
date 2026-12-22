@@ -26940,7 +26940,11 @@ function paintCard(force){
   if(!card)return;
   const cd=cdeco(card);
   /* 커버 스티커 + 카드 음악 */
-  const hero=(document.body.classList.contains('v116-incard')&&document.body.classList.contains('v116-on')?(()=>{let h=document.getElementById('v127-ifr-host');if(!h){h=document.createElement('div');h.id='v127-ifr-host';document.body.appendChild(h)}return h})():null)||document.querySelector('#app .main .v21077-host')||document.querySelector('#app .main .v252-hero-card')||document.querySelector('#app .main .v117-cvw,#app .main .v117-cvh')||(()=>{const m=document.querySelector('#app .main');if(!m)return null;let h=m.querySelector(':scope > #v127-cover-host');if(!h){h=document.createElement('div');h.id='v127-cover-host';m.prepend(h)}return h})();
+  const hero=(document.body.classList.contains('v116-incard')&&document.body.classList.contains('v116-on')?(()=>{let h=document.getElementById('v127-ifr-host');if(!h){h=document.createElement('div');h.id='v127-ifr-host';document.body.appendChild(h)}return h})():null)||((()=>{try{return currentTab==='home'}catch(e){return false}})()&&(()=>{const p=document.querySelector('#app .main > section.page');if(p&&getComputedStyle(p).position==='static')p.style.position='relative';return p})())||document.querySelector('#app .main .v21077-host')||document.querySelector('#app .main .v252-hero-card')||document.querySelector('#app .main .v117-cvw,#app .main .v117-cvh')||(()=>{const m=document.querySelector('#app .main');if(!m)return null;let h=m.querySelector(':scope > #v127-cover-host');if(!h){h=document.createElement('div');h.id='v127-cover-host';m.prepend(h)}return h})();
+  if(hero&&cd.cover.stickers.length&&cd.cover.v!==2&&(hero.id==='v127-ifr-host'||hero.matches('section.page'))){try{const pr=hero.getBoundingClientRect();
+    const ref=hero.id==='v127-ifr-host'?'ifr':hero.querySelector('.v252-hero-card,.v117-cvw,.v117-cvh,.v21077-host');
+    const ph=hero.id==='v127-ifr-host'?(parseFloat(getComputedStyle(H).getPropertyValue('--v127-ch'))||pr.height):pr.height;
+    if(ph>80&&pr.width>80&&ref){cd.cover.stickers.forEach(s=>{if(ref==='ifr'){s.y=Math.max(0,Math.min(100,(+s.y||0)*260/ph))}else{const r=ref.getBoundingClientRect();s.x=Math.max(0,Math.min(100,((r.left-pr.left)+(+s.x||0)/100*r.width)/pr.width*100));s.y=Math.max(0,Math.min(100,((r.top-pr.top)+(+s.y||0)/100*r.height)/pr.height*100))}});cd.cover.v=2;commitCard(card,cd,{rerender:false})}}catch(e){}}
   if(hero){
     let layer=hero.querySelector(':scope > .v21064-cover-layer');
     const want=cd.cover.stickers.length||editLayer==='cover'||cd.music.url;
@@ -26950,7 +26954,7 @@ function paintCard(force){
       if(!layer){layer=document.createElement('div');layer.className='v21064-cover-layer';hero.appendChild(layer);layer.dataset.k=''}
       if(force||layer.dataset.k!==k){layer.dataset.k=k;
         layer.className='v21064-cover-layer'+(editLayer==='cover'?' editing':'');layer.dataset.layerBox='cover';
-        layer.innerHTML=`<div class="v21062-stickers">${itemsHtml(cd.cover.stickers,'cover')}</div>${(()=>{const ct=trackList('card:'+card.id)[0];const bb=ct?bgmBtn('card:'+card.id,ct.url,ct.title):'';return bb?`<div class="v21064-card-music">${bb}</div>`:''})()}${editLayer==='cover'?'<div class="v21062-edit-hint">커버에 붙인 스티커를 끌어서 옮겨요</div>':''}`}
+        layer.innerHTML=`<div class="v21062-stickers">${itemsHtml(cd.cover.stickers,'cover')}</div>${(()=>{const ct=trackList('card:'+card.id)[0];const bb=ct?bgmBtn('card:'+card.id,ct.url,ct.title):'';return bb?`<div class="v21064-card-music">${bb}</div>`:''})()}`}
     }
   }
   /* 꾸미기 버튼: 카드 표지의 편집·설정 옆 */
@@ -27354,9 +27358,9 @@ function playerHost(){const d=deco();if(cdPlace(d)!=='side')return null;const wi
 function paintPlayer(){
   const d=deco();let host=document.getElementById('v21073Player');
   const base=playerCtx();const L=trackList(base);
-  if(musicOff(d)||(!curCard()&&!d.music.homeCd&&!bgmPlaying)||(cdPlace(d)==='theme'&&document.querySelector('#app .v21077-player'))||!L.length||document.querySelector('#app .v168-reader-shell,#app .z260-shell')||(document.querySelector('#app .main .v21075-stage')&&!playerHost())){host?.remove();document.documentElement.classList.remove('v21081-cdsep');return}
+  if(musicOff(d)||(!curCard()&&!d.music.homeCd&&!bgmPlaying)||(cdPlace(d)==='theme'&&document.querySelector('#app .v21077-player'))||(!L.length&&!H.classList.contains('v21072-edit'))||document.querySelector('#app .v168-reader-shell,#app .z260-shell')||(document.querySelector('#app .main .v21075-stage')&&!playerHost())){host?.remove();document.documentElement.classList.remove('v21081-cdsep');return}
   const i=Math.min(srcBase(bgmSrc)===base?srcIdx(bgmSrc):(()=>{const r=loadResume();return r&&r.base===base&&L[r.i]&&trackKey(L[r.i])===r.key?r.i:0})(),L.length-1);
-  const t=L[i]||L[0];
+  const t=L[i]||L[0]||{title:'곡 없음',url:'',artist:''};
   const playing=bgmPlaying&&srcBase(bgmSrc)===base;
   const side=playerHost();
   const cover=coverOf(t);
@@ -27490,7 +27494,7 @@ try{
   setTimeout(()=>{try{if((currentCardId&&['music','card-settings'].includes(currentTab))||(!currentCardId&&currentView==='settings'))render()}catch{}},0);
 }catch(e){console.warn('[v21075]',e)}
 const SET_ICON={theme:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 1 9-9c0 2.6-2 3.6-3.7 3.6h-1.4a1.4 1.4 0 0 0-1 2.4A1.8 1.8 0 0 1 12 21z"/><circle cx="7.6" cy="10.6" r=".9"/><circle cx="12" cy="7.2" r=".9"/><circle cx="16.4" cy="10.6" r=".9"/></svg>',layout:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="9" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.5"/></svg>',skin:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><circle cx="9" cy="9" r="1.8"/><path d="m20.5 15-5-5-11 10.5"/></svg>',color:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.2 6 11a6 6 0 0 1-12 0c0-4.8 6-11 6-11z"/></svg>',font:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7V5h14v2M9.5 19h5M12 5v14"/></svg>',banner:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v7H4z"/><path d="M8 12v7l4-2.6 4 2.6v-7"/></svg>',sticker:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.6 9.6l5.8-.8z"/></svg>',music:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.4"/></svg>',cards:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3.5" width="12.5" height="15.5" rx="2"/><path d="M4.5 7v11.5a2 2 0 0 0 2 2H16"/></svg>',cursor:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3.5 13.5 6.8-5.8 1.9-2 5.9z"/></svg>',mini:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>',lib:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 7.5 8.5-4 8.5 4v9l-8.5 4-8.5-4z"/><path d="m3.5 7.5 8.5 4 8.5-4M12 11.5v9"/></svg>',cover:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.6 9.6l5.8-.8z"/></svg>',look:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.2 6 11a6 6 0 0 1-12 0c0-4.8 6-11 6-11z"/></svg>'};
-const SET_DESC={theme:'모양·분위기',layout:'레이아웃 글자·색·사진·크기·기울기',skin:'앱 바탕 사진·색',color:'모든 칸 색',font:'글꼴·글자 크기·내 글꼴',banner:'홈 위쪽 제목판',sticker:'배너에 붙이기',music:'CD 플레이어·플레이리스트',cards:'카드 목록 모습',cursor:'마우스 모양',mini:'방문자 수',lib:'모아 둔 그림',cover:'카드 위쪽에 붙이기',look:'카드 색·안쪽 배경'};
+const SET_DESC={theme:'모양·분위기',layout:'레이아웃 글자·색·사진·크기·기울기',skin:'앱 바탕 사진·색',color:'모든 칸 색',font:'글꼴·글자 크기·내 글꼴',banner:'홈 위쪽 제목판',sticker:'배너에 붙이기',music:'CD 플레이어·플레이리스트',cards:'카드 목록 모습',cursor:'마우스 모양',mini:'방문자 수',lib:'모아 둔 그림',cover:'카드 어디에나 붙이기',look:'카드 색·안쪽 배경'};
 function menuRowsHtml(kind){const L=menuItems(kind);
   return `<div class="v21073-menu">${L.map((it,i)=>`<div class="v21073-mrow${it.hidden?' off':''}"><span class="v21073-ml">${esc(it.l)}</span>
     <button type="button" data-v21062="menu-mv" data-kind="${kind}" data-k="${esc(it.k)}" data-v="-1" ${i===0?'disabled':''} aria-label="${esc(it.l)} 위로">▲</button><button type="button" data-v21062="menu-mv" data-kind="${kind}" data-k="${esc(it.k)}" data-v="1" ${i===L.length-1?'disabled':''} aria-label="${esc(it.l)} 아래로">▼</button>
@@ -28653,7 +28657,7 @@ const stickerPicker=(addAct,svgAct)=>{
 const emojiList=s=>[...s.matchAll(/\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}️?)*|[♡♥☆★✦✧♪♫❀]|☁︎/gu)].map(m=>m[0]);
 const HTABS={theme:'테마',layout:'🧩 레이아웃',skin:'배경',color:'색상',font:'글꼴',banner:'배너',sticker:'스티커',music:'🎵 음악',cards:'카드 목록',cursor:'커서',mini:'방문자',lib:'📦 그림 보관함'};
 /* v2.10.127: 미니룸·다마고치는 별도 프로그램(커플 다마고치)으로 분리 — 꾸미기에서 뺌 (저장된 데이터는 그대로 둠) */
-const CTABS={cover:'커버 스티커',look:'색·배경',music:'💿 음악·CD',lib:'📦 그림 보관함'};
+const CTABS={cover:'스티커',look:'색·배경',music:'💿 음악·CD',lib:'📦 그림 보관함'};
 const GPT_PROMPT=`[캐릭터 설명: 예) 은발 단발, 보라 눈, 검은 집사복을 입은 소녀]를 다마고치 게임용 픽셀 아트(도트) 캐릭터로 그려줘.
 - 64x64 픽셀 도트, 안티앨리어싱 없이 또렷한 픽셀, 1px 진한 외곽선, 16색 이하
 - 2.5등신 귀여운 SD 체형, 정면에서 살짝 옆(3/4) 시점, 전신
@@ -29002,7 +29006,7 @@ document.addEventListener('click',e=>{
   if(a==='c-add-room-img'){ensureCardHome();pickImage(400,url=>addItem('room',{img:url}));return}
   if(a==='c-add-room-pix'){ensureCardHome();pickImage(256,url=>addItem('room',{img:url,pix:true}),{pixel:true,removeBg:true});return}
   const cd=cdeco(card);
-  if(a==='c-clear-st'){if(confirm('커버 스티커를 모두 뗄까요?')){cd.cover.stickers=[];selected=null;showTools();commitCard(card,cd);refreshDrawer()}return}
+  if(a==='c-clear-st'){if(confirm('이 카드의 스티커를 모두 뗄까요?')){cd.cover.stickers=[];selected=null;showTools();commitCard(card,cd);refreshDrawer()}return}
   if(a==='c-clear-room'){if(confirm('미니룸의 가구를 모두 치울까요?')){cd.room.items=[];selected=null;showTools();commitCard(card,cd);refreshDrawer()}return}
   if(a==='pet-up'){const k=t.dataset.v;pickFiles(false,async fs=>{try{const r=await readPixelFile(fs[0],{removeBg:cd.pet.erase!==false,maxNative:400});const cd2=cdeco(card);cd2.pet.custom[k]=r.img;cd2.pet.dims=Object.assign({},cd2.pet.dims||{},{[k]:{w:r.w,h:r.h}});if(!cd2.pet.on){cd2.pet.on=true;cd2.room.on=true;cd2.pet.born=cd2.pet.born||Date.now();cd2.pet.last=cd2.pet.last||Date.now()}if(k!=='base'&&!cd2.pet.custom.base)toastSafe('기본 그림도 올려 주세요. 기본이 있어야 도트 캐릭터로 보여요.','info');else toastSafe(`도트 ${r.w}×${r.h}로 맞췄어요.`,'success');ensureCardHome();commitCard(card,cd2);refreshDrawer();requestAnimationFrame(()=>scrollToLayer('room'))}catch{toastSafe('그림을 읽지 못했어요.','error')}});return}
   if(a==='pet-rm'){cd.pet.custom[t.dataset.v]='';if(cd.pet.dims)delete cd.pet.dims[t.dataset.v];commitCard(card,cd);refreshDrawer();return}
@@ -35346,14 +35350,14 @@ html.v21062-skin:not(.v21062-reading):not(#lk1):not(#lk2):not(#lk3):not(#lk4):no
   const box=()=>document.querySelector('#v116:not([hidden])');
   const inCard=()=>document.body.classList.contains('v116-on')&&document.body.classList.contains('v116-incard');
   const st=document.createElement('style');st.id='v21127-cardlook-style';
-  st.textContent=`#v127-ifr-host .v21064-cover-layer{position:fixed!important;inset:auto!important;top:var(--v127-ct,0px)!important;left:var(--v127-cl,0px)!important;width:var(--v127-cw,100vw)!important;height:260px!important;
+  st.textContent=`#v127-ifr-host .v21064-cover-layer{position:fixed!important;inset:auto!important;top:var(--v127-ct,0px)!important;left:var(--v127-cl,0px)!important;width:var(--v127-cw,100vw)!important;height:var(--v127-ch,600px)!important;
   visibility:visible!important;z-index:var(--v127-cz,40)!important;transform:translateY(calc(var(--v127-sy,0px)*-1));clip-path:inset(var(--v127-sy,0px) 0 0 0);border-radius:0!important}
 #v127-cover-host{position:relative;height:0}
 body:not(.v116-incard) #v127-ifr-host{display:none}body.v116-on.v116-incard #app .v21064-cover-layer{display:none!important}`;
   document.head.appendChild(st);
   function place(){const b=box();const fr=b&&b.querySelector('iframe');if(!fr||!inCard())return;const r=fr.getBoundingClientRect();
-    H.style.setProperty('--v127-ct',Math.round(r.top)+'px');H.style.setProperty('--v127-cl',Math.round(r.left)+'px');H.style.setProperty('--v127-cw',Math.round(r.width)+'px');
-    let z=30,e=b;while(e&&e!==document.body){const zz=parseInt(getComputedStyle(e).zIndex);if(zz)z=Math.max(z,zz);e=e.parentElement}H.style.setProperty('--v127-cz',String(z+1));H.style.setProperty('--v127-sy',Math.min(sy,400)+'px')}
+    H.style.setProperty('--v127-ct',Math.round(r.top)+'px');H.style.setProperty('--v127-cl',Math.round(r.left)+'px');H.style.setProperty('--v127-cw',Math.round(r.width)+'px');H.style.setProperty('--v127-ch',Math.round(r.height)+'px');
+    let z=30,e=b;while(e&&e!==document.body){const zz=parseInt(getComputedStyle(e).zIndex);if(zz)z=Math.max(z,zz);e=e.parentElement}H.style.setProperty('--v127-cz',String(z+1));H.style.setProperty('--v127-sy',sy+'px')}
   function post(force){const b=box();const fr=b&&b.querySelector('iframe');if(!fr||!fr.contentWindow)return;
     const c=window.v127CurCard&&window.v127CurCard();let acc='',bg='',stat=null;
     if(c&&inCard()){try{const cd=window.__v21062.cdeco(c);acc=cd.color.accent||''}catch(e){}
@@ -35363,7 +35367,7 @@ body:not(.v116-incard) #v127-ifr-host{display:none}body.v116-on.v116-incard #app
     const msg={v116look:{acc,bg,stat}};const k=JSON.stringify(msg);if(!force&&k===lastPost)return;lastPost=k;
     try{fr.contentWindow.postMessage(msg,'*')}catch(e){}}
   addEventListener('message',e=>{const d=e.data;if(!d)return;
-    if(typeof d.v116scroll==='number'){sy=Math.max(0,d.v116scroll);H.style.setProperty('--v127-sy',Math.min(sy,400)+'px')}
+    if(typeof d.v116scroll==='number'){sy=Math.max(0,d.v116scroll);H.style.setProperty('--v127-sy',sy+'px')}
     if(d.v116==='ready'){sy=0;H.style.setProperty('--v127-sy','0px');setTimeout(()=>{post(true);place()},60)}});
   addEventListener('resize',place);
   /* 테마 화면 안 구역 이동 → 방문 기록, 뒤로가기 → 그 구역으로 */
