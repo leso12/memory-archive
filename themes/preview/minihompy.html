@@ -1103,8 +1103,6 @@ body.up-on.up-fab:not(.visitor):not(.homemode):not(.shelf-on):not(.editing) #upF
 /* 방문자(공개 보기): 올리기·편집·꾸미기 버튼은 숨기고 보기·읽기만 */
 (function(){const st=document.createElement('style');st.textContent=`body.visitor [data-appact="new-log"],body.visitor [data-appact="new-note"],body.visitor [data-appact="edit-card"],body.visitor [data-appedit],html:not(#vz1):not(#vz2) body.visitor #ribbtn,html:not(#vz1):not(#vz2) body.visitor .rib,body.visitor #pedit,body.visitor #deco,body.visitor [data-smutil="pedit"],body.visitor [data-smutil="deco"],body.visitor [data-smutil="rib"],body.visitor [data-smutil="ribbtn"],body.visitor #upFab,body.visitor .tx-edit,body.visitor [data-txedit]{display:none!important}`;(document.head||document.documentElement).appendChild(st)})();
 
-/* 앱 위쪽 버튼줄에 '새 카드'가 있으니 테마 안 새 카드 버튼은 숨김 */
-if(window.parent!==window){const st=document.createElement('style');st.textContent='.sh-new,[data-appnew]{display:none!important}';(document.head||document.documentElement).appendChild(st)}
 // ---------- 앱 안에서: 실제 카드 데이터로 채우기 ----------
 if(EMBED)document.body.classList.add('embedded');
 /* 앱 안(EMBED)에서는 시안용 예시(기분·소개·방명록·방문자 수·주소·예시 글)를 쓰지 않음 */
