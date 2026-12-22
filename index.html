@@ -27402,6 +27402,11 @@ window.addEventListener('resize',()=>{clearTimeout(window.__v21073rz);window.__v
 window.addEventListener('pagehide',saveResume);
 /* ---------- 꾸미기 탭 화면 ---------- */
 function themeBody(d){
+  const ch=d.cardHome||{};const cur=ch.simple?ch.simple:(ch.hero==='tape'&&ch.variant==='bujo')?'bujo':(ch.hero==='hompy'&&ch.variant==='room')?'room':(ch.hero||appLayout());
+  const L=[['cover-focus','기본형','정돈된 서재','linear-gradient(135deg,#F6F2EA,#E9DFD3)'],['cinematic','프로필형','큰 프사 프로필','linear-gradient(135deg,#F7D9DF,#E9C9E6)'],['polaroid','폴라로이드','사진 붙인 보드','linear-gradient(135deg,#D8B48A,#C9A074)'],['night','나이트','어두운 영화관','linear-gradient(135deg,#25212B,#3B2F45)'],['news','신문','1면 기사처럼','linear-gradient(135deg,#F3EFE6,#DCD5C6)'],['tape','링 플래너','넘기는 다이어리','linear-gradient(135deg,#B9787C,#E8C8C9)'],['bujo','불렛 저널','점선 노트','linear-gradient(135deg,#2F3A34,#EDE7DA)'],['hompy','미니홈피','레트로 홈피','linear-gradient(135deg,#9CC6E8,#F3F7FB)']];
+  return `<div class="v127-themes" role="radiogroup" aria-label="테마">${L.map(([k,n,sub,bg])=>`<button type="button" class="v127-th${k===cur?' on':''}" role="radio" aria-checked="${k===cur}" data-v21062="hero-set" data-v="${k}"><span class="v127-thpv" style="background:${bg}"></span><b>${n}</b><small>${sub}</small></button>`).join('')}</div>`;
+}
+function v127OldThemeBody(d){
   return `<h4>테마 (모양·분위기)</h4><div class="v21073-themes">${Object.entries(THEMES).map(([k,[l,s,bg]])=>`<button type="button" class="${d.theme.style===k?'on':''}" data-v21062="set" data-k="theme.style" data-v="${k}"><span class="v21073-th-pv" style="background:${bg}"><i></i><i></i></span><b>${l}</b><small>${s}</small></button>`).join('')}</div>
   <p class="v21062-note">테마는 둥근 정도·테두리·그림자·바탕 같은 모양을 바꿔요. 색은 "색상", 글자는 "글꼴" 탭에서 따로 더 바꿀 수 있어요. 읽기 화면은 제타 원본 모습 그대로예요.</p>`;
 }
@@ -27502,18 +27507,16 @@ function menuRowsHtml(kind){const L=menuItems(kind);
     ${it.k.startsWith('link:')?`<button type="button" class="v21062-link danger" data-v21062="menu-del" data-k="${esc(it.k)}">빼기</button>`:''}</div>`).join('')}</div>`}
 function homeSetHtml(){
   const tabs=Object.keys(HTABS);
-  return `<section class="panel v21075-set" data-v21075-set="home" data-k="${esc(setKey('home'))}"><div class="v21075-set-head"><h3>🏠 홈 꾸미기</h3><p>누르면 그 화면을 바로 보면서 꾸며요. 다 하면 위의 "완료"를 눌러요.</p></div>
-    <div class="v21075-grid">${tabs.map(k=>`<button type="button" data-v21062="open-at" data-scope="home" data-v="${k}"><span class="v21075-ic" aria-hidden="true">${SET_ICON[k]||''}</span><b>${esc(String(HTABS[k]).replace(/^[^\p{L}\p{N}]+\s*/u,''))}</b><small>${esc(SET_DESC[k]||'')}</small></button>`).join('')}</div>
-    ${homeLaySetHtml()}
+  return `<section class="panel v21075-set" data-v21075-set="home" data-k="${esc(setKey('home'))}"><div class="v21075-set-head"><h3>홈 꾸미기</h3></div>
+    <div class="v127-decoone"><button type="button" class="btn primary" data-v21062="open-at" data-scope="home" data-v="theme">홈 꾸미기 시작</button></div>
     <h4>메뉴 순서·숨기기 <small>왼쪽 바 · 폰은 아래 메뉴</small></h4>${menuRowsHtml('home')}
     <div class="v21073-addlink"><input class="input" id="v21073LinkIcon" maxlength="2" placeholder="🔗" aria-label="메뉴 아이콘"><input class="input" id="v21073LinkTitle" maxlength="12" placeholder="메뉴 이름 (예: 방명록)" aria-label="메뉴 이름"><input class="input" id="v21073LinkUrl" placeholder="주소 (예: https://…)" aria-label="메뉴 주소"><button type="button" class="btn" data-v21062="menu-add">링크 메뉴 넣기</button></div>
     <div class="v21075-row"><button type="button" class="v21062-link" data-v21062="menu-reset" data-kind="home">메뉴 순서 원래대로</button></div></section>`;
 }
 function cardSetHtml(card){
   const n=trackList('card:'+card.id).length;
-  return `<section class="panel v21075-set" data-v21075-set="card" data-k="${esc(setKey('card'))}"><div class="v21075-set-head"><h3>🎨 카드 꾸미기</h3><p>누르면 이 카드를 보면서 꾸며요. 다 하면 위의 "완료"를 눌러요.</p></div>
-    <div class="v21075-grid">${['cover','look','music','lib'].map(k=>`<button type="button" data-v21062="open-at" data-scope="card" data-v="${k}"><span class="v21075-ic" aria-hidden="true">${SET_ICON[k]}</span><b>${esc(String(CTABS[k]).replace(/^[^\p{L}\p{N}]+\s*/u,''))}</b><small>${esc(SET_DESC[k])}</small></button>`).join('')}
-      <button type="button" data-action="card-tab" data-tab="music"><span class="v21075-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.4"/></svg></span><b>음악</b><small>${n?`이 카드 곡 ${n}개`:'이 카드 플레이리스트'}</small></button></div>
+  return `<section class="panel v21075-set" data-v21075-set="card" data-k="${esc(setKey('card'))}"> <div class="v21075-set-head"><h3>카드 꾸미기</h3></div>
+    <div class="v127-decoone"><button type="button" class="btn primary" data-v21062="open-at" data-scope="card" data-v="look">이 카드 꾸미기 시작</button><button type="button" class="btn" data-action="card-tab" data-tab="music">플레이리스트${n?` (${n})`:''}</button></div>
     
     <h4>카드 홈 칸 순서·숨기기</h4>${panelRowsHtml()}
     <h4>탭 순서·숨기기</h4>${menuRowsHtml('card')}
@@ -35422,7 +35425,6 @@ html.v127-cacc:not(#ca1):not(#ca2):not(#ca3):not(#ca4):not(#ca5):not(#ca6):not(#
 html.v127-cacc:not(#ca1):not(#ca2):not(#ca3):not(#ca4):not(#ca5):not(#ca6):not(#ca7):not(#ca8):not(#ca9):not(#ca10):not(#ca11):not(#ca12) #app .main :is(.btn.primary,.v117-cont2 button,.v117-cont2 .v117-btn,.v117-btn.acc,[data-action=v168-open-reader].btn,[data-action=new-log].btn){background:var(--accent)!important;border-color:var(--accent)!important;color:var(--v127-onacc,#fff)!important}
 html.v127-cacc:not(#ca1):not(#ca2):not(#ca3):not(#ca4):not(#ca5):not(#ca6):not(#ca7):not(#ca8):not(#ca9):not(#ca10):not(#ca11):not(#ca12) #app .main :is(.v117-stats b,.v117-st b,.v117-stats strong){color:var(--accent)!important}
 html.v127-cacc:not(#ca1):not(#ca2):not(#ca3):not(#ca4):not(#ca5):not(#ca6):not(#ca7):not(#ca8):not(#ca9):not(#ca10):not(#ca11):not(#ca12) #app .main :is(.v117-ava,.v117-big){box-shadow:0 0 0 3px #fff,0 0 0 5px var(--accent)!important}
-html.v127-cacc:not(#ca1):not(#ca2):not(#ca3):not(#ca4):not(#ca5):not(#ca6):not(#ca7):not(#ca8):not(#ca9):not(#ca10):not(#ca11):not(#ca12) #app .main .v127-bar .v127-b{color:var(--accent)!important;border-color:color-mix(in srgb,var(--accent) 35%,transparent)!important}
 /* 꾸미기 창 설명 문구는 숨김 (빈 목록 안내만 남김) */
 .v21062-drawer p.v21062-note:not(.v127-keep),.v21062-drawer p.v21062-hint:not(.v127-keep),.v21075-set-head>p{display:none!important}
 /* 색 고르기: '기본 색으로'는 일반 버튼 모양으로 */
@@ -35438,6 +35440,32 @@ html.v127-cacc:not(#ca1):not(#ca2):not(#ca3):not(#ca4):not(#ca5):not(#ca6):not(#
 .v21073-menu.v127-dnd [data-v21062="menu-mv"],.v21073-menu.v127-dnd [data-v21062="ch-mv"]{display:none!important}
 @media (max-width:780px){#v21087Bar{max-width:calc(100vw - 12px)!important;left:6px!important;right:6px!important;overflow-x:auto!important;flex-wrap:nowrap!important;scrollbar-width:none;justify-content:flex-start!important}
 #v21087Bar::-webkit-scrollbar{display:none}#v21087Bar button{padding-left:8px!important;padding-right:8px!important;min-width:0!important}#v21087Bar .v21087-col span{display:none}#v21087Bar .v21087-info{display:none!important}#v21087Bar>*{flex:0 0 auto}}
+/* ===== 글자 잘 보이게: 꾸미기 창·편집줄·버튼줄은 앱 글자색/포인트색과 상관없이 늘 읽히는 색 ===== */
+html:not(#rd1):not(#rd2):not(#rd3):not(#rd4):not(#rd5):not(#rd6):not(#rd7):not(#rd8):not(#rd9):not(#rd10):not(#rd11):not(#rd12) :is(.v21062-drawer,#v127-upsheet .v127-us){--text:#2A2224!important;--text-soft:#6E5D61!important;--muted:#7A6A6E!important;--accent:#B4555F!important;--accent-strong:#8E3D47!important;--accent-soft:#F6E3E5!important;--panel-bg:#FFFDFB!important;--line:#E8DEDA!important;color:#2A2224!important;background:#FFFDFB!important}
+html:not(#rd1):not(#rd2):not(#rd3):not(#rd4):not(#rd5):not(#rd6):not(#rd7):not(#rd8):not(#rd9):not(#rd10):not(#rd11):not(#rd12) .v21062-drawer :is(h2,h3,h4,b,strong,label,p,span,small,summary,.v21062-hint,.v21062-note){color:inherit!important;opacity:1!important}
+html:not(#rd1):not(#rd2):not(#rd3):not(#rd4):not(#rd5):not(#rd6):not(#rd7):not(#rd8):not(#rd9):not(#rd10):not(#rd11):not(#rd12) .v21062-drawer small{color:#6E5D61!important}
+html:not(#rd1):not(#rd2):not(#rd3):not(#rd4):not(#rd5):not(#rd6):not(#rd7):not(#rd8):not(#rd9):not(#rd10):not(#rd11):not(#rd12) .v21062-drawer :is(button,.btn,.chip):not(.on):not(.active):not(.primary):not([aria-selected=true]):not(.v127-drag):not(.v21067-colors>button){color:#2A2224!important;opacity:1!important}
+html:not(#rd1):not(#rd2):not(#rd3):not(#rd4):not(#rd5):not(#rd6):not(#rd7):not(#rd8):not(#rd9):not(#rd10):not(#rd11):not(#rd12) .v21062-drawer :is(.v21062-tabs>button.on,.v21063-settabs>button.on,.btn.primary,.v21062-segs button.on){background:#B4555F!important;border-color:#B4555F!important;color:#fff!important;opacity:1!important}
+html:not(#rd1):not(#rd2):not(#rd3):not(#rd4):not(#rd5):not(#rd6):not(#rd7):not(#rd8):not(#rd9):not(#rd10):not(#rd11):not(#rd12) .v21062-drawer :is(.v21062-tabs>button,.v21063-settabs>button):not(.on){background:#F4EDEA!important;border-color:#E8DEDA!important}
+html:not(#rd1):not(#rd2):not(#rd3):not(#rd4):not(#rd5):not(#rd6):not(#rd7):not(#rd8):not(#rd9):not(#rd10):not(#rd11):not(#rd12) .v21062-drawer :is(input,select,textarea):not([type=range]):not([type=color]){color:#2A2224!important;background:#fff!important}
+html:not(#rd1):not(#rd2):not(#rd3):not(#rd4):not(#rd5):not(#rd6):not(#rd7):not(#rd8):not(#rd9):not(#rd10):not(#rd11):not(#rd12) .v21062-drawer .v21062-link{color:#8E3D47!important}
+/* 카드 위쪽 버튼줄: 테마마다 같은 모양, 늘 읽히게 */
+html:not(#rd1):not(#rd2):not(#rd3):not(#rd4):not(#rd5):not(#rd6):not(#rd7):not(#rd8):not(#rd9):not(#rd10):not(#rd11):not(#rd12) #app .v127-bar .v127-b{background:rgba(255,253,251,.94)!important;color:#2A2224!important;border:1px solid rgba(60,40,45,.14)!important;box-shadow:0 1px 2px rgba(0,0,0,.05)!important;font-family:inherit!important;letter-spacing:0!important}
+html.v21099-s-night:not(#rd1):not(#rd2):not(#rd3):not(#rd4):not(#rd5):not(#rd6):not(#rd7):not(#rd8):not(#rd9):not(#rd10):not(#rd11):not(#rd12) #app .v127-bar .v127-b{background:rgba(32,29,36,.9)!important;color:#F3EDEF!important;border-color:rgba(255,255,255,.14)!important}
+/* 앱 설정 꾸미기 시작 버튼 */
+.v127-decoone{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+.v127-decoone .btn{height:44px;min-height:44px;padding:0 18px;border-radius:12px;font-weight:600}
+html.v21099-s-night:not(#rd1):not(#rd2):not(#rd3):not(#rd4):not(#rd5):not(#rd6):not(#rd7):not(#rd8):not(#rd9):not(#rd10):not(#rd11):not(#rd12) .v21062-drawer :is(.btn:not(.primary),.v21062-x,.v21062-tabs>button:not(.on),.v21063-settabs>button:not(.on),.v21087-peek){background-color:#F4EDEA!important;border-color:#E2D6D2!important}
+html.v21099-s-night:not(#rd1):not(#rd2):not(#rd3):not(#rd4):not(#rd5):not(#rd6):not(#rd7):not(#rd8):not(#rd9):not(#rd10):not(#rd11):not(#rd12) .v21062-drawer :is(section,div,details,fieldset):not(.v21062-sw){border-color:#E8DEDA}
+/* 테마 고르기 (꾸미기 창) */
+.v127-themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 8px}
+@media (min-width:781px){.v127-themes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html:not(#rd1):not(#rd2):not(#rd3):not(#rd4):not(#rd5):not(#rd6):not(#rd7):not(#rd8):not(#rd9):not(#rd10):not(#rd11):not(#rd12) .v21062-drawer .v127-th{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:10px;border-radius:14px;border:1.5px solid #E8DEDA!important;background:#fff!important;color:#2A2224!important;min-height:64px}
+.v127-th .v127-thpv{grid-row:1/3;width:44px;height:44px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.v127-th b{font-size:14px;line-height:1.2}.v127-th small{font-size:12px;line-height:1.3}
+html:not(#rd1):not(#rd2):not(#rd3):not(#rd4):not(#rd5):not(#rd6):not(#rd7):not(#rd8):not(#rd9):not(#rd10):not(#rd11):not(#rd12) .v21062-drawer .v127-th.on{border-color:#B4555F!important;box-shadow:0 0 0 2px rgba(180,85,95,.25)}
+/* 아래(왼쪽) 메뉴는 어느 화면이든 홈·최근 열람·백업·복원·앱 설정 4개로 같게 — 검색은 홈 검색칸·카드 버튼줄에 */
+html:not(#rd1):not(#rd2):not(#rd3):not(#rd4):not(#rd5):not(#rd6):not(#rd7):not(#rd8):not(#rd9):not(#rd10):not(#rd11):not(#rd12) #app aside.sidebar :is(.nav-btn,button,a)[data-action=v131-open-search]{display:none!important}
 
 </style>
 <script id="v21127-barjs">
@@ -35497,6 +35525,9 @@ html.v127-cacc:not(#ca1):not(#ca2):not(#ca3):not(#ca4):not(#ca5):not(#ca6):not(#
   let t=0;new MutationObserver(()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;try{ensure()}catch(e){}})}).observe(document.getElementById('app')||document.body,{childList:true,subtree:false});
   setInterval(()=>{if(!document.hidden)try{ensure()}catch(e){}},800);
   try{ensure()}catch(e){}
+  /* 예전 '모양 스킨'(다이어리·젤리·밤하늘 등)이 8개 테마와 섞여 뒤죽박죽 보이던 것 → 한 번만 기본으로 */
+  (function once(n){if(!window.__v21062||window.__SCENE_BOOT_GUARD!==false){if(n<60)setTimeout(()=>once(n+1),200);return}
+    try{const V=window.__v21062;const d=V.deco();if(!d.v127skinReset){if(d.theme&&d.theme.style&&d.theme.style!=='basic')d.theme.style='basic';d.v127skinReset=1;let c0=null;try{c0=currentCardId;currentCardId=null}catch(e){}V.commit(d,{rerender:true});try{currentCardId=c0;render()}catch(e){}}}catch(e){}})(0);
 })();
 
 </script>
