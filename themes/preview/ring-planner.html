@@ -1395,7 +1395,7 @@ if(window.parent!==window){let restoring=false;
 if(window.parent!==window){(function(){
   const L=[['logs','채팅 로그','backup'],['gallery','사진','gallery'],['ooc','OOC','ooc'],['diary','메모·일기','memo'],['characters','캐릭터','chars'],['world','세계관','world'],['summaries','사건·요약','events'],['intro','소개','intro'],['card-settings','카드 정보·설정','']];
   const st=document.createElement('style');st.textContent=`#upFab{position:fixed;left:12px;bottom:calc(var(--appnav,0px) + 14px);z-index:60;display:none;align-items:center;gap:6px;padding:10px 15px;border-radius:999px;border:0;background:var(--pt,var(--cover,#B9787C));color:#fff;font:600 13.5px/1 inherit;box-shadow:0 6px 18px -6px rgba(0,0,0,.45);cursor:pointer}
-body.up-on:not(.visitor):not(.homemode):not(.shelf-on):not(.editing) #upFab{display:inline-flex}
+body.up-on.up-fab:not(.visitor):not(.homemode):not(.shelf-on):not(.editing) #upFab{display:inline-flex}
 #upSheet{position:fixed;inset:0;z-index:70;display:none;background:rgba(20,14,16,.35)}#upSheet.open{display:block}
 #upSheet .in{position:absolute;left:12px;right:12px;bottom:calc(var(--appnav,0px) + 12px);background:#FFFDFB;color:#2a2224;border-radius:18px;padding:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);max-width:420px;margin:0 auto}
 #upSheet h4{margin:2px 4px 10px;font-size:14px}#upSheet p{margin:-4px 4px 10px;font-size:12px;opacity:.65}
@@ -1415,6 +1415,9 @@ body.up-on:not(.visitor):not(.homemode):not(.shelf-on):not(.editing) #upFab{disp
 })()}
 /* 방문자(공개 보기): 올리기·편집·꾸미기 버튼은 숨기고 보기·읽기만 */
 (function(){const st=document.createElement('style');st.textContent=`body.visitor [data-appact="new-log"],body.visitor [data-appact="new-note"],body.visitor [data-appact="edit-card"],body.visitor [data-appedit],html:not(#vz1):not(#vz2) body.visitor #ribbtn,html:not(#vz1):not(#vz2) body.visitor .rib,body.visitor #pedit,body.visitor #deco,body.visitor [data-smutil="pedit"],body.visitor [data-smutil="deco"],body.visitor [data-smutil="rib"],body.visitor [data-smutil="ribbtn"],body.visitor #upFab,body.visitor .tx-edit,body.visitor [data-txedit]{display:none!important}`;(document.head||document.documentElement).appendChild(st)})();
+
+/* 앱 위쪽 버튼줄에 '새 카드'가 있으니 테마 안 새 카드 버튼은 숨김 */
+if(window.parent!==window){const st=document.createElement('style');st.textContent='.sh-new,[data-appnew]{display:none!important}';(document.head||document.documentElement).appendChild(st)}
 // ---------- 앱 안에서: 실제 카드 데이터로 채우기 ----------
 const EMBED=window.parent!==window;let CID='';
 /* 앱 안(EMBED)에서는 시안용 예시 데이터를 처음부터 비움 — 카드 데이터가 비어 있으면 빈 채로 보이게 */
