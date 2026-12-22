@@ -27226,9 +27226,9 @@ function apply73(){
   if((m.order||[]).length)css+='#app .sidebar .nav-list>[data-v21073-k]{order:900}';
   (m.order||[]).forEach((k,i)=>{css+=`#app .sidebar .nav-list>[data-v21073-k="${cssEsc(k)}"]{order:${i+1}}`});
   (m.hidden||[]).forEach(k=>{if(k!=='home'&&k!=='settings')css+=`#app .sidebar .nav-list>[data-v21073-k="${cssEsc(k)}"]{display:none!important}`});
-  if((m.corder||[]).length)css+='#app .main nav.card-tabs>[data-v21073-k]{order:900}';
-  (m.corder||[]).forEach((k,i)=>{css+=`#app .main nav.card-tabs>[data-v21073-k="${cssEsc(k)}"]{order:${i+1}}`});
-  (m.chidden||[]).forEach(k=>{if(k!=='home'&&k!==currentTabSafe())css+=`#app .main nav.card-tabs>[data-v21073-k="${cssEsc(k)}"]{display:none!important}`});
+  if((m.corder||[]).length)css+='#app .main nav.card-tabs>[data-v21073-k],#app .main :is(nav.v117-tabs,.v21077-tabs)>[data-tab]{order:900}#app .main nav.v117-tabs>.v117-ico{order:999}';
+  (m.corder||[]).forEach((k,i)=>{css+=`#app .main nav.card-tabs>[data-v21073-k="${cssEsc(k)}"],#app .main :is(nav.v117-tabs,.v21077-tabs)>[data-tab="${cssEsc(k)}"]{order:${i+1}}`});
+  (m.chidden||[]).forEach(k=>{if(k!=='home'&&k!==currentTabSafe())css+=`#app .main nav.card-tabs>[data-v21073-k="${cssEsc(k)}"],#app .main :is(nav.v117-tabs,.v21077-tabs)>[data-tab="${cssEsc(k)}"]{display:none!important}`});
   x73Style.textContent=css;
 }
 const currentTabSafe=()=>{try{return currentCardId?currentTab:''}catch{return ''}};
@@ -27446,7 +27446,7 @@ function musicEditor(list,inAttr,prefix,base0){
       ${t.file?`<div class="v21074-file">📁 ${esc(t.name||'음악 파일')} <small>${t.size?(t.size/1048576).toFixed(1)+'MB':''}</small></div>`:`<input class="input" placeholder="유튜브 주소 또는 mp3 주소" value="${esc(t.url||'')}" ${inAttr}="${prefix}.${i}.url" data-v21074-url="${i}">`}
       <small>${t.file?'🎵 내 파일':t.url?(yid?'✅ 유튜브':'🎵 음악 주소'):'주소를 넣어 주세요'}${t.artist?' · '+esc(t.artist):''}${t.cover?' · <button type="button" class="v21062-link" data-v21062="pl-cover-clear" data-i="'+i+'">사진 원래대로</button>':''}</small></div>
       <div class="v21074-tb"><button type="button" data-v21062="pl-play" data-i="${i}" aria-label="${i+1}번 곡 듣기" ${tUrl(t)?'':'disabled'}>${i===curI?'❚❚':'▶'}</button><button type="button" data-v21062="pl-mv" data-i="${i}" data-v="-1" ${i?'':'disabled'} aria-label="위로">▲</button><button type="button" data-v21062="pl-mv" data-i="${i}" data-v="1" ${i<n-1?'':'disabled'} aria-label="아래로">▼</button><button type="button" class="danger" data-v21062="pl-del" data-i="${i}" aria-label="${i+1}번 곡 빼기">✕</button></div></div>`}).join('')}</div>
-  <div class="v21074-pltools sm">${n>1?'<button type="button" class="btn" data-v21062="pl-mix">🔀 목록 순서 섞기</button>':''}<button type="button" class="v21062-link danger" data-v21062="pl-clear">모두 빼기</button></div>`:'<p class="v21062-note">아직 곡이 없어요. 유튜브 주소나 음악 파일을 넣어 주세요.</p>'}`;
+  <div class="v21074-pltools sm">${n>1?'<button type="button" class="btn" data-v21062="pl-mix">🔀 목록 순서 섞기</button>':''}<button type="button" class="v21062-link danger" data-v21062="pl-clear">모두 빼기</button></div>`:'<p class="v21062-note v127-keep">아직 곡이 없어요. 유튜브 주소나 음악 파일을 넣어 주세요.</p>'}`;
 }
 function musicBody(d){
   if(!(d.music.playlist||[]).length&&d.mini.bgmUrl){d.music.playlist=[{url:d.mini.bgmUrl,title:d.mini.bgmTitle||''}];d.mini.bgmUrl='';d.mini.bgmTitle='';commit(d,{rerender:false})}
@@ -27510,12 +27510,11 @@ function cardSetHtml(card){
   return `<section class="panel v21075-set" data-v21075-set="card" data-k="${esc(setKey('card'))}"><div class="v21075-set-head"><h3>🎨 카드 꾸미기</h3><p>누르면 이 카드를 보면서 꾸며요. 다 하면 위의 "완료"를 눌러요.</p></div>
     <div class="v21075-grid">${['cover','look','music','lib'].map(k=>`<button type="button" data-v21062="open-at" data-scope="card" data-v="${k}"><span class="v21075-ic" aria-hidden="true">${SET_ICON[k]}</span><b>${esc(String(CTABS[k]).replace(/^[^\p{L}\p{N}]+\s*/u,''))}</b><small>${esc(SET_DESC[k])}</small></button>`).join('')}
       <button type="button" data-action="card-tab" data-tab="music"><span class="v21075-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.4"/></svg></span><b>음악</b><small>${n?`이 카드 곡 ${n}개`:'이 카드 플레이리스트'}</small></button></div>
-    <p class="v21062-note" style="margin:10px 2px 4px">${v127CardLayOn()?'이 카드는 <b>따로 꾸민 모양</b>이에요. 여기서 바꾸면 이 카드에만 적용돼요.':'지금은 <b>홈 꾸미기 기본 모양</b>을 따라가요. 여기서 바꾸면 이 카드에만 적용돼요.'}</p>
-    <h4>표지 배치 <small>이 카드만</small></h4>${heroChips()}
-    <h4>카드 홈 칸 순서·숨기기 <small>카드 홈 탭의 최근 기록 칸</small></h4>${panelRowsHtml()}
-    <h4>탭 순서·숨기기 <small>이 카드만</small></h4>${menuRowsHtml('card')}
+    
+    <h4>카드 홈 칸 순서·숨기기</h4>${panelRowsHtml()}
+    <h4>탭 순서·숨기기</h4>${menuRowsHtml('card')}
     <div class="v21075-row"><button type="button" class="v21062-link" data-v21062="menu-reset" data-kind="card">탭 순서 원래대로</button></div>
-    ${v127CardLayOn()?`<div class="v21075-row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn" data-v21062="v127-lay-all">이 모양을 모든 카드 기본으로</button><button type="button" class="btn" data-v21062="v127-lay-reset">홈 기본 모양 따라가기</button></div>`:''}</section>`;
+    ${v127CardLayOn()?`<div class="v21075-row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn" data-v21062="v127-lay-all">모든 카드에 똑같이</button><button type="button" class="btn" data-v21062="v127-lay-reset">기본으로 되돌리기</button></div>`:''}</section>`;
 }
 const setKey=kind=>JSON.stringify([kind,kind==='card'?v127CardLayOn():0,menuItems(kind).map(x=>x.k+(x.hidden?'-':'')),kind==='card'&&curCard()?trackList('card:'+curCard().id).length:0,kind==='card'?deco().cardHome:0,kind==='card'?appLayout():0,kind==='home'?[deco().homeLay.style,!!deco().homeLay.photo,!!deco().homeLay.door]:0]);
 function paintSetSections(){
@@ -28204,10 +28203,19 @@ const ARR=[
   ['#app .main .v21062-banner-host','blk'],
   ['#app .main .v252-hero-card','blk'],
   ['#app .main .v131-card-home > *','panel'],
-  ['#app .sidebar .v117-sidebar-context','blk']
+  ['#app .sidebar .v117-sidebar-context','blk'],
+  ['#app .main .v117-c1 .v117-side > :is(.v117-cvw,.v117-id,.v117-desc,.v117-stats,.v117-btn)','panel'],
+  ['#app .main .v117-c1 .v117-mainc > nav.v117-tabs','panel'],
+  ['#app .main .v117-c1 .v117-body > *','panel'],
+  ['#app .main .v117-c2 .v117-top > :is(.v117-cvh,.v117-prof,nav.v117-tabs)','panel'],
+  ['#app .main .v117-c2 .v117-two > section','panel'],
+  ['#app .main .v117-c2 .v117-col > *','panel'],
+  ['#app .main .v131-recent-grid > section','panel'],
+  ['#app .main .card-tabs-shell','panel'],
+  ['#app .main .v21077-card .v21089-bd > *','panel']
 ];
 const FREE_SKIP='input,textarea,select,[contenteditable],#v21062Drawer,#v21072Bar,.v21062-tools,.v21062-st,.v21062-stickers *,.v21087-sel,#v21087Bar,[data-layer-box] *';
-function freeCtx(){const k=themeKey()||'basic';const c=curCard();return c?`${k}:card:${currentTab}`:`${k}:${currentView||'home'}`}
+function freeCtx(){const k=themeKey()||'basic';const c=curCard();return c?`${k}:card:${c.id}:${currentTab}`:`${k}:${currentView||'home'}`}
 function freeKeyOf(el,kind){
   if(kind==='cd')return 'cd';
   const id=el.dataset.cardId||el.querySelector?.('[data-card-id]')?.dataset.cardId||'';
@@ -28217,6 +28225,8 @@ function freeKeyOf(el,kind){
   return `${freeCtx()}:${kind}:${cls}:${Math.max(0,sibs.indexOf(el))}`}
 function freeMap(){if(freeD)return freeD.free;const d=deco();return (d.free&&typeof d.free==='object')?d.free:{}}
 function applyFree(el,v){
+  if(v&&v.c)el.style.setProperty('color',v.c,'important');else el.style.removeProperty('color');
+  if(v&&v.b)el.style.setProperty('background',v.b,'important');else el.style.removeProperty('background');
   if(!v||(!v.x&&!v.y&&!v.r&&(v.s==null||v.s===1))){el.style.removeProperty('translate');el.style.removeProperty('rotate');el.style.removeProperty('scale');el.classList.remove('v21087-moved');return}
   el.style.translate=`${Math.round(v.x||0)}px ${Math.round(v.y||0)}px`;el.style.rotate=`${(+v.r||0).toFixed(1)}deg`;el.style.scale=String(+v.s||1);el.classList.add('v21087-moved');
   if(el.id!=='v21073Player'){if(getComputedStyle(el).position==='static')el.style.position='relative';if(!el.style.zIndex)el.style.zIndex='2'}}
@@ -28229,18 +28239,18 @@ function paint87(){
 const sel87={key:'',el:null};
 function selBox(){let b=document.getElementById('v21087Sel');if(!b){b=document.createElement('div');b.id='v21087Sel';b.className='v21087-sel';
   b.innerHTML=`<i class="v21087-line"></i><button type="button" class="v21087-h mov" data-h="mov" title="끌어서 옮기기" aria-label="옮기기">✥</button><button type="button" class="v21087-h rot" data-h="rot" title="끌어서 돌리기" aria-label="회전">⟳</button><button type="button" class="v21087-h res" data-h="res" title="끌어서 크기" aria-label="크기"></button>`;
-  document.body.appendChild(b);const bar=document.createElement('div');bar.id='v21087Bar';bar.className='v21087-bar';bar.innerHTML=`<button type="button" data-h="minus" title="작게">−</button><button type="button" data-h="plus" title="크게">＋</button><button type="button" data-h="left" title="왼쪽으로 15° 돌리기">↺</button><button type="button" data-h="right" title="오른쪽으로 15° 돌리기">↻</button><button type="button" data-h="reset" title="원래대로">원래대로</button><span class="v21087-info"></span>`;document.body.appendChild(bar)}return b}
+  document.body.appendChild(b);const bar=document.createElement('div');bar.id='v21087Bar';bar.className='v21087-bar';bar.innerHTML=`<button type="button" data-h="minus" title="작게">−</button><button type="button" data-h="plus" title="크게">＋</button><button type="button" data-h="left" title="왼쪽으로 15° 돌리기">↺</button><button type="button" data-h="right" title="오른쪽으로 15° 돌리기">↻</button><label class="v21087-col" title="글자 색"><span>글자</span><input type="color" data-hc="c" value="#333333"></label><label class="v21087-col" title="바탕 색"><span>바탕</span><input type="color" data-hc="b" value="#ffffff"></label><button type="button" data-h="nocolor" title="색 원래대로">색 지우기</button><button type="button" data-h="reset" title="원래대로">원래대로</button><span class="v21087-info"></span>`;document.body.appendChild(bar)}return b}
 function showSel(el){sel87.el=el;sel87.key=el.dataset.v21087;const b=selBox();
   const prev={tr:el.style.translate,ro:el.style.rotate,sc:el.style.scale};el.style.translate='';el.style.rotate='';el.style.scale='';
   const base=el.getBoundingClientRect();el.style.translate=prev.tr;el.style.rotate=prev.ro;el.style.scale=prev.sc;
   const v=freeMap()[sel87.key]||{};const s=+v.s||1;const w=(el.offsetWidth||base.width)*s,h=(el.offsetHeight||base.height)*s;
   const cx=base.left+base.width/2+(v.x||0),cy=base.top+base.height/2+(v.y||0);
   b.style.left=(cx-w/2)+'px';b.style.top=(cy-h/2)+'px';b.style.width=w+'px';b.style.height=h+'px';b.style.rotate=`${(+v.r||0)}deg`;b.hidden=false;
-  b.dataset.center=cx+','+cy;const bar=document.getElementById('v21087Bar');if(bar){const R=b.getBoundingClientRect();bar.hidden=false;bar.querySelector('.v21087-info').textContent=`${Math.round(s*100)}% · ${Math.round(+v.r||0)}°`;const bw=bar.offsetWidth||260,bh=bar.offsetHeight||40;let top=R.bottom+18;if(top+bh>innerHeight-6)top=Math.max(6,R.top-bh-64);bar.style.left=clamp(cx-bw/2,6,innerWidth-bw-6)+'px';bar.style.top=clamp(top,(parseFloat(getComputedStyle(H).getPropertyValue('--v21074-barh'))||0)+8,innerHeight-bh-6)+'px'}}
+  b.dataset.center=cx+','+cy;const bar=document.getElementById('v21087Bar');if(bar){const R=b.getBoundingClientRect();bar.hidden=false;bar.querySelector('.v21087-info').textContent=`${Math.round(s*100)}% · ${Math.round(+v.r||0)}°`;const bw=bar.offsetWidth||260,bh=bar.offsetHeight||40;let top=R.bottom+18;if(top+bh>innerHeight-6)top=Math.max(6,R.top-bh-64);{const dr=H.classList.contains('v21062-drawer-open')&&innerWidth<=780&&document.querySelector('.v21062-drawer');if(dr){const dt=dr.getBoundingClientRect().top;if(top+bh>dt-6)top=Math.max(6,dt-bh-8)}}bar.style.left=clamp(cx-bw/2,6,innerWidth-bw-6)+'px';bar.style.top=clamp(top,(parseFloat(getComputedStyle(H).getPropertyValue('--v21074-barh'))||0)+8,innerHeight-bh-6)+'px'}}
 function hideSel(){const b=document.getElementById('v21087Sel');if(b)b.hidden=true;const bar=document.getElementById('v21087Bar');if(bar)bar.hidden=true;sel87.el=null}
 let freeD=null;
-function setFree(key,v,save){if(!freeD)freeD=deco();if(!freeD.free||typeof freeD.free!=='object')freeD.free={};const m=freeD.free;const clean={x:Math.round(v.x||0),y:Math.round(v.y||0),r:Math.round((+v.r||0)*10)/10,s:Math.round((+v.s||1)*1000)/1000};
-  if(!clean.x&&!clean.y&&!clean.r&&clean.s===1)delete m[key];else m[key]=clean;
+function setFree(key,v,save){if(!freeD)freeD=deco();if(!freeD.free||typeof freeD.free!=='object')freeD.free={};const m=freeD.free;const clean={x:Math.round(v.x||0),y:Math.round(v.y||0),r:Math.round((+v.r||0)*10)/10,s:Math.round((+v.s||1)*1000)/1000};if(v.c)clean.c=String(v.c).slice(0,40);if(v.b)clean.b=String(v.b).slice(0,40);
+  if(!clean.x&&!clean.y&&!clean.r&&clean.s===1&&!clean.c&&!clean.b)delete m[key];else m[key]=clean;
   document.querySelectorAll(`[data-v21087="${CSS.escape(key)}"]`).forEach(el=>applyFree(el,m[key]));
   if(sel87.el)showSel(sel87.el);
   if(save){clearTimeout(window.__v21087t);window.__v21087t=setTimeout(()=>{const d=freeD;freeD=null;if(d)commit(d,{rerender:false})},250)}}
@@ -28262,6 +28272,7 @@ addEventListener('pointerdown',e=>{
   if(h&&sel87.el){e.preventDefault();e.stopImmediatePropagation();const k=sel87.key;const v={x:0,y:0,r:0,s:1,...(freeMap()[k]||{})};
     if(h.dataset.h==='rot'||h.dataset.h==='res'||h.dataset.h==='mov'){startDrag(e,h.dataset.h==='mov'?'move':h.dataset.h,sel87.el);return}
     return}
+  if(e.target.closest?.('#v21087Bar'))return;
   if(e.target.closest?.(FREE_SKIP))return;
   const el=e.target.closest?.('[data-v21087]');if(!el){hideSel();sel87.key='';return}
   if(el.id==='v21073Player'&&e.target.closest('button,input,.v21074-bar'))return;
@@ -28279,10 +28290,10 @@ addEventListener('keydown',e=>{if(!sel87.el||!H.classList.contains('v21072-edit'
   if(e.key==='+'||e.key==='=')n={...v,s:clamp(v.s*1.05,.3,3)};if(e.key==='-')n={...v,s:clamp(v.s/1.05,.3,3)};
   if(e.key==='Delete'||e.key==='Backspace')n={};if(e.key==='Escape'){hideSel();sel87.key='';return}
   if(n){e.preventDefault();setFree(k,n,true)}},true);
+addEventListener('input',e=>{const inp=e.target.closest?.('#v21087Bar [data-hc]');if(!inp||!sel87.el)return;const k=sel87.key;const v={x:0,y:0,r:0,s:1,...(freeMap()[k]||{})};v[inp.dataset.hc]=inp.value;setFree(k,v,true)},true);
 addEventListener('resize',()=>{if(sel87.el)showSel(sel87.el)});addEventListener('scroll',()=>{if(sel87.el)showSel(sel87.el)},{passive:true,capture:true});
 function freeSetHtml(){const m=freeMap();const ctx=freeCtx();const here=Object.keys(m).filter(k=>k.startsWith(ctx+':')).length;const all=Object.keys(m).length;
-  return `<h4>자유 배치 (끌어서 옮기기·크기·회전)</h4><p class="v21062-hint">꾸미기 중에는 카드·사진·칸·CD 위젯 등 무엇이든 끌어서 옮길 수 있어요. 고르면 생기는 <b>⟳</b>(위 동그라미)로 돌리고, 오른쪽 아래 모서리로 크기를 바꿔요. 키보드: 화살표 이동 · [ ] 회전 · + − 크기 · Delete 원래대로.</p>
-  <div class="v21062-row2"><span class="v21062-hint">이 화면 ${here}개 · 전체 ${all}개 옮김</span>${here?'<button type="button" class="v21062-link danger" data-v21087a="reset-here">이 화면 배치 원래대로</button>':''}${all?'<button type="button" class="v21062-link danger" data-v21087a="reset-all">모든 자유 배치 원래대로</button>':''}</div>`}
+  return `${here||all?'<div class="v21062-row2">':'<div class="v21062-row2" hidden>'}${here?'<button type="button" class="v21062-link danger" data-v21087a="reset-here">이 화면 배치 원래대로</button>':''}${all?'<button type="button" class="v21062-link danger" data-v21087a="reset-all">모든 자유 배치 원래대로</button>':''}</div>`}
 addEventListener('click',e=>{const b=e.target.closest?.('[data-v21087a="reset-here"],[data-v21087a="reset-all"]');if(!b||!b.matches('button'))return;e.preventDefault();e.stopImmediatePropagation();
   const d=deco();if(!d.free)d.free={};const m=d.free;const ctx=freeCtx();const all=b.dataset.v21087a==='reset-all';if(!confirm(all?'모든 화면의 자유 배치를 처음으로 되돌릴까요?':'이 화면의 자유 배치를 처음으로 되돌릴까요?'))return;
   for(const k of Object.keys(m))if(all||k.startsWith(ctx+':'))delete m[k];if(all)delete m.cd;freeD=null;commit(d,{rerender:false});document.querySelectorAll('[data-v21087]').forEach(el=>applyFree(el,m[el.dataset.v21087]));hideSel();refreshDrawer()},true);
@@ -28294,7 +28305,7 @@ addEventListener('click',e=>{const b=e.target.closest?.('[data-v21087a="peek"]')
 new MutationObserver(()=>{if(document.getElementById('v21062Drawer'))peekBtn();if(!H.classList.contains('v21072-edit')){H.classList.remove('v21087-peek');hideSel()}}).observe(document.body,{childList:true,subtree:false});
 
 addEventListener('click',e=>{const h=e.target.closest?.('#v21087Bar [data-h]');if(!h)return;e.preventDefault();e.stopImmediatePropagation();if(!sel87.el)return;
-  const k=sel87.key;const v={x:0,y:0,r:0,s:1,...(freeMap()[k]||{})};const a=h.dataset.h;
+  const k=sel87.key;const v={x:0,y:0,r:0,s:1,...(freeMap()[k]||{})};const a=h.dataset.h;if(a==='nocolor'){const n={...v};delete n.c;delete n.b;setFree(k,n,true);return}
   if(a==='plus')setFree(k,{...v,s:clamp(v.s*1.1,.3,3)},true);if(a==='minus')setFree(k,{...v,s:clamp(v.s/1.1,.3,3)},true);
   if(a==='left')setFree(k,{...v,r:v.r-15},true);if(a==='right')setFree(k,{...v,r:v.r+15},true);if(a==='reset')setFree(k,{},true)},true);
 
@@ -28521,7 +28532,7 @@ async function libUpload(kind,files,{removeBg=true}={}){
   if(added.length)toastSafe(`${added.length}개를 보관함에 넣었어요.`+(added[0].kind!=='room'?` (도트 ${added[0].w}×${added[0].h})`:''),'success');
   return added;
 }
-const libGrid=(list,act,{del=false,sel=''}={})=>list.length?`<div class="v21066-lib">${list.map(a=>`<div class="v21066-lib-item${sel===a.id?' on':''}"><button type="button" data-v21062="${act}" data-v="${esc(a.id)}" title="${esc(a.name||'')}" aria-label="${esc(a.name||'도트 그림')}"><img class="${a.smooth?'sm':'v21064-pix'}" src="${esc(a.img)}" alt=""></button><small>${a.smooth?esc((a.name||'').slice(0,8)):a.w+'×'+a.h}</small>${del?`<button type="button" class="v21066-lib-del" data-v21062="lib-del" data-v="${esc(a.id)}" aria-label="보관함에서 빼기">✕</button>`:''}</div>`).join('')}</div>`:'<p class="v21062-note">아직 없어요. 아래에서 올려 주세요.</p>';
+const libGrid=(list,act,{del=false,sel=''}={})=>list.length?`<div class="v21066-lib">${list.map(a=>`<div class="v21066-lib-item${sel===a.id?' on':''}"><button type="button" data-v21062="${act}" data-v="${esc(a.id)}" title="${esc(a.name||'')}" aria-label="${esc(a.name||'도트 그림')}"><img class="${a.smooth?'sm':'v21064-pix'}" src="${esc(a.img)}" alt=""></button><small>${a.smooth?esc((a.name||'').slice(0,8)):a.w+'×'+a.h}</small>${del?`<button type="button" class="v21066-lib-del" data-v21062="lib-del" data-v="${esc(a.id)}" aria-label="보관함에서 빼기">✕</button>`:''}</div>`).join('')}</div>`:'<p class="v21062-note v127-keep">아직 없어요. 아래에서 올려 주세요.</p>';
 const GPT_ART={
   char:['캐릭터 (2.5등신 치비)',`[캐릭터 설명을 여기에 붙여넣기 — 외모·옷·분위기. 캐릭터 프롬프트를 그대로 넣어도 돼요]
 
@@ -28654,7 +28665,7 @@ const GPT_PROMPT=`[캐릭터 설명: 예) 은발 단발, 보라 눈, 검은 집�
 const seg=(path,on,label,onTxt='켜기',offTxt='끄기',home=false)=>`<div class="v21067-seg" role="group" aria-label="${esc(label)}"><span>${esc(label)}</span><div><button type="button" class="${on?'on':''}" data-v21062="seg" data-k="${home?'':'c:'}${path}" data-v="1" aria-pressed="${!!on}">${onTxt}</button><button type="button" class="${!on?'on':''}" data-v21062="seg" data-k="${home?'':'c:'}${path}" data-v="0" aria-pressed="${!on}">${offTxt}</button></div></div>`;
 /* 색 고르기: 자주 쓰는 색 동그라미 + 직접 고르기 */
 const PALETTE=['#ffffff','#fff4ea','#ffe3ea','#ffc2d1','#f39bb0','#e0425b','#ffe7a3','#f5a142','#cfeedd','#45c4a0','#d6ebff','#6aa9ff','#e6dcff','#a884ee','#c99a6b','#7d6b5d','#3f3444','#1d1d22'];
-const colorPick=(path,val,{card=false,clearable=false,clearLabel='테마 색'}={})=>`<div class="v21067-colors">${PALETTE.map(c=>`<button type="button" class="${String(val||'').toLowerCase()===c?'on':''}" style="--c:${c}" data-v21062="set" data-k="${card?'c:':''}${path}" data-v="${c}" aria-label="${c}"></button>`).join('')}<label class="v21067-custom" title="직접 고르기"><input type="color" value="${esc(/^#[0-9a-f]{6}$/i.test(val||'')?val:'#e58a95')}" ${card?`data-v21064-in="${path}"`:`data-v21062-in="${path}"`}><span>＋</span></label>${clearable&&val?`<button type="button" class="v21067-clear" data-v21062="clear" data-k="${card?'c:':''}${path}">${clearLabel}</button>`:''}</div>`;
+const colorPick=(path,val,{card=false,clearable=false,clearLabel='테마 색'}={})=>`<div class="v21067-colors">${PALETTE.map(c=>`<button type="button" class="${String(val||'').toLowerCase()===c?'on':''}" style="--c:${c}" data-v21062="set" data-k="${card?'c:':''}${path}" data-v="${c}" aria-label="${c}"></button>`).join('')}<label class="v21067-custom" title="직접 고르기"><input type="color" value="${esc(/^#[0-9a-f]{6}$/i.test(val||'')?val:'#e58a95')}" ${card?`data-v21064-in="${path}"`:`data-v21062-in="${path}"`}><span>＋</span></label></div>${clearable&&val?`<div class="v127-clearrow"><button type="button" class="btn" data-v21062="clear" data-k="${card?'c:':''}${path}">${clearLabel}</button></div>`:''}`;
 function drawerHtml(){
   const card=curCard();
   const scopeBar=`<div class="v21064-scope" role="tablist"><button type="button" role="tab" aria-selected="${scope==='home'}" class="${scope==='home'?'on':''}" data-v21062="scope" data-v="home">🏠 홈 꾸미기<small>카드 들어가기 전</small></button><button type="button" role="tab" aria-selected="${scope==='card'}" class="${scope==='card'?'on':''}" data-v21062="scope" data-v="card">🃏 카드 꾸미기<small>${card?esc(card.name||'이 카드'):'카드 안'}</small></button></div>`;
@@ -28663,7 +28674,7 @@ function drawerHtml(){
     tabsHtml=Object.entries(HTABS).map(([k,l])=>`<button type="button" role="tab" aria-selected="${k===tab}" class="${k===tab?'on':''}" data-v21062="tab" data-v="${k}">${l}</button>`).join('');
     body=homeBody();
   }else if(!card){
-    body=`<p class="v21062-note">어떤 카드를 꾸밀까요? 고르면 그 카드로 들어가요.</p><div class="v21064-cardpick">${(state.cards||[]).map(c=>`<button type="button" data-v21062="pick-card" data-v="${esc(c.id)}"><span>${c.v21064Deco?'🎨':'🃏'}</span><b>${esc(c.name||'이름 없는 카드')}</b></button>`).join('')||'<p class="v21062-note">카드가 아직 없어요. 먼저 카드를 만들어 주세요.</p>'}</div>`;
+    body=`<p class="v21062-note v127-keep">어떤 카드를 꾸밀까요? 고르면 그 카드로 들어가요.</p><div class="v21064-cardpick">${(state.cards||[]).map(c=>`<button type="button" data-v21062="pick-card" data-v="${esc(c.id)}"><span>${c.v21064Deco?'🎨':'🃏'}</span><b>${esc(c.name||'이름 없는 카드')}</b></button>`).join('')||'<p class="v21062-note v127-keep">카드가 아직 없어요. 먼저 카드를 만들어 주세요.</p>'}</div>`;
   }else{
     tabsHtml=Object.entries(CTABS).map(([k,l])=>`<button type="button" role="tab" aria-selected="${k===ctab}" class="${k===ctab?'on':''}" data-v21062="ctab" data-v="${k}">${l}</button>`).join('');
     body=cardBody(card,cdeco(card));
@@ -28715,7 +28726,7 @@ function homeBody(){
     return `<h4>모든 카드 테두리</h4>${chips('cards.frame',FRAMES,d.cards.frame)}
     <h4>카드마다 (홈 목록에서 보이는 모습)</h4>${cards.length?cards.map(c=>{const p=d.cards.per[c.id]||{};return `<div class="v21063-cardrow" data-card="${esc(c.id)}">
       <div class="v21063-cardrow-top"><b>${esc(c.name||'이름 없는 카드')}</b><label class="v21067-custom sm" title="${esc(c.name)} 색"><input type="color" value="${esc(p.color||'#e58a95')}" data-v21063-card="color" aria-label="${esc(c.name)} 색"><span style="background:${esc(p.color||'#e58a95')}"></span></label><select data-v21063-card="badge" aria-label="${esc(c.name)} 배지"><option value="">배지 없음</option>${['💖','⭐','🎀','🌸','👑','🔥','🌙','🍀','🐰','🐱','📌','✨'].map(e=>`<option ${p.badge===e?'selected':''}>${e}</option>`).join('')}</select></div>
-      <div class="v21062-chips">${Object.entries(COVERS).map(([k,l])=>`<button type="button" class="v21062-chip sm${(p.cover||'none')===k?' on':''}" data-v21063-cover="${k}">${l}</button>`).join('')}${p.cover==='pattern'?`<select data-v21063-card="pattern" aria-label="패턴">${Object.entries(PATTERNS).map(([k,l])=>`<option value="${k}" ${p.pattern===k?'selected':''}>${l}</option>`).join('')}</select>`:''}${Object.keys(p).length?'<button type="button" class="v21062-link" data-v21063-cover="reset">초기화</button>':''}</div></div>`}).join(''):'<p class="v21062-note">카드가 아직 없어요.</p>'}
+      <div class="v21062-chips">${Object.entries(COVERS).map(([k,l])=>`<button type="button" class="v21062-chip sm${(p.cover||'none')===k?' on':''}" data-v21063-cover="${k}">${l}</button>`).join('')}${p.cover==='pattern'?`<select data-v21063-card="pattern" aria-label="패턴">${Object.entries(PATTERNS).map(([k,l])=>`<option value="${k}" ${p.pattern===k?'selected':''}>${l}</option>`).join('')}</select>`:''}${Object.keys(p).length?'<button type="button" class="v21062-link" data-v21063-cover="reset">초기화</button>':''}</div></div>`}).join(''):'<p class="v21062-note v127-keep">카드가 아직 없어요.</p>'}
     <p class="v21062-note">카드 사진(커버)이 없을 때 색·그라데이션·패턴이 커버 자리에 보여요.</p>`}
   if(tab==='cursor')return `<h4>마우스 커서</h4><div class="v21063-curs">${Object.entries(CURSORS).map(([k,[l,svg]])=>`<button type="button" class="${d.cursor.style===k?'on':''}" data-v21062="set" data-k="cursor.style" data-v="${k}">${svg?`<img src="${esc('data:image/svg+xml,'+encodeURIComponent(svg))}" alt="">`:'<span>↖</span>'}<small>${l}</small></button>`).join('')}</div>
     <h4>따라다니는 효과</h4>${chips('cursor.trail',TRAILS,d.cursor.trail)}
@@ -28750,7 +28761,7 @@ function cardBody(card,cd){
     <h4>이름</h4><input class="input" maxlength="16" placeholder="${esc(pv.name)}" value="${esc(p.name)}" data-v21064-in="pet.name">
     <h4>상황별 대사 (한 줄에 하나 · 비워두면 기본 대사)</h4>
     <details class="v21066-ai" ${Object.keys(say).length?'':'open'}><summary>🤖 캐릭터 설정으로 대사 한 번에 만들기</summary>
-      <p class="v21062-note">① 캐릭터 프롬프트(설정)를 아래에 붙여넣고 → ② "GPT 요청문 복사"를 눌러 GPT에 보내고 → ③ GPT 답을 그대로 아래 칸에 붙여넣고 "대사 채우기"를 눌러요.</p>
+      <p class="v21062-note v127-keep">① 캐릭터 프롬프트(설정)를 아래에 붙여넣고 → ② "GPT 요청문 복사"를 눌러 GPT에 보내고 → ③ GPT 답을 그대로 아래 칸에 붙여넣고 "대사 채우기"를 눌러요.</p>
       <textarea class="input" rows="4" id="v21066Desc" placeholder="캐릭터 설정·프롬프트를 그대로 붙여넣기">${esc(p.desc||'')}</textarea>
       <button type="button" class="btn" data-v21062="lines-prompt">GPT 요청문 복사</button>
       <textarea class="input" rows="5" id="v21066Answer" placeholder="GPT 답 붙여넣기 ([배고플 때] 같은 제목 + 대사)"></textarea>
@@ -28760,7 +28771,7 @@ function cardBody(card,cd){
     ${p.on?`<div class="v21063-petsum">${pv.img?`<img class="v21064-pix mini" src="${esc(pv.base||pv.img)}" alt="">`:pv.emoji} <b>${esc(pv.name)}</b> · ${pv.sleeping?'자는 중':'함께한 지 '+(pv.days+1)+'일째'} · 🍚${pv.v.hunger} 🫧${pv.v.clean} 💗${pv.v.happy} ⚡${pv.v.energy}</div>`:''}
     <p class="v21062-note">시간이 지나면 배고프고 지저분해지고 졸려져요. 미니룸에서 캐릭터를 누르면 돌볼 수 있어요. 방문자는 말 걸기·쓰다듬기만 돼요.</p>
     ${p.on?'<button type="button" class="v21062-link danger" data-v21062="pet-reset">상태 처음으로 (그림·대사는 그대로)</button>':''}`}
-  if(ctab==='look')return `${freeSetHtml()}<h4>이 카드의 포인트 색</h4>${colorPick('color.accent',cd.color.accent,{card:true,clearable:true,clearLabel:'홈 색 따라가기'})}
+  if(ctab==='look')return `${freeSetHtml()}<h4>이 카드의 포인트 색</h4>${colorPick('color.accent',cd.color.accent,{card:true,clearable:true,clearLabel:'기본 색으로'})}
     <h4>이 카드 안 배경</h4>${bgEditor('c:skin',cd.skin,'type',true)}
     <label class="v21062-range">배경 연하게 <input type="range" min="0" max="80" value="${+cd.skin.veil||0}" data-v21064-in="skin.veil"><output>${+cd.skin.veil||0}%</output></label>
     <p class="v21062-note">"테마 그대로"면 홈 배경을 따라가요. 카드 설정의 커버·페이지 배경 사진과 함께 쓸 수 있어요.</p>${window.v127CardFontBody?window.v127CardFontBody(cd):''}`;
@@ -28773,7 +28784,7 @@ const layerForTab=()=>scope==='home'?(tab==='sticker'?'banner':null):(curCard()?
 let editSnap=null;
 function editBar(){let b=document.getElementById('v21072Bar');if(!b){b=document.createElement('div');b.id='v21072Bar';b.className='v21072-bar';document.body.appendChild(b)}
   requestAnimationFrame(()=>{const r=b.getBoundingClientRect();if(r.height)H.style.setProperty('--v21074-barh',Math.round(r.bottom)+'px')});
-  const card=curCard();b.innerHTML=`<span class="v21072-dot" aria-hidden="true"></span><b>${scope==='home'?'홈 꾸미기 중':esc((card&&card.name)||'카드')+' 꾸미기 중'}</b><small>무엇이든 끌어서 옮기기 · 위 ⟳ 로 돌리기 · 모서리로 크기</small><span class="spacer"></span><button type="button" class="v21072-undo" data-v21062="edit-cancel">되돌리기</button><button type="button" class="v21072-done" data-v21062="close">완료</button>`}
+  const card=curCard();b.innerHTML=`<span class="v21072-dot" aria-hidden="true"></span><b>${scope==='home'?'홈 꾸미기 중':esc((card&&card.name)||'카드')+' 꾸미기 중'}</b><span class="spacer"></span><button type="button" class="v21072-undo" data-v21062="edit-cancel">되돌리기</button><button type="button" class="v21072-done" data-v21062="close">완료</button>`}
 function openDrawer(sc){
   if(sc)scope=sc;else scope=curCard()?'card':'home';
   if(!H.classList.contains('v21072-edit')){const c=curCard();editSnap={scope,id:c&&c.id,data:JSON.stringify(scope==='home'?(state.settings.v21062Deco??null):(c&&c.v21064Deco)??null)}}
@@ -28817,7 +28828,7 @@ const guard=e=>{
     if(tg.closest('#app .main .v252-hero-card')){e.preventDefault();e.stopImmediatePropagation();if(ctab!=='cover'){ctab='cover';editLayer=layerForTab();refreshDrawer();paintAll(true)}return}
   }
   e.preventDefault();e.stopImmediatePropagation();
-  if(e.type==='click'&&Date.now()-guardT>2500){guardT=Date.now();toastSafe('꾸미는 중이에요. 위의 "완료"를 누르면 돌아가요.')}
+  if(e.type==='click'&&Date.now()-guardT>2500){guardT=Date.now();toastSafe('꾸미기 중이에요.')}
 };
 window.addEventListener('click',guard,true);window.addEventListener('pointerup',e=>{if(!H.classList.contains('v21072-edit'))return;const tg=e.target;if(tg.closest&&tg.closest('#app .main nav.card-tabs,#app .sidebar .nav-list>*:not(.v21064-nav)'))guard(e)},true);
 document.addEventListener('click',e=>{
@@ -35400,6 +35411,29 @@ html:not(#bz1):not(#bz2):not(#bz3):not(#bz4):not(#bz5):not(#bz6):not(#bz7):not(#
 html.v127-bar-on:not(#bz1):not(#bz2):not(#bz3):not(#bz4):not(#bz5):not(#bz6):not(#bz7):not(#bz8):not(#bz9):not(#bz10) #app aside.sidebar [data-action=v131-open-search]{display:none!important}
 /* 미니홈피 PC: 홈처럼 카드 안에서도 앱 메뉴 줄 없이 (← 홈 버튼으로 돌아감) */
 @media (min-width:781px){html.v21099-t-hompy:not(.v105-room):not(.v21099-mnav):not(#bz1):not(#bz2):not(#bz3):not(#bz4):not(#bz5):not(#bz6):not(#bz7):not(#bz8):not(#bz9):not(#bz10) body.in-card #app .app-shell>aside.sidebar{display:none!important}}
+/* 카드 포인트 색: 정하면 카드 안 강조(선택된 탭·주요 버튼·알약·숫자)가 그 색으로 */
+html.v127-cacc:not(#ca1):not(#ca2):not(#ca3):not(#ca4):not(#ca5):not(#ca6):not(#ca7):not(#ca8):not(#ca9):not(#ca10):not(#ca11):not(#ca12) #app .main :is(.v117-tab.on,.tab-btn.active,.v21077-tab.on,[data-action=card-tab][aria-selected=true]){color:var(--accent)!important;border-bottom-color:var(--accent)!important}
+html.v127-cacc:not(#ca1):not(#ca2):not(#ca3):not(#ca4):not(#ca5):not(#ca6):not(#ca7):not(#ca8):not(#ca9):not(#ca10):not(#ca11):not(#ca12) #app .main :is(.v117-tab.on,.tab-btn.active)::after{background:var(--accent)!important}
+html.v127-cacc:not(#ca1):not(#ca2):not(#ca3):not(#ca4):not(#ca5):not(#ca6):not(#ca7):not(#ca8):not(#ca9):not(#ca10):not(#ca11):not(#ca12) #app .main :is(.v117-pill,.v252-pill,.v252-meta span,.v117-dl .v117-pill){background:color-mix(in srgb,var(--accent) 14%,#fff)!important;color:var(--accent)!important;border-color:color-mix(in srgb,var(--accent) 35%,#fff)!important}
+html.v127-cacc:not(#ca1):not(#ca2):not(#ca3):not(#ca4):not(#ca5):not(#ca6):not(#ca7):not(#ca8):not(#ca9):not(#ca10):not(#ca11):not(#ca12) #app .main :is(.btn.primary,.v117-cont2 button,.v117-cont2 .v117-btn,.v117-btn.acc,[data-action=v168-open-reader].btn,[data-action=new-log].btn){background:var(--accent)!important;border-color:var(--accent)!important;color:var(--v127-onacc,#fff)!important}
+html.v127-cacc:not(#ca1):not(#ca2):not(#ca3):not(#ca4):not(#ca5):not(#ca6):not(#ca7):not(#ca8):not(#ca9):not(#ca10):not(#ca11):not(#ca12) #app .main :is(.v117-stats b,.v117-st b,.v117-stats strong){color:var(--accent)!important}
+html.v127-cacc:not(#ca1):not(#ca2):not(#ca3):not(#ca4):not(#ca5):not(#ca6):not(#ca7):not(#ca8):not(#ca9):not(#ca10):not(#ca11):not(#ca12) #app .main :is(.v117-ava,.v117-big){box-shadow:0 0 0 3px #fff,0 0 0 5px var(--accent)!important}
+html.v127-cacc:not(#ca1):not(#ca2):not(#ca3):not(#ca4):not(#ca5):not(#ca6):not(#ca7):not(#ca8):not(#ca9):not(#ca10):not(#ca11):not(#ca12) #app .main .v127-bar .v127-b{color:var(--accent)!important;border-color:color-mix(in srgb,var(--accent) 35%,transparent)!important}
+/* 꾸미기 창 설명 문구는 숨김 (빈 목록 안내만 남김) */
+.v21062-drawer p.v21062-note:not(.v127-keep),.v21062-drawer p.v21062-hint:not(.v127-keep),.v21075-set-head>p{display:none!important}
+/* 색 고르기: '기본 색으로'는 일반 버튼 모양으로 */
+.v127-clearrow{margin:8px 0 2px}
+.v127-clearrow .btn{height:36px;min-height:36px;padding:0 14px;border-radius:10px;font-size:13px}
+/* 편집 상자 도구줄: 색 */
+#v21087Bar .v21087-col{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:0 4px;cursor:pointer}
+#v21087Bar .v21087-col input{width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;padding:0!important;border:2px solid rgba(255,255,255,.7)!important;border-radius:7px!important;background:none!important;cursor:pointer;display:inline-block!important;opacity:1!important;-webkit-appearance:none;appearance:none}
+#v21087Bar .v21087-col input::-webkit-color-swatch-wrapper{padding:0}#v21087Bar .v21087-col input::-webkit-color-swatch{border:0;border-radius:5px}
+/* 순서 끌기 손잡이 */
+.v21073-mrow .v127-drag{cursor:grab;touch-action:none;border:0;background:none;font-size:16px;line-height:1;padding:6px 8px;margin:0 4px 0 -4px;color:inherit;opacity:.55}
+.v21073-mrow.v127-dragging{opacity:.85;box-shadow:0 8px 20px -8px rgba(0,0,0,.35);position:relative;z-index:5;background:var(--panel-bg,#fff)}
+.v21073-menu.v127-dnd [data-v21062="menu-mv"],.v21073-menu.v127-dnd [data-v21062="ch-mv"]{display:none!important}
+@media (max-width:780px){#v21087Bar{max-width:calc(100vw - 12px)!important;left:6px!important;right:6px!important;overflow-x:auto!important;flex-wrap:nowrap!important;scrollbar-width:none;justify-content:flex-start!important}
+#v21087Bar::-webkit-scrollbar{display:none}#v21087Bar button{padding-left:8px!important;padding-right:8px!important;min-width:0!important}#v21087Bar .v21087-col span{display:none}#v21087Bar .v21087-info{display:none!important}#v21087Bar>*{flex:0 0 auto}}
 
 </style>
 <script id="v21127-barjs">
@@ -35425,7 +35459,7 @@ html.v127-bar-on:not(#bz1):not(#bz2):not(#bz3):not(#bz4):not(#bz5):not(#bz6):not
     const c=card();let view='';try{view=currentView||'home'}catch(e){}
     const show=!!(c&&!reading()); /* 홈은 버튼줄 없이 테마 그대로(새 카드는 테마 안 버튼) — 위쪽 빈 줄 안 생기게 */
     let bar=main.querySelector(':scope > .v127-bar');
-    if(!show){if(bar)bar.remove();H.classList.remove('v127-bar-on');return}
+    if(!show){if(bar)bar.remove();H.classList.remove('v127-bar-on');H.classList.remove('v127-cacc');return}
     if(!bar){bar=document.createElement('div');bar.className='v127-bar';bar.setAttribute('role','toolbar');bar.setAttribute('aria-label','위쪽 버튼');main.prepend(bar)}
     else if(main.firstElementChild!==bar)main.prepend(bar);
     let tab='home';try{tab=currentTab||'home'}catch(e){}
@@ -35437,6 +35471,7 @@ html.v127-bar-on:not(#bz1):not(#bz2):not(#bz3):not(#bz4):not(#bz5):not(#bz6):not
       else{L=P?'':B('plus','새 카드','data-action="new-card"','v127-new');R=''}
       bar.innerHTML=`<div class="v127-bl">${L}</div><div class="v127-br">${R}</div>`}
     H.classList.add('v127-bar-on');H.classList.toggle('v127-bar-card',!!c);
+    {let acc='';try{acc=(c&&c.v21064Deco&&c.v21064Deco.color&&c.v21064Deco.color.accent)||''}catch(e){}H.classList.toggle('v127-cacc',!!acc);if(acc){let on='#fff';try{const m=/^#?([0-9a-f]{6})$/i.exec(acc);if(m){const n=parseInt(m[1],16),r=n>>16&255,g=n>>8&255,b=n&255;if((r*299+g*587+b*114)/1000>165)on='#2a2224'}}catch(e){}H.style.setProperty('--v127-onacc',on)}}
   }
   /* ＋ 올리기 — 무엇을 올릴지 고르면 그 탭(앱 원래 화면)으로 */
   function sheet(){let s=document.getElementById('v127-upsheet');if(s){s.remove();return}
@@ -35492,6 +35527,35 @@ html.v21062-drawer-open:not(.v21087-peek) .v127-grip{display:block;position:abso
 /* 카드 꾸미기를 열면 카드 홈을 보여 주면서 꾸미게 (설정 탭에 머물지 않게) */
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-v21062="open-at"][data-scope="card"]');if(!t)return;
   try{if(currentCardId&&currentTab!=='home'){currentTab='home';render();scrollTo(0,0)}}catch(x){}},true);
+
+</script>
+<script id="v21127-dnd">
+/* v2.10.127 탭·칸·메뉴 순서: ▲▼ 대신 손잡이(⠿)를 잡고 끌어서 바꾸기 */
+(function(){
+  function decorate(){document.querySelectorAll('.v21073-menu').forEach(m=>{
+    const rows=[...m.querySelectorAll(':scope > .v21073-mrow')];if(!rows.length)return;
+    const kindBtn=rows[0].querySelector('[data-v21062="menu-mv"],[data-v21062="ch-mv"]');if(!kindBtn)return;
+    m.classList.add('v127-dnd');
+    rows.forEach(r=>{if(r.querySelector(':scope > .v127-drag'))return;const h=document.createElement('button');h.type='button';h.className='v127-drag';h.setAttribute('aria-label','끌어서 순서 바꾸기');h.textContent='⠿';r.prepend(h)})})}
+  function keyOf(r){const b=r.querySelector('[data-v21062="menu-mv"],[data-v21062="ch-mv"]');return b?{k:b.dataset.k,kind:b.dataset.kind||'',panel:b.dataset.v21062==='ch-mv'}:null}
+  let drag=null;
+  document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.v127-drag');if(!h)return;const row=h.closest('.v21073-mrow');const menu=row&&row.parentElement;if(!row||!menu)return;
+    e.preventDefault();e.stopPropagation();try{h.setPointerCapture(e.pointerId)}catch(x){}
+    drag={row,menu,h,y0:e.clientY};row.classList.add('v127-dragging')},true);
+  document.addEventListener('pointermove',e=>{if(!drag)return;e.preventDefault();const {row,menu}=drag;
+    const sibs=[...menu.querySelectorAll(':scope > .v21073-mrow')].filter(x=>x!==row);
+    let placed=false;for(const s of sibs){const r=s.getBoundingClientRect();if(e.clientY<r.top+r.height/2){if(row.nextElementSibling!==s)menu.insertBefore(row,s);placed=true;break}}
+    if(!placed&&menu.lastElementChild!==row){const last=sibs[sibs.length-1];if(last)last.after(row)}},true);
+  const end=()=>{if(!drag)return;const {row,menu}=drag;drag=null;row.classList.remove('v127-dragging');
+    const rows=[...menu.querySelectorAll(':scope > .v21073-mrow')];const ks=rows.map(keyOf).filter(Boolean);if(!ks.length)return;
+    try{const V=window.__v21062;const d=V.deco();const keys=ks.map(x=>x.k);
+      if(ks[0].panel){d.cardHome=d.cardHome||{};d.cardHome.order=keys}
+      else if(ks[0].kind==='home'){d.menu.order=keys}else{d.menu.corder=keys}
+      V.commit(d);try{render()}catch(x){}}catch(x){}};
+  document.addEventListener('pointerup',end,true);document.addEventListener('pointercancel',end,true);
+  let q=0;new MutationObserver(()=>{if(drag||q)return;q=requestAnimationFrame(()=>{q=0;if(document.querySelector('.v21073-menu:not(.v127-dnd)'))decorate()})}).observe(document.body,{childList:true,subtree:true});
+  decorate();
+})();
 
 </script>
 <style id="v21127-spacing">
