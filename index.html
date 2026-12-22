@@ -34705,7 +34705,8 @@ let lastPad=-1,padFr=null;
 function place(){const m=document.querySelector('.main');if(!m||!box)return;const r=m.getBoundingClientRect();let top=Math.max(0,r.top);
   const card=inCard();document.body.classList.toggle('v116-incard',!!card);
   {const tb=m.querySelector(':scope > .v127-bar')||(card&&m.querySelector('.v131-card-topbar'));if(tb){const b=tb.getBoundingClientRect();if(b.height>0&&b.bottom<innerHeight/2)top=Math.max(top,Math.round(b.bottom+8))}}
-  Object.assign(box.style,{left:r.left+'px',top:top+'px',width:r.width+'px',height:Math.max(200,innerHeight-top)+'px'});
+  let dh=0;if(H.classList.contains('v21062-drawer-open')&&!H.classList.contains('v21087-peek')&&innerWidth<=780){const dr=document.querySelector('.v21062-drawer');if(dr)dh=Math.max(0,innerHeight-dr.getBoundingClientRect().top)}
+  Object.assign(box.style,{left:r.left+'px',top:top+'px',width:r.width+'px',height:Math.max(160,innerHeight-top-dh)+'px'});
   const pad=card?0:navOv();if(fr&&(pad!==lastPad||padFr!==fr)){lastPad=pad;padFr=fr;try{fr.contentWindow.postMessage({v116pad:pad},'*')}catch(e){}}}
 /* 폰 아래 메뉴바가 떠 있으면 그만큼 테마 화면 높이를 줄여 맨 아래 내용이 가려지지 않게 */
 function navOv(){try{const a=document.querySelector('#app aside.sidebar');if(!a||!H.classList.contains('v21099-mnav'))return 0;const c=getComputedStyle(a);if(c.display==='none'||c.position!=='fixed'||c.visibility==='hidden')return 0;const r=a.getBoundingClientRect();if(r.height<10||r.top>=innerHeight)return 0;return Math.max(0,Math.round(innerHeight-r.top+6))}catch(e){return 0}}
@@ -35385,13 +35386,13 @@ html:not(#bz1):not(#bz2):not(#bz3):not(#bz4):not(#bz5):not(#bz6):not(#bz7):not(#
 </style>
 <script id="v21127-barjs">
 /* v2.10.127 모든 테마 공통 위쪽 버튼줄 — 같은 자리·같은 크기·같은 간격
-   홈:        [＋ 새 카드]                       [꾸미기]
-   카드 홈:   [← 홈]          [＋ 올리기] [꾸미기] [검색]
-   카드 안 탭: [← 카드 홈]     [＋ 올리기] [꾸미기] [검색]
+   홈:        [＋ 새 카드]   (꾸미기는 앱 설정 안)
+   카드 홈:   [← 홈]          [＋ 올리기] [설정] [검색]   (카드 꾸미기는 카드 설정 안)
+   카드 안 탭: [← 카드 홈]     [＋ 올리기] [설정] [검색]
    방문자:    뒤로·검색만 */
 (function(){
   const H=document.documentElement;
-  const I={back:'<path d="M15 18l-6-6 6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',deco:'<path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'};
+  const I={back:'<path d="M15 18l-6-6 6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',deco:'<path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'};
   const ic=k=>`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
   const B=(k,label,attrs,cls='')=>`<button type="button" class="btn v127-b ${cls}" ${attrs}>${ic(k)}<span>${label}</span></button>`;
   const pub=()=>H.classList.contains('v21059-public')||!!window.__V21059_PUBLIC;
@@ -35412,8 +35413,8 @@ html:not(#bz1):not(#bz2):not(#bz3):not(#bz4):not(#bz5):not(#bz6):not(#bz7):not(#
     if(bar.dataset.k!==key){bar.dataset.k=key;
       let L='',R='';
       if(c){L=tab==='home'?B('back','홈','data-action="v168-page-back"','v127-back'):B('back','카드 홈','data-v127-cardhome','v127-back');
-        R=(P?'':B('plus','올리기','data-v127-up','v127-up')+B('deco','꾸미기','data-action="v21062-open" data-scope="card"','v127-deco'))+B('search','검색','data-action="v131-open-search"','v127-search')}
-      else{L=P?'':B('plus','새 카드','data-action="new-card"','v127-new');R=P?'':B('deco','꾸미기','data-action="v21062-open" data-scope="home"','v127-deco')}
+        R=(P?'':B('plus','올리기','data-v127-up','v127-up')+B('gear','설정','data-action="card-tab" data-tab="card-settings"','v127-set'))+B('search','검색','data-action="v131-open-search"','v127-search')}
+      else{L=P?'':B('plus','새 카드','data-action="new-card"','v127-new');R=''}
       bar.innerHTML=`<div class="v127-bl">${L}</div><div class="v127-br">${R}</div>`}
     H.classList.add('v127-bar-on');H.classList.toggle('v127-bar-card',!!c);
   }
@@ -35438,6 +35439,39 @@ html:not(#bz1):not(#bz2):not(#bz3):not(#bz4):not(#bz5):not(#bz6):not(#bz7):not(#
   setInterval(()=>{if(!document.hidden)try{ensure()}catch(e){}},800);
   try{ensure()}catch(e){}
 })();
+
+</script>
+<script id="v21127-sheet">
+/* v2.10.127 폰 꾸미기 창: 화면 아래 반쯤만 덮고, 위쪽 손잡이로 높이 조절 — 위에서 바뀌는 걸 바로 보면서 꾸미기 */
+(function(){
+  const H=document.documentElement;const MQ=matchMedia('(max-width:780px)');
+  let dh=46;try{const v=+localStorage.getItem('v127-dh');if(v>=18&&v<=88)dh=v}catch(e){}
+  const apply=()=>{H.style.setProperty('--v127-dh',dh+'vh')};apply();
+  const st=document.createElement('style');st.id='v21127-sheet-style';
+  const P=':not(#sh1):not(#sh2):not(#sh3):not(#sh4):not(#sh5):not(#sh6):not(#sh7):not(#sh8):not(#sh9):not(#sh10):not(#sh11):not(#sh12)';
+  st.textContent=`@media (max-width:780px){
+html.v21062-drawer-open:not(.v21087-peek)${P} .v21062-drawer{top:auto!important;bottom:0!important;left:0!important;right:0!important;width:auto!important;height:var(--v127-dh,46vh)!important;max-height:none!important;border-radius:18px 18px 0 0!important;padding-top:14px!important;box-shadow:0 -10px 30px -12px rgba(0,0,0,.35)!important}
+html.v21062-drawer-open:not(.v21087-peek)${P} #app .main{padding-bottom:calc(var(--v127-dh,46vh) + 20px)!important}
+html.v21062-drawer-open${P} #app aside.sidebar{visibility:hidden!important}
+.v127-grip{display:none}
+html.v21062-drawer-open:not(.v21087-peek) .v127-grip{display:block;position:absolute;left:50%;top:0;transform:translateX(-50%);width:96px;height:22px;cursor:ns-resize;touch-action:none;z-index:3;background:transparent;border:0;padding:0}
+.v127-grip::before{content:'';position:absolute;left:50%;top:7px;width:44px;height:5px;margin-left:-22px;border-radius:99px;background:currentColor;opacity:.28}
+}`;
+  document.head.appendChild(st);
+  function grip(){if(!MQ.matches)return;const d=document.querySelector('.v21062-drawer');if(!d||d.querySelector(':scope > .v127-grip'))return;
+    const g=document.createElement('button');g.type='button';g.className='v127-grip';g.setAttribute('aria-label','꾸미기 창 높이 조절 (끌거나 두 번 누르기)');d.appendChild(g);
+    let y0=0,h0=0,drag=false,raf=0;
+    const set=v=>{dh=Math.max(18,Math.min(88,v));apply();if(!raf)raf=requestAnimationFrame(()=>{raf=0;dispatchEvent(new Event('resize'))})};
+    g.addEventListener('pointerdown',e=>{drag=true;y0=e.clientY;h0=dh;try{g.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+    g.addEventListener('pointermove',e=>{if(!drag)return;set(h0+(y0-e.clientY)/innerHeight*100)});
+    const end=()=>{if(!drag)return;drag=false;try{localStorage.setItem('v127-dh',String(Math.round(dh)))}catch(x){}};
+    g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
+    g.addEventListener('dblclick',()=>{set(dh>50?30:62);end()})}
+  new MutationObserver(()=>{if(H.classList.contains('v21062-drawer-open')){grip();setTimeout(()=>dispatchEvent(new Event('resize')),60)}}).observe(H,{attributes:true,attributeFilter:['class']});
+})();
+/* 카드 꾸미기를 열면 카드 홈을 보여 주면서 꾸미게 (설정 탭에 머물지 않게) */
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-v21062="open-at"][data-scope="card"]');if(!t)return;
+  try{if(currentCardId&&currentTab!=='home'){currentTab='home';render();scrollTo(0,0)}}catch(x){}},true);
 
 </script>
 <style id="v21127-spacing">
