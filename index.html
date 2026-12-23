@@ -27537,7 +27537,7 @@ function homeSetHtml(){
 function cardSetHtml(card){
   const n=trackList('card:'+card.id).length;
   return `<section class="panel v21075-set" data-v21075-set="card" data-k="${esc(setKey('card'))}"> <div class="v21075-set-head"><h3>카드 꾸미기</h3></div>
-    <div class="v127-decoone"><button type="button" class="btn primary" data-v21062="open-at" data-scope="card" data-v="look">카드 꾸미기</button><button type="button" class="btn" data-action="card-tab" data-tab="music">플레이리스트${n?` (${n})`:''}</button></div>
+    <div class="v127-decoone"><button type="button" class="btn primary" data-v21062="open-at" data-scope="card" data-v="look">카드 꾸미기</button></div>
     
     <h4>카드 홈 칸 순서·숨기기</h4>${panelRowsHtml()}
     <h4>탭 순서·숨기기</h4>${menuRowsHtml('card')}
@@ -35562,8 +35562,7 @@ html:not(#rd1):not(#rd2):not(#rd3):not(#rd4):not(#rd5):not(#rd6):not(#rd7):not(#
     const P=pub();const key=[c?c.id:'',c?tab:view,P].join('|');
     if(bar.dataset.k!==key){bar.dataset.k=key;
       let L='',R='';
-      if(c){L=tab==='home'?B('back','홈','data-action="v168-page-back"','v127-back'):B('back','카드 홈','data-v127-cardhome','v127-back');
-        R=(P?'':B('plus','올리기','data-v127-up','v127-up')+B('gear','설정','data-action="card-tab" data-tab="card-settings"','v127-set'))+B('search','검색','data-action="v131-open-search"','v127-search')}
+      if(c){L='';R=B('search','검색','data-action="v131-open-search"','v127-search')}
       else{L=P?'':B('plus','새 카드','data-action="new-card"','v127-new');R=''}
       bar.innerHTML=`<div class="v127-bl">${L}</div><div class="v127-br">${R}</div>`}
     H.classList.add('v127-bar-on');H.classList.toggle('v127-bar-card',!!c);
@@ -36017,6 +36016,32 @@ html.v129-k .v129-host #shelf[data-k=ring],html.v129-k .v129-host #shelf[data-k=
 #shelf .v129-bjme a{margin-left:auto;font-size:12px;border:1px solid var(--line);border-radius:4px;padding:4px 8px}
 #shelf .v129-bjpf{width:44px;height:44px;border-radius:50%;flex:none;background:linear-gradient(135deg,#C9D9EC,#F0D4D8) center/cover}
 #shelf.v129-cardpage .bj-r{min-width:0}
+/* 꾸미는 중 줄: 포인트 색과 상관없이 늘 같은 색 */
+html body .v21072-bar.v21072-bar{background:#FFFDFB!important;color:#2A2224!important;border:1px solid #E6D9D3!important;box-shadow:0 10px 28px -12px rgba(40,20,25,.35)!important}
+html body .v21072-bar.v21072-bar button{border-color:#E6D9D3!important;background:#fff!important;color:#2A2224!important}
+html body .v21072-bar.v21072-bar .v21072-done{background:#B4555F!important;border-color:#B4555F!important;color:#fff!important}
+html body .v21072-bar.v21072-bar .v21072-dot{background:#B4555F!important}
+/* 카드 버튼줄: 검색만, 테마 틀 오른쪽 선에 맞춤 */
+html body #app .main>.v127-bar{justify-content:flex-end!important}
+html body #app .main>.v127-bar .v127-bl:empty{display:none!important}
+/* 카드 안 모든 탭 머리: 제목·설명 왼쪽, 버튼 오른쪽, 글자 크기 같게 (모든 테마) */
+html body #app .main :is(.v125-page-toolbar,.v128-toolbar,.v191-log-toolbar,.v132-page-toolbar){display:flex!important;flex-direction:row!important;align-items:flex-end!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:12px 16px!important;padding:2px 0 14px!important;margin:0 0 18px!important;background:transparent!important;border:0!important;border-bottom:1.5px solid color-mix(in srgb,currentColor 22%,transparent)!important;box-shadow:none!important;border-radius:0!important;min-height:0!important}
+html body #app .main :is(.v125-toolbar-copy,.v128-toolbar-copy,.v191-log-toolbar-copy,.v132-toolbar-copy){flex:1 1 240px!important;min-width:0!important}
+html body #app .main :is(.v125-toolbar-copy,.v128-toolbar-copy,.v191-log-toolbar-copy,.v132-toolbar-copy) h2{font-size:28px!important;line-height:1.15!important;margin:0 0 6px!important;font-weight:700}
+html body #app .main :is(.v125-toolbar-copy,.v128-toolbar-copy,.v191-log-toolbar-copy,.v132-toolbar-copy) p{font-size:13px!important;line-height:1.55!important;margin:0!important;opacity:.72}
+html body #app .main :is(.v125-toolbar-actions,.v128-toolbar-actions,.v191-log-toolbar-actions,.v132-toolbar-actions){display:flex!important;flex-wrap:wrap!important;gap:8px!important;justify-content:flex-end!important;margin:0 0 0 auto!important;width:auto!important}
+html body #app .main :is(.v125-toolbar-actions,.v128-toolbar-actions,.v191-log-toolbar-actions,.v132-toolbar-actions) .btn{min-height:40px!important;border-radius:12px!important}
+/* 작은 동그라미 프사 → 크게, 흰 테두리 없이 */
+#shelf .v129-bjpf{width:100%!important;height:auto!important;aspect-ratio:4/5;border-radius:4px!important;box-shadow:0 8px 18px -10px rgba(0,0,0,.45)}
+#shelf .v129-bjme{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:10px 8px}
+#shelf .v129-bjme .v129-bjpf{grid-column:1/-1}
+#shelf .v129-home{font-weight:800;color:var(--head);margin-right:2px}
+/* 불렛 카드 홈의 작은 동그라미 프사 → 큰 사진 */
+html.v105-bujo:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body #app .v21077-ava{width:150px!important;height:190px!important;border-radius:4px!important;border:0!important;padding:0!important;background:none!important;box-shadow:0 8px 18px -10px rgba(0,0,0,.45)!important;outline:0!important}
+html.v105-bujo:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body #app .v21077-ava::before,html.v105-bujo:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body #app .v21077-ava::after{display:none!important}
+html.v105-bujo:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body #app .v21077-ava .v21077-ph{width:100%!important;height:100%!important;border-radius:4px!important;border:0!important;box-shadow:none!important;inset:0!important}
+
+html.v129-k body #app .main :is(.v125-toolbar-copy,.v128-toolbar-copy,.v191-log-toolbar-copy,.v132-toolbar-copy) h2{font-size:34px!important}
 
 </style>
 <script id="v21129-shelf-js">
@@ -36225,7 +36250,7 @@ function wrapHompyCard(main){
   const ds=c.startDate?Math.max(0,Math.floor((Date.now()-new Date(c.startDate))/864e5)):null;
   const photo=c.avatar||c.cover||'';const intro=(((c.intros||[]).find(x=>x.current)||(c.intros||[])[0]||{}).body||c.description||'').slice(0,220);
   const host=document.createElement('div');host.className='v129-host';host.dataset.m='card';host.dataset.sig=sig;
-  host.innerHTML=`<div id="shelf" data-k="hompy" class="v129-cardpage"><div class="hp-frame"><div class="hp-top"><span>${ds!=null?'D+'+ds:''}</span><h1>${E(c.name||'')}의 미니홈피</h1><span class="hp-url">${c.startDate?'since '+E(String(c.startDate).replace(/-/g,'.')):''}</span></div>
+  host.innerHTML=`<div id="shelf" data-k="hompy" class="v129-cardpage"><div class="hp-frame"><div class="hp-top"><span><a href="#" class="v129-home" data-v129home>⌂ 홈</a>${ds!=null?' · D+'+ds:''}</span><h1>${E(c.name||'')}의 미니홈피</h1><span class="hp-url">${c.startDate?'since '+E(String(c.startDate).replace(/-/g,'.')):''}</span></div>
     <div class="hp-body"><aside class="hp-side"><div class="hp-pf" style="${photo?`background-image:url('${E(photo)}')`:''}"></div><b class="v129-cname">${E(c.name||'')}</b>${intro?`<p>${E(intro)}</p>`:''}<small>대화 ${(c.logBackups||[]).length} · OOC ${(c.oocEpisodes||[]).length} · 사진 ${(c.galleryItems||[]).length}</small><span class="hp-sp"></span><a href="#" class="v129-cset" data-v129tab="card-settings">⚙ 카드 설정</a></aside>
     <main class="hp-main"><div class="v129-slot"></div></main></div>
     <nav class="hp-tabs" aria-label="카드 메뉴">${tabs.map(x=>`<a href="#" data-v129tab="${E(x.t)}" class="${x.t===tab?'on':''}">${E(x.l)}</a>`).join('')}</nav></div></div>`;
@@ -36285,6 +36310,7 @@ window.__v129msg=d=>{if(!d||typeof d!=='object')return;
   if(d.v116==='txt'&&d.kind){state.settings.homeText=Object.assign({},state.settings.homeText||{});state.settings.homeText[d.kind]=d.txt||{};try{persistState()}catch(y){}}
   if(d.v116==='deco'&&window.__v122deco){window.__v122deco(d.id,kind()==='ring'?'tape':kind())}};
 document.addEventListener('click',e=>{const sh=e.target.closest&&e.target.closest('#shelf');if(!sh)return;
+  if(e.target.closest('[data-v129home]')){e.preventDefault();appAct('navigate',{view:'home'});return}
   const vt=e.target.closest('[data-v129tab]');if(vt&&!H.classList.contains('v21072-edit')){e.preventDefault();appAct('card-tab',{tab:vt.dataset.v129tab});return}
   if(sh.classList.contains('v129-apppage')&&e.target.closest('.v129-slot'))return;
   if(H.classList.contains('v21072-edit'))return;
@@ -36296,6 +36322,15 @@ new MutationObserver(()=>requestAnimationFrame(sync)).observe(H,{attributes:true
 addEventListener('resize',()=>{const el=document.querySelector('.v129-host #shelf');if(el)el.style.setProperty('--appnav',navOv()+'px')});
 requestAnimationFrame(sync);
 window.__v129sync=sync;
+/* 위 버튼줄(검색)을 테마 틀 오른쪽 선에 맞춤 */
+function alignBar(){const main=document.querySelector('#app .main');if(!main)return;const bar=main.querySelector(':scope>.v127-bar');if(!bar)return;
+  const C=['#shelf .bj-book','#shelf .rg-book','#shelf .hp-frame','.v21077-hframe','.v21077-book','.v21077-bookwrap','.v21079-sheet','.v21077-card','section.page>:not(.v127-bar)'];let f=null;
+  for(const q of C){for(const el of main.querySelectorAll(q)){const r=el.getBoundingClientRect();if(r.width>300&&r.height>80){f=el;break}}if(f)break}
+  bar.style.paddingRight='0px';bar.style.paddingLeft='0px';if(!f)return;const br=bar.getBoundingClientRect(),fr=f.getBoundingClientRect();
+  const d=Math.round(br.right-fr.right);if(d>0&&d<br.width/2)bar.style.paddingRight=d+'px';
+  const l=Math.round(fr.left-br.left);if(l>0&&l<br.width/2)bar.style.paddingLeft=l+'px'}
+const r1=window.render;window.render=function(){const x=r1.apply(this,arguments);requestAnimationFrame(()=>requestAnimationFrame(alignBar));return x};
+addEventListener('resize',()=>requestAnimationFrame(alignBar));setInterval(()=>{if(!document.hidden)alignBar()},1500);
 })();
 
 /* v2.10.129 옮길 때 정렬선: 화면 가운데·본문 가장자리·다른 칸의 끝/가운데에 붙고 선이 보임 */
