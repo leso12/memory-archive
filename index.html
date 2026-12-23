@@ -8349,7 +8349,7 @@ function v116LogStatus(log){
   /* 캐릭터: 헤더와 추가 버튼 한 곳, 빈 상태에는 버튼 반복 없음 */
   renderCharactersTab=function(card){
     const toolbar=v125Toolbar('캐릭터','NPC·PC 구분, 원본 사진, 별칭과 설정을 관리합니다.','<button class="btn primary" data-action="new-character">캐릭터 등록</button>');
-    if(!(card.characters||[]).length)return `<div class="v125-tab-page" data-v125-single-action>${toolbar}${v125Empty('♙','등록한 캐릭터가 없어요.','NPC는 왼쪽, PC는 오른쪽에 자동 배치됩니다.')}</div>`;
+    if(!(card.characters||[]).length)return `<div class="v125-tab-page" data-v125-single-action>${toolbar}${v125Empty('♙','등록한 캐릭터가 없어요.','')}</div>`;
     const cards=card.characters.map(ch=>{const original=ch.avatarOriginal||ch.avatar||'',kind=v123CharacterKind(ch),tags=(ch.aliases||[]).map(a=>`<span class="tag">${esc(a)}</span>`).join('');return `<article class="v118-character-card"><div class="v118-character-photo">${original?`<img src="${attr(original)}" alt="${attr(ch.name)} 원본 사진" loading="lazy"/>`:'<div class="v118-character-photo-empty">♙</div>'}<span class="v118-character-photo-badge">${original?'원본 사진':'사진 없음'}</span></div><div class="v118-character-info"><div class="v118-character-head"><h3 class="v118-character-name">${esc(ch.name)}</h3><div class="v118-character-actions"><button class="icon-btn" data-action="edit-character" data-id="${ch.id}" aria-label="수정">✎</button><button class="icon-btn" data-action="delete-character" data-id="${ch.id}" aria-label="삭제">×</button></div></div><div class="v118-character-meta"><span class="v123-character-kind ${kind}">${v123KindLabel(ch)}</span> <span class="v123-auto-side">${kind==='pc'?'오른쪽 자동':'왼쪽 자동'}</span>${ch.role?` · ${esc(ch.role)}`:''}</div>${ch.description?`<div class="v118-character-description">${esc(ch.description)}</div>`:''}${tags?`<div class="v118-character-tags">${tags}</div>`:''}</div></article>`}).join('');
     return `<div class="v125-tab-page">${toolbar}<section class="panel"><div class="v118-character-grid">${cards}</div></section></div>`;
   };
@@ -26874,9 +26874,10 @@ let curVW=320;
 function itemsHtml(list,layer){
   return list.map(s=>{
     if(layer==='room'&&s.nw){const pct=(+s.nw/curVW*100*(+s.m||1)).toFixed(3);return `<span class="v21062-st is-img pxf${selected===s.id?' sel':''}" data-st="${esc(s.id)}" data-layer="${layer}" style="left:${clamp(+s.x,0,100)}%;top:${clamp(+s.y,0,100)}%;width:${pct}%;${s.flip?'--fx:-1;':''}z-index:${Math.round(clamp(+s.y,0,100))+10}"><img class="v21064-pix" src="${esc(s.img)}" alt="" draggable="false"></span>`}
+    const rimg=s.ref==='avatar'?(()=>{const c=curCard();return c?(c.avatar||c.cover||''):''})():s.ref==='homephoto'?(deco().homeLay.photo||''):'';if(s.ref){s=Object.assign({},s,{img:rimg||'data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='300' height='360'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#C9D9EC'/><stop offset='1' stop-color='#F0D4D8'/></linearGradient></defs><rect width='300' height='360' fill='url(#g)'/><text x='150' y='190' font-size='28' text-anchor='middle' fill='#fff' font-family='sans-serif'>사진</text></svg>")})}
     const inner=s.fx&&FREE_ST[s.fx]?`<img src="${FREE_ST[s.fx][2]}" alt="" draggable="false">`:s.img?`<img src="${esc(s.img)}" alt="" draggable="false">`:s.svg&&DRAWN[s.svg]?`<img src="${esc('data:image/svg+xml,'+encodeURIComponent(DRAWN[s.svg][1]))}" alt="" draggable="false">`:esc(s.e||'⭐');
     const isImg=!!(s.img||s.svg||s.fx);
-    return `<span class="v21062-st${isImg?' is-img':''}${selected===s.id?' sel':''}" data-st="${esc(s.id)}" data-layer="${layer}" style="left:${clamp(+s.x,0,100)}%;top:${(layer!=='room'&&s.py!=null)?Math.max(0,+s.py)+'px':clamp(+s.y,0,100)+'%'};--s:${clamp(+s.s||44,14,260)}px;--r:${(+s.r||0)}deg;${s.flip?'--fx:-1;':''}z-index:${Math.round(clamp(+s.y,0,100))+(layer==='room'?10:0)}">${inner}</span>`}).join('');
+    return `<span class="v21062-st${s.fr?' fr-'+esc(s.fr):''}${s.ref?' is-ref':''}${isImg?' is-img':''}${selected===s.id?' sel':''}" data-st="${esc(s.id)}" data-layer="${layer}" style="left:${clamp(+s.x,0,100)}%;top:${(layer!=='room'&&s.py!=null)?Math.max(0,+s.py)+'px':clamp(+s.y,0,100)+'%'};--s:${clamp(+s.s||44,14,640)}px;--r:${(+s.r||0)}deg;${s.flip?'--fx:-1;':''}z-index:${Math.round(clamp(+s.y,0,100))+(layer==='room'?10:0)}">${inner}</span>`}).join('');
 }
 function bgmBtn(src,url,title){
   if(!url||!musicOff())return '';
@@ -26940,12 +26941,22 @@ function paintCard(force){
   if(!card)return;
   const cd=cdeco(card);
   /* 커버 스티커 + 카드 음악 */
-  const hero=(document.body.classList.contains('v116-incard')&&document.body.classList.contains('v116-on')?(()=>{let h=document.getElementById('v127-ifr-host');if(!h){h=document.createElement('div');h.id='v127-ifr-host';document.body.appendChild(h)}return h})():null)||((()=>{try{return currentTab==='home'}catch(e){return false}})()&&(()=>{const p=document.querySelector('#app .main > section.page');if(p&&getComputedStyle(p).position==='static')p.style.position='relative';return p})())||document.querySelector('#app .main .v21077-host')||document.querySelector('#app .main .v252-hero-card')||document.querySelector('#app .main .v117-cvw,#app .main .v117-cvh')||(()=>{const m=document.querySelector('#app .main');if(!m)return null;let h=m.querySelector(':scope > #v127-cover-host');if(!h){h=document.createElement('div');h.id='v127-cover-host';m.prepend(h)}return h})();
+  const hero=(((()=>{try{return currentTab==='home'}catch(e){return false}})())&&document.querySelector('#app .main > .v129-host[data-m="card"]'))||(document.body.classList.contains('v116-incard')&&document.body.classList.contains('v116-on')?(()=>{let h=document.getElementById('v127-ifr-host');if(!h){h=document.createElement('div');h.id='v127-ifr-host';document.body.appendChild(h)}return h})():null)||((()=>{try{return currentTab==='home'}catch(e){return false}})()&&(()=>{const p=document.querySelector('#app .main > section.page');if(p&&getComputedStyle(p).position==='static')p.style.position='relative';return p})())||document.querySelector('#app .main .v21077-host')||document.querySelector('#app .main .v252-hero-card')||document.querySelector('#app .main .v117-cvw,#app .main .v117-cvh')||(()=>{const m=document.querySelector('#app .main');if(!m)return null;let h=m.querySelector(':scope > #v127-cover-host');if(!h){h=document.createElement('div');h.id='v127-cover-host';m.prepend(h)}return h})();
   if(hero&&cd.cover.stickers.length&&cd.cover.v!==2&&(hero.id==='v127-ifr-host'||hero.matches('section.page'))){try{const pr=hero.getBoundingClientRect();
     const ref=hero.id==='v127-ifr-host'?'ifr':hero.querySelector('.v252-hero-card,.v117-cvw,.v117-cvh,.v21077-host');
     const ph=hero.id==='v127-ifr-host'?(parseFloat(getComputedStyle(H).getPropertyValue('--v127-ch'))||pr.height):pr.height;
     if(ph>80&&pr.width>80&&ref){cd.cover.stickers.forEach(s=>{if(ref==='ifr'){s.y=Math.max(0,Math.min(100,(+s.y||0)*260/ph))}else{const r=ref.getBoundingClientRect();s.x=Math.max(0,Math.min(100,((r.left-pr.left)+(+s.x||0)/100*r.width)/pr.width*100));s.y=Math.max(0,Math.min(100,((r.top-pr.top)+(+s.y||0)/100*r.height)/pr.height*100))}});cd.cover.v=2;commitCard(card,cd,{rerender:false})}}catch(e){}}
   if(hero&&hero.matches('section.page')&&cd.cover.stickers.some(s=>s.py==null)&&!H.classList.contains('v21062-drawer-open')){const h=hero.getBoundingClientRect().height;if(h>100){cd.cover.stickers.forEach(s=>{if(s.py==null)s.py=Math.round((+s.y||0)/100*h)});commitCard(card,cd,{rerender:false})}}
+  {let onHome=false;try{onHome=currentTab==='home'}catch(e){}
+   if(hero&&onHome&&!cd.cover.pfDone&&!VISITOR&&!H.classList.contains('v21062-drawer-open')&&!window.__v129pfT){const cid=card.id;window.__v129pfT=setTimeout(()=>{window.__v129pfT=0;try{
+     const card=curCard();if(!card||card.id!==cid||currentTab!=='home'||H.classList.contains('v21062-drawer-open'))return;const cd=cdeco(card);if(cd.cover.pfDone)return;
+     const hero=document.querySelector('#app .main > .v129-host[data-m="card"]')||document.querySelector('#app .main > section.page');if(!hero)return;
+     const PF=H.classList.contains('v21099-t-hompy')?'.v129-host #shelf .hp-pf':H.classList.contains('v105-bujo')?'.v21077-ava':H.classList.contains('v21099-t-tape')?'.v21077-pol.big':H.classList.contains('v21099-t-polaroid')?'.v21077-pol.v21089-bpol':'.v117-ava';
+     const ph=[...document.querySelectorAll('#app .main '+PF)].filter(e=>{const r=e.getBoundingClientRect();return r.width>36&&r.height>36&&e.offsetParent}).sort((a,b)=>{const A=a.getBoundingClientRect(),B=b.getBoundingClientRect();return B.width*B.height-A.width*A.height})[0];
+     if(!ph)return;const hr=hero.getBoundingClientRect(),r=ph.getBoundingClientRect();
+     cd.cover.stickers.push({id:'pf',ref:'avatar',fr:ph.matches('.v21077-pol')?'pol':'',x:+clamp(((r.left+r.width/2)-hr.left)/hr.width*100,0,100).toFixed(2),y:+clamp(((r.top+r.height/2)-hr.top)/Math.max(1,hr.height)*100,0,100).toFixed(2),py:Math.round(r.top+r.height/2-hr.top),s:Math.round(r.width),r:0});
+     cd.cover.pfDone=1;commitCard(card,cd,{rerender:false});paintAll(true)}catch(e){console.warn('[v129pf]',e)}},900)}
+   H.classList.toggle('v129-pf-on',!!(onHome&&cd.cover.pfDone))}
   if(hero){
     let layer=hero.querySelector(':scope > .v21064-cover-layer');
     const want=cd.cover.stickers.length||editLayer==='cover'||cd.music.url;
@@ -28464,8 +28475,9 @@ function showTools(){
   let t=document.getElementById('v21062Tools');
   if(!editLayer||!selected){t?.remove();return}
   if(!t){t=document.createElement('div');t.id='v21062Tools';t.className='v21062-tools';
-    t.innerHTML='<button type="button" data-v21062="st-smaller" aria-label="작게">－</button><button type="button" data-v21062="st-bigger" aria-label="크게">＋</button><button type="button" data-v21062="st-rotl" aria-label="왼쪽으로 돌리기">⟲</button><button type="button" data-v21062="st-rotr" aria-label="오른쪽으로 돌리기">⟳</button><button type="button" data-v21062="st-flip" aria-label="좌우 뒤집기">⇋</button><button type="button" data-v21062="st-front" aria-label="맨 앞으로">⇡</button><button type="button" data-v21062="st-del" aria-label="삭제">🗑</button>';
+    t.innerHTML='<button type="button" data-v21062="st-smaller" aria-label="작게">－</button><button type="button" data-v21062="st-bigger" aria-label="크게">＋</button><button type="button" data-v21062="st-rotl" aria-label="왼쪽으로 돌리기">⟲</button><button type="button" data-v21062="st-rotr" aria-label="오른쪽으로 돌리기">⟳</button><button type="button" data-v21062="st-flip" aria-label="좌우 뒤집기">⇋</button><button type="button" data-v21062="st-frame" aria-label="액자 바꾸기" class="v129-tfr">액자</button><button type="button" data-v21062="st-photo" aria-label="사진 바꾸기" class="v129-tph">사진</button><button type="button" data-v21062="st-front" aria-label="맨 앞으로">⇡</button><button type="button" data-v21062="st-del" aria-label="삭제">🗑</button>';
     document.body.appendChild(t)}
+  {const el=document.querySelector(`.v21062-st[data-st="${CSS.escape(selected)}"]`);t.classList.toggle('v129-ref',!!(el&&el.classList.contains('is-ref')))}
   positionTools();
 }
 function positionTools(){
@@ -29042,12 +29054,12 @@ document.addEventListener('click',e=>{
   if(a==='st-up'){pickFiles(true,async fs=>{const before=new Set(libList().map(x=>x.id));await stickerUpload(fs,{removeBg:deco().stErase!==false});stickerSet='mine';
       const added=libList().filter(x=>!before.has(x.id));const layer=scope==='home'?'banner':'cover';added.slice(0,6).forEach(as=>addItem(layer,as.smooth?{img:as.img,s:90,lib:as.id}:{img:as.img,s:clamp(as.w*3,24,200),pix:true,lib:as.id}));
       refreshDrawer();if(added.length)toastSafe(`스티커 ${added.length}개를 만들어 붙였어요. 끌어서 옮겨 보세요.`,'success')});return}
-  if(a==='add-img-st'){pickImage(400,url=>addItem('banner',{img:url}));return}
+  if(a==='add-img-st'){pickImage(900,url=>addItem('banner',{img:url,fr:'pol',s:180}));return}
   if(a==='clear-st'){if(confirm('배너의 스티커를 모두 뗄까요?')){d.banner.stickers=[];selected=null;showTools();commit(d);refreshDrawer()}return}
   if(!card)return;
   if(a==='c-add-st'){addItem('cover',{e:t.dataset.e});return}
   if(a==='c-add-svg'){addItem('cover',{svg:t.dataset.v});return}
-  if(a==='c-add-img'){pickImage(400,url=>addItem('cover',{img:url}));return}
+  if(a==='c-add-img'){pickImage(900,url=>addItem('cover',{img:url,fr:'pol',s:180}));return}
   if(a==='c-add-room'){ensureCardHome();addItem('room',{e:t.dataset.e});return}
   if(a==='c-add-room-img'){ensureCardHome();pickImage(400,url=>addItem('room',{img:url}));return}
   if(a==='c-add-room-pix'){ensureCardHome();pickImage(256,url=>addItem('room',{img:url,pix:true}),{pixel:true,removeBg:true});return}
@@ -29060,8 +29072,10 @@ document.addEventListener('click',e=>{
   if(a.startsWith('st-')&&selected){
     const layer=document.querySelector(`.v21062-st[data-st="${CSS.escape(selected)}"]`)?.dataset.layer||editLayer;
     const L=layerList(layer);if(!L)return;const list=L.list;const s=list.find(x=>x.id===selected);if(!s)return;
-    if(a==='st-smaller'){if(s.nw)s.m=clamp((+s.m||1)-0.25,0.25,6);else s.s=clamp((+s.s||44)-8,14,260)}
-    if(a==='st-bigger'){if(s.nw)s.m=clamp((+s.m||1)+0.25,0.25,6);else s.s=clamp((+s.s||44)+8,14,260)}
+    if(a==='st-smaller'){if(s.nw)s.m=clamp((+s.m||1)-0.25,0.25,6);else s.s=clamp((+s.s||44)-((+s.s||44)>160?20:8),14,640)}
+    if(a==='st-bigger'){if(s.nw)s.m=clamp((+s.m||1)+0.25,0.25,6);else s.s=clamp((+s.s||44)+((+s.s||44)>=160?20:8),14,640)}
+    if(a==='st-frame'){const F=['','pol','tape','round','shadow'];s.fr=F[(F.indexOf(s.fr||'')+1)%F.length]}
+    if(a==='st-photo'&&s.ref==='avatar'){const b=document.createElement('button');b.type='button';b.hidden=true;b.dataset.action='quick-card-image';b.dataset.imageKind='avatar';document.getElementById('app').appendChild(b);try{b.click()}finally{b.remove()}return}
     if(a==='st-rotl')s.r=((+s.r||0)-15);
     if(a==='st-rotr')s.r=((+s.r||0)+15);
     if(a==='st-flip')s.flip=!s.flip;
@@ -36025,12 +36039,12 @@ html body .v21072-bar.v21072-bar .v21072-dot{background:#B4555F!important}
 html body #app .main>.v127-bar{justify-content:flex-end!important}
 html body #app .main>.v127-bar .v127-bl:empty{display:none!important}
 /* 카드 안 모든 탭 머리: 제목·설명 왼쪽, 버튼 오른쪽, 글자 크기 같게 (모든 테마) */
-html body #app .main :is(.v125-page-toolbar,.v128-toolbar,.v191-log-toolbar,.v132-page-toolbar){display:flex!important;flex-direction:row!important;align-items:flex-end!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:12px 16px!important;padding:2px 0 14px!important;margin:0 0 18px!important;background:transparent!important;border:0!important;border-bottom:1.5px solid color-mix(in srgb,currentColor 22%,transparent)!important;box-shadow:none!important;border-radius:0!important;min-height:0!important}
-html body #app .main :is(.v125-toolbar-copy,.v128-toolbar-copy,.v191-log-toolbar-copy,.v132-toolbar-copy){flex:1 1 240px!important;min-width:0!important}
-html body #app .main :is(.v125-toolbar-copy,.v128-toolbar-copy,.v191-log-toolbar-copy,.v132-toolbar-copy) h2{font-size:28px!important;line-height:1.15!important;margin:0 0 6px!important;font-weight:700}
-html body #app .main :is(.v125-toolbar-copy,.v128-toolbar-copy,.v191-log-toolbar-copy,.v132-toolbar-copy) p{font-size:13px!important;line-height:1.55!important;margin:0!important;opacity:.72}
-html body #app .main :is(.v125-toolbar-actions,.v128-toolbar-actions,.v191-log-toolbar-actions,.v132-toolbar-actions){display:flex!important;flex-wrap:wrap!important;gap:8px!important;justify-content:flex-end!important;margin:0 0 0 auto!important;width:auto!important}
-html body #app .main :is(.v125-toolbar-actions,.v128-toolbar-actions,.v191-log-toolbar-actions,.v132-toolbar-actions) .btn{min-height:40px!important;border-radius:12px!important}
+html:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7):not(#u8) body #app .main :is(.v125-page-toolbar,.v128-toolbar,.v191-log-toolbar,.v132-page-toolbar){display:flex!important;flex-direction:row!important;align-items:flex-end!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:12px 16px!important;padding:2px 0 14px!important;margin:0 0 18px!important;background:transparent!important;border:0!important;border-bottom:1.5px solid color-mix(in srgb,currentColor 22%,transparent)!important;box-shadow:none!important;border-radius:0!important;min-height:0!important}
+html:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7):not(#u8) body #app .main :is(.v125-toolbar-copy,.v128-toolbar-copy,.v191-log-toolbar-copy,.v132-toolbar-copy){flex:1 1 240px!important;min-width:0!important}
+html:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7):not(#u8) body #app .main :is(.v125-toolbar-copy,.v128-toolbar-copy,.v191-log-toolbar-copy,.v132-toolbar-copy) h2{font-size:28px!important;line-height:1.15!important;margin:0 0 6px!important;font-weight:700}
+html:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7):not(#u8) body #app .main :is(.v125-toolbar-copy,.v128-toolbar-copy,.v191-log-toolbar-copy,.v132-toolbar-copy) p{font-size:13px!important;line-height:1.55!important;margin:0!important;opacity:.72}
+html:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7):not(#u8) body #app .main :is(.v125-toolbar-actions,.v128-toolbar-actions,.v191-log-toolbar-actions,.v132-toolbar-actions){display:flex!important;flex-wrap:wrap!important;gap:8px!important;justify-content:flex-end!important;margin:0 0 0 auto!important;width:auto!important}
+html:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7):not(#u8) body #app .main :is(.v125-toolbar-actions,.v128-toolbar-actions,.v191-log-toolbar-actions,.v132-toolbar-actions) .btn{min-height:40px!important;border-radius:12px!important}
 /* 작은 동그라미 프사 → 크게, 흰 테두리 없이 */
 #shelf .v129-bjpf{width:100%!important;height:auto!important;aspect-ratio:4/5;border-radius:4px!important;box-shadow:0 8px 18px -10px rgba(0,0,0,.45)}
 #shelf .v129-bjme{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:10px 8px}
@@ -36041,7 +36055,31 @@ html.v105-bujo:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body #app .
 html.v105-bujo:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body #app .v21077-ava::before,html.v105-bujo:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body #app .v21077-ava::after{display:none!important}
 html.v105-bujo:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body #app .v21077-ava .v21077-ph{width:100%!important;height:100%!important;border-radius:4px!important;border:0!important;box-shadow:none!important;inset:0!important}
 
-html.v129-k body #app .main :is(.v125-toolbar-copy,.v128-toolbar-copy,.v191-log-toolbar-copy,.v132-toolbar-copy) h2{font-size:34px!important}
+html.v129-k:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7):not(#u8):not(#u9) body #app .main :is(.v125-toolbar-copy,.v128-toolbar-copy,.v191-log-toolbar-copy,.v132-toolbar-copy) h2{font-size:34px!important}
+/* 사진 스티커 액자 */
+.v21062-st.fr-pol img{background:#fff;padding:7% 7% 24%;border-radius:2px!important;box-shadow:0 10px 22px -10px rgba(0,0,0,.45);box-sizing:border-box}
+.v21062-st.fr-tape img{border-radius:2px!important;box-shadow:0 8px 16px -10px rgba(0,0,0,.4)}
+.v21062-st.fr-tape::before{content:"";position:absolute;left:50%;top:-6%;width:42%;height:12%;transform:translateX(-50%) rotate(-4deg);background:rgba(244,213,141,.85);z-index:1}
+.v21062-st.fr-round img{border-radius:50%!important;aspect-ratio:1;object-fit:cover}
+.v21062-st.fr-shadow img{border-radius:8px!important;box-shadow:0 14px 28px -12px rgba(0,0,0,.55)}
+.v21062-st.is-ref img{object-fit:cover}
+#v21062Tools .v129-tph{display:none}
+#v21062Tools.v129-ref .v129-tph{display:inline-flex}
+#v21062Tools .v129-tfr,#v21062Tools .v129-tph{width:auto!important;padding:0 10px!important;font-size:12px!important;font-weight:700}
+/* 내장 사진 스티커가 있으면 테마의 원래 사진 자리는 비움(자리만 남겨 글자와 안 겹치게) */
+html.v129-pf-on body #app .main :is(.v129-host #shelf .hp-pf,.v21077-pol.v21089-bpol,.v21077-pol.big,.v21077-ava,.v117-ava){visibility:hidden!important}
+
+/* 탭 머리의 안내 문구는 빼고 제목·버튼만 */
+html:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7):not(#u8) body #app .main :is(.v125-toolbar-copy,.v128-toolbar-copy,.v191-log-toolbar-copy,.v132-toolbar-copy) p{display:none!important}
+html:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7):not(#u8) body #app .main :is(.v125-toolbar-copy,.v128-toolbar-copy,.v191-log-toolbar-copy,.v132-toolbar-copy) h2{margin:0!important}
+html:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7):not(#u8) body #app .main :is(.v125-page-toolbar,.v128-toolbar,.v191-log-toolbar,.v132-page-toolbar){align-items:center!important}
+/* 불렛 카드 홈: 큰 사진 칸 옆에 이름·글 (겹치지 않게) */
+html.v105-bujo body #app .v106-prof{display:grid!important;grid-template-columns:150px minmax(0,1fr)!important;gap:8px 18px!important;align-items:start!important}
+html.v105-bujo body #app .v106-prof>*:not(.v21077-ava):not(:first-child){grid-column:2}
+html.v105-bujo body #app .v106-prof>:first-child{grid-row:1/span 6}
+/* 캐릭터 순서 바꾸기 손잡이 */
+.v129-chdrag{cursor:grab;touch-action:none;border:0;background:transparent;font-size:16px;line-height:1;padding:4px 6px;color:inherit;opacity:.6}
+.v118-character-card.v129-dragging{opacity:.55;outline:2px dashed var(--accent,#B4555F);outline-offset:3px}
 
 </style>
 <script id="v21129-shelf-js">
@@ -36356,6 +36394,18 @@ function snap(c,dx,dy,free){if(!c)return [dx,dy];
   return [dx+ox,dy+oy]}
 function hide(){['v129gx','v129gy'].forEach(i=>{const e=document.getElementById(i);if(e)e.hidden=true})}
 window.__v129snapStart=start;window.__v129snap=snap;window.__v129snapEnd=hide;
+})();
+/* 캐릭터 순서: 손잡이(⠿)를 잡고 끌어서 원하는 자리로 */
+(()=>{
+function addHandles(){document.querySelectorAll('#app .v118-character-card').forEach(c=>{if(c.querySelector('.v129-chdrag'))return;const act=c.querySelector('.v118-character-actions');const id=c.querySelector('[data-action="edit-character"]')?.dataset.id;if(!act||!id)return;c.dataset.chid=id;const b=document.createElement('button');b.type='button';b.className='v129-chdrag';b.setAttribute('aria-label','순서 바꾸기');b.textContent='⠿';act.prepend(b)})}
+new MutationObserver(()=>requestAnimationFrame(addHandles)).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
+document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.v129-chdrag');if(!h)return;e.preventDefault();e.stopPropagation();
+  const card=h.closest('.v118-character-card');const grid=card.parentElement;card.classList.add('v129-dragging');let target=card;
+  const mv=ev=>{const els=[...grid.querySelectorAll('.v118-character-card')];let best=null,bd=1e9;els.forEach(x=>{const r=x.getBoundingClientRect();const d=Math.hypot(ev.clientX-(r.left+r.width/2),ev.clientY-(r.top+r.height/2));if(d<bd){bd=d;best=x}});
+    if(best&&best!==card){const r=best.getBoundingClientRect();const after=(ev.clientY>r.top+r.height/2)||(Math.abs(ev.clientY-(r.top+r.height/2))<r.height/3&&ev.clientX>r.left+r.width/2);grid.insertBefore(card,after?best.nextSibling:best)}};
+  const up=()=>{removeEventListener('pointermove',mv,true);removeEventListener('pointerup',up,true);removeEventListener('pointercancel',up,true);card.classList.remove('v129-dragging');
+    try{const c=getCard();const ids=[...grid.querySelectorAll('.v118-character-card')].map(x=>x.dataset.chid);const L=c.characters||[];const seen=new Set(ids);c.characters=ids.map(id=>L.find(x=>x.id===id)).filter(Boolean).concat(L.filter(x=>!seen.has(x.id)));c.updatedAt=new Date().toISOString();persistState()}catch(err){console.warn('[v129ch]',err)}};
+  addEventListener('pointermove',mv,true);addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true)},true);
 })();
 
 </script>
