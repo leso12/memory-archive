@@ -26739,7 +26739,7 @@ function deco(){
   if(!Array.isArray(out.room.items))out.room.items=[];
   if(!out.cards.per||typeof out.cards.per!=='object')out.cards.per={};
   /* 카드 안이면 그 카드만의 카드 홈 모양(표지 배치·탭 순서·칸)이 홈 설정보다 먼저 */
-  try{const c=curCard();const L=c&&c.v21064Deco&&c.v21064Deco.layout;if(L&&L.cardHome){Object.assign(out.cardHome,JSON.parse(JSON.stringify(L.cardHome)));for(const k of ['order','hidden'])if(!Array.isArray(out.cardHome[k]))out.cardHome[k]=[];if(Array.isArray(L.corder))out.menu.corder=L.corder.slice();if(Array.isArray(L.chidden))out.menu.chidden=L.chidden.slice()}}catch(e){}
+  try{const c=curCard();const L=c&&c.v21064Deco&&c.v21064Deco.layout;if(L&&L.cardHome){const keep129={hero:out.cardHome.hero,simple:out.cardHome.simple,variant:out.cardHome.variant};Object.assign(out.cardHome,JSON.parse(JSON.stringify(L.cardHome)),keep129);for(const k of ['order','hidden'])if(!Array.isArray(out.cardHome[k]))out.cardHome[k]=[];if(Array.isArray(L.corder))out.menu.corder=L.corder.slice();if(Array.isArray(L.chidden))out.menu.chidden=L.chidden.slice()}}catch(e){}
   return out;
 }
 /* 카드 안에서 바꾼 카드 홈 모양은 그 카드에만 저장, 홈 설정(모든 카드 기본값)은 그대로 */
@@ -28935,7 +28935,7 @@ document.addEventListener('click',e=>{
   if(a==='lines-prompt'){const desc=document.getElementById('v21066Desc')?.value||'';const c=curCard();if(c){const cd=cdeco(c);cd.pet.desc=desc.slice(0,6000);commitCard(c,cd,{rerender:false})}const txt=LINES_PROMPT(desc.trim());navigator.clipboard?.writeText(txt).then(()=>toastSafe('GPT에 보낼 요청문을 복사했어요.','success')).catch(()=>prompt('복사해서 쓰세요',txt));return}
   if(a==='lines-fill'){const c=curCard();if(!c)return;const r=parseLines(document.getElementById('v21066Answer')?.value||'');const n=Object.keys(r.say).length;if(!n){toastSafe('대사를 찾지 못했어요. [배고플 때] 같은 제목 아래에 한 줄씩 있는지 확인해 주세요.','error');return}const cd=cdeco(c);cd.pet.say=Object.assign({},cd.pet.say||{},r.say);if(r.name&&!cd.pet.name)cd.pet.name=r.name;commitCard(c,cd);refreshDrawer();toastSafe(`${n}개 상황의 대사를 채웠어요.`,'success');return}
   if(a==='copy-gpt'){navigator.clipboard?.writeText(GPT_PROMPT).then(()=>toastSafe('프롬프트를 복사했어요. [캐릭터 설명] 부분만 바꿔서 GPT에 붙여넣으세요.','success')).catch(()=>prompt('복사해서 쓰세요',GPT_PROMPT));return}
-  if(a==='hero-set'){if(curCard())v127HeroCard(t.dataset.v);else setHero(t.dataset.v);refreshDrawer();try{paintSetSections()}catch{}return}
+  if(a==='hero-set'){setHero(t.dataset.v);refreshDrawer();try{paintSetSections()}catch{}return}
   if(a==='v127-lay-all'){const c=curCard();if(c&&v127CardLayOn()&&confirm('이 카드의 표지 배치·탭 순서·칸 설정을 모든 카드의 기본으로 할까요? (따로 꾸민 다른 카드는 그대로)')){const L=c.v21064Deco.layout;const g=state.settings.v21062Deco=state.settings.v21062Deco||{};g.cardHome=JSON.parse(JSON.stringify(L.cardHome));g.menu=Object.assign({},g.menu||{},{corder:(L.corder||[]).slice(),chidden:(L.chidden||[]).slice()});delete c.v21064Deco.layout;try{state.settings.defaultHomeLayout=(c.settings&&c.settings.homeHeroLayout)||state.settings.defaultHomeLayout}catch{}apply();paintAll(true);try{persistState()}catch{}try{render()}catch{}toastSafe('모든 카드의 기본 모양으로 정했어요.','success')}refreshDrawer();return}
   if(a==='v127-lay-reset'){const c=curCard();if(c&&c.v21064Deco){delete c.v21064Deco.layout;try{if(c.settings)delete c.settings.homeHeroLayout}catch{}apply();paintAll(true);try{persistState()}catch{}try{render()}catch{}toastSafe('이 카드는 홈 꾸미기 기본 모양을 따라가요.','success')}refreshDrawer();return}
   if(a==='side-reroll'){const d4=deco();d4.side.seed=(+d4.side.seed||0)+1;commit(d4,{rerender:false});try{paint81()}catch{}return}
@@ -35983,8 +35983,8 @@ window.__v128rc={apply,KEYS,ZETA};
 #app .main.v129-on{padding:0!important}
 .v129-host{position:relative;width:100%}
 .v129-host #shelf{min-height:100vh;padding-bottom:calc(var(--appnav,0px) + 28px)}
-#app .v129-host #shelf select{width:auto!important;min-width:0!important;max-width:100%!important;flex:0 0 auto!important}
-#app .v129-host #shelf input{min-height:0;border:0;box-shadow:none;background:transparent;padding:0}
+#app .v129-host #shelf :is(#shSort,#shWave){width:auto!important;min-width:0!important;max-width:100%!important;flex:0 0 auto!important}
+#app .v129-host #shelf .sh-search input{min-height:0;border:0;box-shadow:none;background:transparent;padding:0}
 /* 스크롤 줄은 하나만: 화면(html)만 스크롤. body·#app의 overflow-x:hidden이 세로 스크롤 칸을 하나 더 만들던 것 → clip */
 html:root{overflow-y:auto!important;overflow-x:clip!important}
 html:root body:not(.modal-open){overflow-x:clip!important;overflow-y:visible!important;height:auto!important;max-height:none!important}
@@ -35996,6 +35996,27 @@ html:root body:not(.modal-open) #app{overflow-x:clip!important;overflow-y:visibl
 
 /* 스티커는 모든 테마 레이어 위 */
 #app .v21064-cover-layer{z-index:40!important}
+
+/* 링·불렛·미니홈피: 바깥 배경까지 테마로 꽉 (둥근 판·베이지 여백 없음) */
+html.v129-k body #app .app-shell{padding:0!important;gap:0!important}
+html.v129-k body #app .main{border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;min-height:100vh}
+html.v129-k-hompy body,html.v129-k-hompy body #app .main{background:#EEF1F5 linear-gradient(#E1E6EE 1px,transparent 1px) 0 0/24px 24px,#EEF1F5!important;background-image:linear-gradient(#E1E6EE 1px,transparent 1px),linear-gradient(90deg,#E1E6EE 1px,transparent 1px)!important;background-size:24px 24px!important}
+html.v129-k-ring body,html.v129-k-ring body #app .main{background:radial-gradient(120% 90% at 30% 20%,#C79B9E 0%,#A97377 55%,#875C5F 100%) fixed!important}
+html.v129-k-bujo body,html.v129-k-bujo body #app .main{background:#2F3A36!important}
+html.v129-k .v129-host #shelf[data-k=ring],html.v129-k .v129-host #shelf[data-k=bujo]{background:transparent!important}
+/* 앱 화면·카드 화면이 첫 화면 틀 안에 들어갈 때 */
+#shelf .v129-slot{min-width:0}
+#shelf.v129-apppage .rg-r,#shelf.v129-apppage .bj-r,#shelf.v129-apppage .hp-main{overflow:visible}
+#shelf.v129-cardpage .hp-main{padding:12px 14px;min-width:0}
+#shelf.v129-cardpage .hp-main .v21077-hp.center{background:transparent;box-shadow:none;border:0;padding:0;margin:0;width:auto}
+#shelf .v129-cname{font-size:15px;font-weight:800;color:var(--head)}
+#shelf .v129-cset{display:inline-flex;align-items:center;justify-content:center;height:32px;border:1px solid var(--line);border-radius:6px;font-size:12px;color:var(--head)}
+#shelf.v129-cardpage .hp-pf{width:100%;aspect-ratio:1;border-radius:6px;background:linear-gradient(135deg,#C9D9EC,#F0D4D8) center/cover}
+#shelf .bj-col a.on{font-weight:700;color:var(--acc)}
+#shelf .v129-bjme{display:flex;align-items:center;gap:10px;font-size:14px}
+#shelf .v129-bjme a{margin-left:auto;font-size:12px;border:1px solid var(--line);border-radius:4px;padding:4px 8px}
+#shelf .v129-bjpf{width:44px;height:44px;border-radius:50%;flex:none;background:linear-gradient(135deg,#C9D9EC,#F0D4D8) center/cover}
+#shelf.v129-cardpage .bj-r{min-width:0}
 
 </style>
 <script id="v21129-shelf-js">
@@ -36176,12 +36197,71 @@ const VARS={
 let fontsIn=false;
 function fonts(){if(fontsIn)return;fontsIn=true;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Nanum+Gothic:wght@400;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap';document.head.appendChild(l)}
 function navOv(){try{const a=document.querySelector('#app aside.sidebar');if(!a||!H.classList.contains('v21099-mnav'))return 0;const c=getComputedStyle(a);if(c.display==='none'||c.position!=='fixed')return 0;const r=a.getBoundingClientRect();if(r.height<10||r.top>=innerHeight)return 0;return Math.max(0,Math.round(innerHeight-r.top+6))}catch(e){return 0}}
+const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setVars(el,k){Object.entries(VARS[k]).forEach(([v,x])=>el.style.setProperty(v,x));let acc='';try{acc=(__v21062.deco().color||{}).accent||''}catch{}
+  if(acc){if(k==='hompy'){el.style.setProperty('--pt',acc);el.style.setProperty('--tab',acc)}else el.style.setProperty('--cover',acc)}el.style.setProperty('--appnav',navOv()+'px')}
+/* 앱 화면(백업·설정 등): 첫 화면과 똑같은 틀을 그리고, 오른쪽(본문) 칸에 앱 화면을 넣음 */
+function wrapApp(k,main){
+  if(main.querySelector(':scope>.v129-host[data-m="app"]'))return;
+  const src=main.querySelector('.v21079-host [data-slot="content"]')||main.querySelector(':scope>section.page');if(!src)return;
+  main.querySelectorAll(':scope>.v129-host').forEach(x=>x.remove());
+  const host=document.createElement('div');host.className='v129-host';host.dataset.m='app';host.innerHTML='<div id="shelf"></div>';main.appendChild(host);
+  const el=host.querySelector('#shelf');setVars(el,k);
+  try{window.__v129shelf.show(packHome(),k)}catch(e){console.warn('[v129]',e);return}
+  const right=el.querySelector('.hp-main,.rg-r,.bj-r');if(!right)return;
+  right.innerHTML='<div class="v129-slot"></div>';const slot=right.firstChild;[...src.childNodes].forEach(n=>slot.appendChild(n));
+  el.classList.add('v129-apppage');
+  let v='';try{v=currentView}catch{}
+  el.querySelectorAll('.hp-tabs a').forEach(a=>{a.classList.remove('on');if(!a.dataset.appnav&&!a.dataset.shsort)a.dataset.appnav='home';if(a.dataset.shsort){a.dataset.appnav='recent';delete a.dataset.shsort}if(a.dataset.appnav===v)a.classList.add('on')});
+  main.classList.add('v129-on')}
+/* 미니홈피 카드 화면: 카드 홈·모든 탭이 같은 틀(위 줄·왼쪽 카드 프로필·가운데·오른쪽 탭) */
+function wrapHompyCard(main){
+  const c=getCard();if(!c)return;let tab='home';try{tab=currentTab||'home'}catch{}
+  const sig=c.id+'|'+tab;const ex=main.querySelector(':scope>.v129-host[data-m="card"]');if(ex&&ex.dataset.sig===sig)return;
+  const center=main.querySelector('.v21077-hp.center');if(!center)return;
+  const tabsEl=main.querySelector('.v21077-tabs.vert');
+  const tabs=tabsEl?[...tabsEl.querySelectorAll('[data-tab]')].map(b=>({t:b.dataset.tab,l:(b.querySelector('.v21077-tl')||b).textContent.trim(),on:b.classList.contains('on')||b.getAttribute('aria-current')==='page'||b.dataset.tab===tab})):[];
+  main.querySelectorAll(':scope>.v129-host').forEach(x=>x.remove());
+  const ds=c.startDate?Math.max(0,Math.floor((Date.now()-new Date(c.startDate))/864e5)):null;
+  const photo=c.avatar||c.cover||'';const intro=(((c.intros||[]).find(x=>x.current)||(c.intros||[])[0]||{}).body||c.description||'').slice(0,220);
+  const host=document.createElement('div');host.className='v129-host';host.dataset.m='card';host.dataset.sig=sig;
+  host.innerHTML=`<div id="shelf" data-k="hompy" class="v129-cardpage"><div class="hp-frame"><div class="hp-top"><span>${ds!=null?'D+'+ds:''}</span><h1>${E(c.name||'')}의 미니홈피</h1><span class="hp-url">${c.startDate?'since '+E(String(c.startDate).replace(/-/g,'.')):''}</span></div>
+    <div class="hp-body"><aside class="hp-side"><div class="hp-pf" style="${photo?`background-image:url('${E(photo)}')`:''}"></div><b class="v129-cname">${E(c.name||'')}</b>${intro?`<p>${E(intro)}</p>`:''}<small>대화 ${(c.logBackups||[]).length} · OOC ${(c.oocEpisodes||[]).length} · 사진 ${(c.galleryItems||[]).length}</small><span class="hp-sp"></span><a href="#" class="v129-cset" data-v129tab="card-settings">⚙ 카드 설정</a></aside>
+    <main class="hp-main"><div class="v129-slot"></div></main></div>
+    <nav class="hp-tabs" aria-label="카드 메뉴">${tabs.map(x=>`<a href="#" data-v129tab="${E(x.t)}" class="${x.t===tab?'on':''}">${E(x.l)}</a>`).join('')}</nav></div></div>`;
+  main.appendChild(host);const el=host.querySelector('#shelf');setVars(el,'hompy');
+  host.querySelector('.v129-slot').appendChild(center);
+  main.classList.add('v129-on')}
+/* 불렛 저널 카드 탭: 카드 홈처럼 왼쪽 쪽이 INDEX(카드 메뉴), 오른쪽 쪽에 내용 */
+function wrapBujoCard(main){
+  const c=getCard();if(!c)return;let tab='home';try{tab=currentTab||'home'}catch{}
+  if(tab==='home'){main.querySelectorAll(':scope>.v129-host[data-m]').forEach(x=>x.remove());main.classList.remove('v129-on');return}
+  const sig=c.id+'|'+tab;const ex=main.querySelector(':scope>.v129-host[data-m="card"]');if(ex&&ex.dataset.sig===sig)return;
+  const src=main.querySelector('.v21079-cardtab [data-slot="content"]');if(!src)return;
+  const tb=[...main.querySelectorAll('.v21079-cardtab [data-tab]')];const seen=new Set();
+  const tabs=tb.map(b=>({t:b.dataset.tab,l:(b.querySelector('.v21077-tl')||b).textContent.trim()})).filter(x=>x.t&&x.t!=='card-settings'&&!seen.has(x.t)&&seen.add(x.t));
+  main.querySelectorAll(':scope>.v129-host').forEach(x=>x.remove());
+  const ds=c.startDate?Math.max(0,Math.floor((Date.now()-new Date(c.startDate))/864e5)):null;const photo=c.avatar||c.cover||'';
+  const host=document.createElement('div');host.className='v129-host';host.dataset.m='card';host.dataset.sig=sig;
+  host.innerHTML=`<div id="shelf" data-k="bujo" class="v129-cardpage"><div class="bj-book"><aside class="bj-l">
+    <div><div class="sh-eye">${ds!=null?'D+'+ds+' · ':''}${E(c.name||'')}</div><h1>Index</h1><i class="bj-rule"></i></div>
+    <div class="v129-bjme"><span class="v129-bjpf" style="${photo?`background-image:url('${E(photo)}')`:''}"></span><b>${E(c.name||'')}</b><a href="#" data-v129tab="card-settings">⚙ 설정</a></div>
+    <section><ul class="bj-col">${tabs.map((x,i)=>`<li><a href="#" data-v129tab="${E(x.t)}" class="${x.t===tab?'on':''}"><b>${x.t===tab?'→':'•'}</b><span>${E(x.l)}</span><i></i><small>${String(i+1).padStart(2,'0')}</small></a></li>`).join('')}</ul></section></aside>
+    <main class="bj-r"><div class="v129-slot"></div></main><span class="bj-eband"></span><span class="bj-erib"></span></div></div>`;
+  main.appendChild(host);setVars(host.querySelector('#shelf'),'bujo');
+  const slot=host.querySelector('.v129-slot');[...src.childNodes].forEach(n=>slot.appendChild(n));
+  main.classList.add('v129-on')}
 let lastKey='';
 function sync(){
   const k=kind();const main=document.querySelector('#app .main');
+  H.classList.toggle('v129-k',!!k);['ring','bujo','hompy'].forEach(x=>H.classList.toggle('v129-k-'+x,k===x));
   const on=!!(k&&main&&atHome());
+  if(k&&main&&!on){let reading=!!document.querySelector('#app .v168-reader-shell,#app .z260-shell');
+    if(!reading){if(inCard()){if(k==='hompy')wrapHompyCard(main);else if(k==='bujo')wrapBujoCard(main);else main.classList.remove('v129-on')}else wrapApp(k,main)}
+    lastKey='';return}
   document.querySelectorAll('#app .main.v129-on').forEach(m=>{if(!on||m!==main)m.classList.remove('v129-on')});
-  if(!on){const h=document.querySelector('.v129-host');if(h&&!(main&&main.contains(h)))lastKey='';return}
+  if(!on){lastKey='';return}
+  main.querySelectorAll(':scope>.v129-host[data-m]').forEach(x=>x.remove());
   fonts();
   let host=main.querySelector(':scope>.v129-host');
   const h=packHome();
@@ -36205,6 +36285,8 @@ window.__v129msg=d=>{if(!d||typeof d!=='object')return;
   if(d.v116==='txt'&&d.kind){state.settings.homeText=Object.assign({},state.settings.homeText||{});state.settings.homeText[d.kind]=d.txt||{};try{persistState()}catch(y){}}
   if(d.v116==='deco'&&window.__v122deco){window.__v122deco(d.id,kind()==='ring'?'tape':kind())}};
 document.addEventListener('click',e=>{const sh=e.target.closest&&e.target.closest('#shelf');if(!sh)return;
+  const vt=e.target.closest('[data-v129tab]');if(vt&&!H.classList.contains('v21072-edit')){e.preventDefault();appAct('card-tab',{tab:vt.dataset.v129tab});return}
+  if(sh.classList.contains('v129-apppage')&&e.target.closest('.v129-slot'))return;
   if(H.classList.contains('v21072-edit'))return;
   const c=e.target.closest('[data-appcard]');if(c){e.preventDefault();window.__v129msg({v116:'open',id:c.dataset.appcard});return}
   const n=e.target.closest('[data-appnav]');if(n){e.preventDefault();window.__v129msg({v116:'nav',view:n.dataset.appnav});return}
