@@ -27402,9 +27402,10 @@ window.addEventListener('resize',()=>{clearTimeout(window.__v21073rz);window.__v
 window.addEventListener('pagehide',saveResume);
 /* ---------- 꾸미기 탭 화면 ---------- */
 const V128_TH=[['cover-focus','기본형','정돈된 서재 · 왼쪽 정보 + 탭','linear-gradient(135deg,#F6F2EA,#E9DFD3)'],['cinematic','프로필형','큰 프사 프로필 + 칸 나눈 홈','linear-gradient(135deg,#F7D9DF,#E9C9E6)'],['polaroid','폴라로이드','사진을 붙인 코르크 보드','linear-gradient(135deg,#D8B48A,#C9A074)'],['night','나이트','어두운 영화관 분위기','linear-gradient(135deg,#25212B,#3B2F45)'],['news','신문','1면 기사처럼','linear-gradient(135deg,#F3EFE6,#DCD5C6)'],['tape','링 플래너','넘기는 링 다이어리','linear-gradient(135deg,#B9787C,#E8C8C9)'],['bujo','불렛 저널','점선 노트 다이어리','linear-gradient(135deg,#2F3A34,#EDE7DA)'],['hompy','미니홈피','레트로 미니홈피','linear-gradient(135deg,#9CC6E8,#F3F7FB)']];
+const V128_SVG={"cover-focus": "<svg viewBox=\"0 0 72 52\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"72\" height=\"52\" fill=\"#F6F1EA\"/><rect x=\"4\" y=\"4\" width=\"20\" height=\"44\" rx=\"3\" fill=\"#fff\" stroke=\"#E3D8CC\"/><circle cx=\"14\" cy=\"14\" r=\"5\" fill=\"#E2B8BE\"/><rect x=\"8\" y=\"22\" width=\"12\" height=\"2.4\" rx=\"1.2\" fill=\"#8C7B70\"/><rect x=\"8\" y=\"27\" width=\"9\" height=\"2\" rx=\"1\" fill=\"#CDBFB3\"/><rect x=\"8\" y=\"31\" width=\"11\" height=\"2\" rx=\"1\" fill=\"#CDBFB3\"/><rect x=\"28\" y=\"4\" width=\"10\" height=\"5\" rx=\"2.5\" fill=\"#C9737B\"/><rect x=\"40\" y=\"4\" width=\"10\" height=\"5\" rx=\"2.5\" fill=\"#E9DED3\"/><rect x=\"52\" y=\"4\" width=\"10\" height=\"5\" rx=\"2.5\" fill=\"#E9DED3\"/><rect x=\"28\" y=\"13\" width=\"19\" height=\"16\" rx=\"2\" fill=\"#fff\" stroke=\"#E3D8CC\"/><rect x=\"49\" y=\"13\" width=\"19\" height=\"16\" rx=\"2\" fill=\"#fff\" stroke=\"#E3D8CC\"/><rect x=\"28\" y=\"32\" width=\"19\" height=\"16\" rx=\"2\" fill=\"#fff\" stroke=\"#E3D8CC\"/><rect x=\"49\" y=\"32\" width=\"19\" height=\"16\" rx=\"2\" fill=\"#fff\" stroke=\"#E3D8CC\"/><rect x=\"31\" y=\"16\" width=\"13\" height=\"7\" rx=\"1\" fill=\"#EBD5D3\"/><rect x=\"52\" y=\"16\" width=\"13\" height=\"7\" rx=\"1\" fill=\"#D9E2EC\"/><rect x=\"31\" y=\"35\" width=\"13\" height=\"7\" rx=\"1\" fill=\"#E4E7D3\"/><rect x=\"52\" y=\"35\" width=\"13\" height=\"7\" rx=\"1\" fill=\"#EFE1CF\"/></svg>", "cinematic": "<svg viewBox=\"0 0 72 52\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"72\" height=\"52\" fill=\"#FBF3F5\"/><rect width=\"72\" height=\"20\" fill=\"url(#g)\"/><defs><linearGradient id=\"g\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#E8B9C4\"/><stop offset=\"1\" stop-color=\"#C9B6E4\"/></linearGradient></defs><circle cx=\"36\" cy=\"20\" r=\"9\" fill=\"#fff\"/><circle cx=\"36\" cy=\"20\" r=\"7.4\" fill=\"#D99AA8\"/><rect x=\"26\" y=\"31\" width=\"20\" height=\"3\" rx=\"1.5\" fill=\"#6E5560\"/><rect x=\"29\" y=\"36\" width=\"14\" height=\"2\" rx=\"1\" fill=\"#C9B3BB\"/><rect x=\"5\" y=\"41\" width=\"19\" height=\"8\" rx=\"2\" fill=\"#fff\" stroke=\"#EAD7DC\"/><rect x=\"26.5\" y=\"41\" width=\"19\" height=\"8\" rx=\"2\" fill=\"#fff\" stroke=\"#EAD7DC\"/><rect x=\"48\" y=\"41\" width=\"19\" height=\"8\" rx=\"2\" fill=\"#fff\" stroke=\"#EAD7DC\"/></svg>", "polaroid": "<svg viewBox=\"0 0 72 52\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"72\" height=\"52\" fill=\"#C99C6B\"/><g fill=\"#B3864F\" opacity=\".5\"><circle cx=\"8\" cy=\"9\" r=\"1\"/><circle cx=\"60\" cy=\"44\" r=\"1\"/><circle cx=\"38\" cy=\"6\" r=\"1\"/><circle cx=\"20\" cy=\"46\" r=\"1\"/></g><g transform=\"rotate(-8 20 25)\"><rect x=\"9\" y=\"10\" width=\"22\" height=\"27\" fill=\"#fff\"/><rect x=\"11.5\" y=\"12.5\" width=\"17\" height=\"16\" fill=\"#C9D9EC\"/></g><g transform=\"rotate(7 50 26)\"><rect x=\"39\" y=\"11\" width=\"22\" height=\"27\" fill=\"#fff\"/><rect x=\"41.5\" y=\"13.5\" width=\"17\" height=\"16\" fill=\"#EBC4C8\"/></g><circle cx=\"20\" cy=\"11\" r=\"2.2\" fill=\"#D9534F\"/><circle cx=\"50\" cy=\"12\" r=\"2.2\" fill=\"#4F86C6\"/><rect x=\"26\" y=\"40\" width=\"20\" height=\"9\" fill=\"#FFF2A8\" transform=\"rotate(-3 36 44)\"/></svg>", "night": "<svg viewBox=\"0 0 72 52\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"72\" height=\"52\" fill=\"#1E1B24\"/><rect x=\"8\" y=\"7\" width=\"56\" height=\"27\" rx=\"2\" fill=\"#2E2A3A\" stroke=\"#F2C66D\" stroke-width=\"1.2\"/><g fill=\"#F2C66D\"><circle cx=\"11\" cy=\"4\" r=\"1\"/><circle cx=\"19\" cy=\"4\" r=\"1\"/><circle cx=\"27\" cy=\"4\" r=\"1\"/><circle cx=\"35\" cy=\"4\" r=\"1\"/><circle cx=\"43\" cy=\"4\" r=\"1\"/><circle cx=\"51\" cy=\"4\" r=\"1\"/><circle cx=\"59\" cy=\"4\" r=\"1\"/></g><path d=\"M32 15l9 5.5-9 5.5z\" fill=\"#F2C66D\"/><rect x=\"8\" y=\"38\" width=\"17\" height=\"10\" rx=\"1.5\" fill=\"#3B3548\"/><rect x=\"27.5\" y=\"38\" width=\"17\" height=\"10\" rx=\"1.5\" fill=\"#3B3548\"/><rect x=\"47\" y=\"38\" width=\"17\" height=\"10\" rx=\"1.5\" fill=\"#3B3548\"/></svg>", "news": "<svg viewBox=\"0 0 72 52\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"72\" height=\"52\" fill=\"#F4F0E6\"/><rect x=\"5\" y=\"4\" width=\"62\" height=\"7\" fill=\"#2B2622\"/><text x=\"36\" y=\"9.8\" font-size=\"5.5\" font-family=\"serif\" font-weight=\"700\" fill=\"#F4F0E6\" text-anchor=\"middle\">DAILY</text><rect x=\"5\" y=\"13\" width=\"62\" height=\".8\" fill=\"#2B2622\"/><rect x=\"5\" y=\"16\" width=\"38\" height=\"4\" fill=\"#3B3430\"/><rect x=\"5\" y=\"23\" width=\"38\" height=\"16\" fill=\"#CFC6B6\"/><g fill=\"#9C9284\"><rect x=\"5\" y=\"42\" width=\"38\" height=\"1.6\"/><rect x=\"5\" y=\"45.5\" width=\"30\" height=\"1.6\"/><rect x=\"47\" y=\"16\" width=\"20\" height=\"1.6\"/><rect x=\"47\" y=\"20\" width=\"20\" height=\"1.6\"/><rect x=\"47\" y=\"24\" width=\"17\" height=\"1.6\"/><rect x=\"47\" y=\"30\" width=\"20\" height=\"1.6\"/><rect x=\"47\" y=\"34\" width=\"20\" height=\"1.6\"/><rect x=\"47\" y=\"38\" width=\"15\" height=\"1.6\"/><rect x=\"47\" y=\"42\" width=\"20\" height=\"1.6\"/></g><rect x=\"45\" y=\"16\" width=\".7\" height=\"32\" fill=\"#2B2622\"/></svg>", "tape": "<svg viewBox=\"0 0 72 52\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"72\" height=\"52\" fill=\"#EAD8D6\"/><rect x=\"5\" y=\"5\" width=\"62\" height=\"42\" rx=\"4\" fill=\"#B5787C\"/><rect x=\"8\" y=\"8\" width=\"27\" height=\"36\" rx=\"1.5\" fill=\"#FBF7F1\"/><rect x=\"37\" y=\"8\" width=\"27\" height=\"36\" rx=\"1.5\" fill=\"#FBF7F1\"/><g fill=\"#BDBDBD\" stroke=\"#8E8E8E\" stroke-width=\".5\"><rect x=\"31.5\" y=\"12\" width=\"9\" height=\"2.6\" rx=\"1.3\"/><rect x=\"31.5\" y=\"20\" width=\"9\" height=\"2.6\" rx=\"1.3\"/><rect x=\"31.5\" y=\"28\" width=\"9\" height=\"2.6\" rx=\"1.3\"/><rect x=\"31.5\" y=\"36\" width=\"9\" height=\"2.6\" rx=\"1.3\"/></g><rect x=\"64\" y=\"11\" width=\"4\" height=\"7\" rx=\"1\" fill=\"#E3C9A0\"/><rect x=\"64\" y=\"20\" width=\"4\" height=\"7\" rx=\"1\" fill=\"#B8CBA9\"/><rect x=\"64\" y=\"29\" width=\"4\" height=\"7\" rx=\"1\" fill=\"#A9BCD3\"/><rect x=\"11\" y=\"13\" width=\"15\" height=\"3\" rx=\"1.5\" fill=\"#F3D2D4\"/><g fill=\"#D9CCC4\"><rect x=\"11\" y=\"20\" width=\"19\" height=\"1.4\"/><rect x=\"11\" y=\"25\" width=\"19\" height=\"1.4\"/><rect x=\"11\" y=\"30\" width=\"16\" height=\"1.4\"/><rect x=\"41\" y=\"14\" width=\"19\" height=\"1.4\"/><rect x=\"41\" y=\"19\" width=\"19\" height=\"1.4\"/></g><rect x=\"43\" y=\"25\" width=\"15\" height=\"14\" fill=\"#fff\" transform=\"rotate(-4 50 32)\" stroke=\"#E5DCD4\" stroke-width=\".6\"/></svg>", "bujo": "<svg viewBox=\"0 0 72 52\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"72\" height=\"52\" fill=\"#3A4840\"/><rect x=\"5\" y=\"4\" width=\"58\" height=\"44\" rx=\"2.5\" fill=\"#F1EBDE\"/><g fill=\"#C9C0AF\"><circle cx=\"9\" cy=\"8\" r=\".55\"/><circle cx=\"9\" cy=\"13\" r=\".55\"/><circle cx=\"9\" cy=\"18\" r=\".55\"/><circle cx=\"9\" cy=\"23\" r=\".55\"/><circle cx=\"9\" cy=\"28\" r=\".55\"/><circle cx=\"9\" cy=\"33\" r=\".55\"/><circle cx=\"9\" cy=\"38\" r=\".55\"/><circle cx=\"9\" cy=\"43\" r=\".55\"/><circle cx=\"14\" cy=\"8\" r=\".55\"/><circle cx=\"14\" cy=\"13\" r=\".55\"/><circle cx=\"14\" cy=\"18\" r=\".55\"/><circle cx=\"14\" cy=\"23\" r=\".55\"/><circle cx=\"14\" cy=\"28\" r=\".55\"/><circle cx=\"14\" cy=\"33\" r=\".55\"/><circle cx=\"14\" cy=\"38\" r=\".55\"/><circle cx=\"14\" cy=\"43\" r=\".55\"/><circle cx=\"19\" cy=\"8\" r=\".55\"/><circle cx=\"19\" cy=\"13\" r=\".55\"/><circle cx=\"19\" cy=\"18\" r=\".55\"/><circle cx=\"19\" cy=\"23\" r=\".55\"/><circle cx=\"19\" cy=\"28\" r=\".55\"/><circle cx=\"19\" cy=\"33\" r=\".55\"/><circle cx=\"19\" cy=\"38\" r=\".55\"/><circle cx=\"19\" cy=\"43\" r=\".55\"/><circle cx=\"24\" cy=\"8\" r=\".55\"/><circle cx=\"24\" cy=\"13\" r=\".55\"/><circle cx=\"24\" cy=\"18\" r=\".55\"/><circle cx=\"24\" cy=\"23\" r=\".55\"/><circle cx=\"24\" cy=\"28\" r=\".55\"/><circle cx=\"24\" cy=\"33\" r=\".55\"/><circle cx=\"24\" cy=\"38\" r=\".55\"/><circle cx=\"24\" cy=\"43\" r=\".55\"/><circle cx=\"29\" cy=\"8\" r=\".55\"/><circle cx=\"29\" cy=\"13\" r=\".55\"/><circle cx=\"29\" cy=\"18\" r=\".55\"/><circle cx=\"29\" cy=\"23\" r=\".55\"/><circle cx=\"29\" cy=\"28\" r=\".55\"/><circle cx=\"29\" cy=\"33\" r=\".55\"/><circle cx=\"29\" cy=\"38\" r=\".55\"/><circle cx=\"29\" cy=\"43\" r=\".55\"/><circle cx=\"34\" cy=\"8\" r=\".55\"/><circle cx=\"34\" cy=\"13\" r=\".55\"/><circle cx=\"34\" cy=\"18\" r=\".55\"/><circle cx=\"34\" cy=\"23\" r=\".55\"/><circle cx=\"34\" cy=\"28\" r=\".55\"/><circle cx=\"34\" cy=\"33\" r=\".55\"/><circle cx=\"34\" cy=\"38\" r=\".55\"/><circle cx=\"34\" cy=\"43\" r=\".55\"/><circle cx=\"39\" cy=\"8\" r=\".55\"/><circle cx=\"39\" cy=\"13\" r=\".55\"/><circle cx=\"39\" cy=\"18\" r=\".55\"/><circle cx=\"39\" cy=\"23\" r=\".55\"/><circle cx=\"39\" cy=\"28\" r=\".55\"/><circle cx=\"39\" cy=\"33\" r=\".55\"/><circle cx=\"39\" cy=\"38\" r=\".55\"/><circle cx=\"39\" cy=\"43\" r=\".55\"/><circle cx=\"44\" cy=\"8\" r=\".55\"/><circle cx=\"44\" cy=\"13\" r=\".55\"/><circle cx=\"44\" cy=\"18\" r=\".55\"/><circle cx=\"44\" cy=\"23\" r=\".55\"/><circle cx=\"44\" cy=\"28\" r=\".55\"/><circle cx=\"44\" cy=\"33\" r=\".55\"/><circle cx=\"44\" cy=\"38\" r=\".55\"/><circle cx=\"44\" cy=\"43\" r=\".55\"/><circle cx=\"49\" cy=\"8\" r=\".55\"/><circle cx=\"49\" cy=\"13\" r=\".55\"/><circle cx=\"49\" cy=\"18\" r=\".55\"/><circle cx=\"49\" cy=\"23\" r=\".55\"/><circle cx=\"49\" cy=\"28\" r=\".55\"/><circle cx=\"49\" cy=\"33\" r=\".55\"/><circle cx=\"49\" cy=\"38\" r=\".55\"/><circle cx=\"49\" cy=\"43\" r=\".55\"/><circle cx=\"54\" cy=\"8\" r=\".55\"/><circle cx=\"54\" cy=\"13\" r=\".55\"/><circle cx=\"54\" cy=\"18\" r=\".55\"/><circle cx=\"54\" cy=\"23\" r=\".55\"/><circle cx=\"54\" cy=\"28\" r=\".55\"/><circle cx=\"54\" cy=\"33\" r=\".55\"/><circle cx=\"54\" cy=\"38\" r=\".55\"/><circle cx=\"54\" cy=\"43\" r=\".55\"/><circle cx=\"59\" cy=\"8\" r=\".55\"/><circle cx=\"59\" cy=\"13\" r=\".55\"/><circle cx=\"59\" cy=\"18\" r=\".55\"/><circle cx=\"59\" cy=\"23\" r=\".55\"/><circle cx=\"59\" cy=\"28\" r=\".55\"/><circle cx=\"59\" cy=\"33\" r=\".55\"/><circle cx=\"59\" cy=\"38\" r=\".55\"/><circle cx=\"59\" cy=\"43\" r=\".55\"/></g><rect x=\"35\" y=\"4\" width=\".8\" height=\"44\" fill=\"#D9D0BF\"/><rect x=\"58\" y=\"0\" width=\"3\" height=\"52\" fill=\"#9E3B3B\"/><rect x=\"9\" y=\"9\" width=\"17\" height=\"3.2\" rx=\"1\" fill=\"#2E3A33\"/><g fill=\"#2E3A33\"><circle cx=\"11\" cy=\"18\" r=\"1.1\"/><circle cx=\"11\" cy=\"24\" r=\"1.1\"/><circle cx=\"11\" cy=\"30\" r=\"1.1\"/></g><g fill=\"#8A8170\"><rect x=\"14\" y=\"17.3\" width=\"15\" height=\"1.4\"/><rect x=\"14\" y=\"23.3\" width=\"12\" height=\"1.4\"/><rect x=\"14\" y=\"29.3\" width=\"14\" height=\"1.4\"/></g><rect x=\"39\" y=\"9\" width=\"15\" height=\"13\" fill=\"none\" stroke=\"#2E3A33\" stroke-width=\".9\"/><rect x=\"39\" y=\"26\" width=\"15\" height=\"2\" fill=\"#8A8170\"/><rect x=\"39\" y=\"31\" width=\"11\" height=\"2\" fill=\"#8A8170\"/></svg>", "hompy": "<svg viewBox=\"0 0 72 52\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"72\" height=\"52\" fill=\"#A9CDEB\"/><rect x=\"4\" y=\"4\" width=\"64\" height=\"44\" rx=\"3\" fill=\"#E9F2FA\" stroke=\"#fff\" stroke-dasharray=\"2 1.5\"/><rect x=\"8\" y=\"8\" width=\"18\" height=\"36\" rx=\"2\" fill=\"#fff\" stroke=\"#C6D9EA\"/><rect x=\"10.5\" y=\"11\" width=\"13\" height=\"13\" fill=\"#F3C7CF\"/><g fill=\"#9AB3C9\"><rect x=\"10.5\" y=\"27\" width=\"13\" height=\"1.6\"/><rect x=\"10.5\" y=\"31\" width=\"10\" height=\"1.6\"/></g><rect x=\"28\" y=\"8\" width=\"32\" height=\"36\" rx=\"2\" fill=\"#fff\" stroke=\"#C6D9EA\"/><rect x=\"31\" y=\"11\" width=\"18\" height=\"3\" fill=\"#F08A3C\"/><g fill=\"#C6D3DE\"><rect x=\"31\" y=\"17\" width=\"26\" height=\"1.5\"/><rect x=\"31\" y=\"21\" width=\"26\" height=\"1.5\"/><rect x=\"31\" y=\"25\" width=\"20\" height=\"1.5\"/></g><rect x=\"31\" y=\"30\" width=\"26\" height=\"11\" fill=\"#DDEBF6\"/><rect x=\"61\" y=\"10\" width=\"5\" height=\"7\" rx=\"1\" fill=\"#3E8ED0\"/><rect x=\"61\" y=\"18.5\" width=\"5\" height=\"7\" rx=\"1\" fill=\"#fff\" stroke=\"#C6D9EA\" stroke-width=\".5\"/><rect x=\"61\" y=\"27\" width=\"5\" height=\"7\" rx=\"1\" fill=\"#fff\" stroke=\"#C6D9EA\" stroke-width=\".5\"/></svg>"};
 function v128CurTheme(){const ch=deco().cardHome||{};return ch.simple?ch.simple:(ch.hero==='tape'&&ch.variant==='bujo')?'bujo':(ch.hero||appLayout())}
 function v128ThemePick(){const cur=v128CurTheme();
-  return `<div class="v128-tpick" role="radiogroup" aria-label="테마">${V128_TH.map(([k,n,sub,bg])=>`<button type="button" class="v128-topt${k===cur?' on':''}" role="radio" aria-checked="${k===cur}" data-v21062="hero-set" data-v="${k}"><span class="v128-tthumb" style="background:${bg}" aria-hidden="true"></span><span class="v128-ttx"><b>${n}</b><small>${sub}</small></span><span class="v128-tchk" aria-hidden="true">✓</span></button>`).join('')}</div>`}
+  return `<div class="v128-tpick" role="radiogroup" aria-label="테마">${V128_TH.map(([k,n,sub,bg])=>`<button type="button" class="v128-topt${k===cur?' on':''}" role="radio" aria-checked="${k===cur}" data-v21062="hero-set" data-v="${k}"><span class="v128-tthumb" aria-hidden="true">${V128_SVG[k]||''}</span><span class="v128-ttx"><b>${n}</b><small>${sub}</small></span><span class="v128-tchk" aria-hidden="true">✓</span></button>`).join('')}</div>`}
 function themeBody(d){
   const ch=d.cardHome||{};const cur=ch.simple?ch.simple:(ch.hero==='tape'&&ch.variant==='bujo')?'bujo':(ch.hero==='hompy'&&ch.variant==='room')?'room':(ch.hero||appLayout());
   const L=[['cover-focus','기본형','정돈된 서재','linear-gradient(135deg,#F6F2EA,#E9DFD3)'],['cinematic','프로필형','큰 프사 프로필','linear-gradient(135deg,#F7D9DF,#E9C9E6)'],['polaroid','폴라로이드','사진 붙인 보드','linear-gradient(135deg,#D8B48A,#C9A074)'],['night','나이트','어두운 영화관','linear-gradient(135deg,#25212B,#3B2F45)'],['news','신문','1면 기사처럼','linear-gradient(135deg,#F3EFE6,#DCD5C6)'],['tape','링 플래너','넘기는 다이어리','linear-gradient(135deg,#B9787C,#E8C8C9)'],['bujo','불렛 저널','점선 노트','linear-gradient(135deg,#2F3A34,#EDE7DA)'],['hompy','미니홈피','레트로 홈피','linear-gradient(135deg,#9CC6E8,#F3F7FB)']];
@@ -27514,7 +27515,7 @@ function homeSetHtml(){
   return `<section class="panel v21075-set" data-v21075-set="home" data-k="${esc(setKey('home'))}"><div class="v21075-set-head"><h3>테마</h3><p>고른 테마가 홈과 모든 카드에 같이 적용돼요.</p></div>
     ${v128ThemePick()}
     <div class="v21075-set-head v128-sub"><h3>홈 꾸미기</h3><p>배경·색상·글꼴·배너·스티커는 화면을 보면서 바꿔요.</p></div>
-    <div class="v127-decoone"><button type="button" class="btn primary" data-v21062="open-at" data-scope="home" data-v="skin">홈 꾸미기 시작</button></div>
+    <div class="v127-decoone"><button type="button" class="btn primary" data-v21062="open-at" data-scope="home" data-v="skin">홈 꾸미기</button></div>
     <h4>메뉴 순서·숨기기 <small>왼쪽 바 · 폰은 아래 메뉴</small></h4>${menuRowsHtml('home')}
     <div class="v21073-addlink"><input class="input" id="v21073LinkIcon" maxlength="2" placeholder="🔗" aria-label="메뉴 아이콘"><input class="input" id="v21073LinkTitle" maxlength="12" placeholder="메뉴 이름 (예: 방명록)" aria-label="메뉴 이름"><input class="input" id="v21073LinkUrl" placeholder="주소 (예: https://…)" aria-label="메뉴 주소"><button type="button" class="btn" data-v21062="menu-add">링크 메뉴 넣기</button></div>
     <div class="v21075-row"><button type="button" class="v21062-link" data-v21062="menu-reset" data-kind="home">메뉴 순서 원래대로</button></div></section>`;
@@ -27522,7 +27523,7 @@ function homeSetHtml(){
 function cardSetHtml(card){
   const n=trackList('card:'+card.id).length;
   return `<section class="panel v21075-set" data-v21075-set="card" data-k="${esc(setKey('card'))}"> <div class="v21075-set-head"><h3>카드 꾸미기</h3></div>
-    <div class="v127-decoone"><button type="button" class="btn primary" data-v21062="open-at" data-scope="card" data-v="look">이 카드 꾸미기 시작</button><button type="button" class="btn" data-action="card-tab" data-tab="music">플레이리스트${n?` (${n})`:''}</button></div>
+    <div class="v127-decoone"><button type="button" class="btn primary" data-v21062="open-at" data-scope="card" data-v="look">카드 꾸미기</button><button type="button" class="btn" data-action="card-tab" data-tab="music">플레이리스트${n?` (${n})`:''}</button></div>
     
     <h4>카드 홈 칸 순서·숨기기</h4>${panelRowsHtml()}
     <h4>탭 순서·숨기기</h4>${menuRowsHtml('card')}
@@ -28693,10 +28694,10 @@ function drawerHtml(){
     body=cardBody(card,cdeco(card));
   }
   const title=scope==='home'?'🏠 홈 꾸미기':`🃏 ${esc((card&&card.name)||'카드')} 꾸미기`;
-  return `<div class="v21062-drawer-head"><b>${title}</b><span class="spacer"></span><button type="button" class="v21062-x" data-v21062="close" aria-label="꾸미기 끝내기">✕</button></div>
+  return `<div class="v21062-drawer-head"><b>${title}</b><span class="spacer"></span><button type="button" class="v21062-x v128-fold" data-v21062="fold" aria-label="꾸미기 창 접기">접기</button></div>
     ${tabsHtml?`<div class="v21062-tabs" role="tablist">${tabsHtml}</div>`:''}
     <div class="v21062-drawer-body">${body}</div>
-    <div class="v21062-drawer-foot">${tabsHtml?'<button type="button" class="v21062-link" data-v21062="reset">이 탭 기본으로</button>':''}<span class="spacer"></span><button type="button" class="btn primary" data-v21062="close">완료</button></div>`;
+    <div class="v21062-drawer-foot">${tabsHtml?'<button type="button" class="v21062-link" data-v21062="reset">이 탭 기본으로</button>':''}<span class="spacer"></span><button type="button" class="btn" data-v21062="edit-cancel">취소</button><button type="button" class="btn primary" data-v21062="edit-save">저장</button></div>`;
 }
 function libBody(){
   const all=libList();const list=libList(libKind);
@@ -28797,8 +28798,23 @@ const layerForTab=()=>scope==='home'?(tab==='sticker'?'banner':null):(curCard()?
 let editSnap=null;
 function editBar(){let b=document.getElementById('v21072Bar');if(!b){b=document.createElement('div');b.id='v21072Bar';b.className='v21072-bar';document.body.appendChild(b)}
   requestAnimationFrame(()=>{const r=b.getBoundingClientRect();if(r.height)H.style.setProperty('--v21074-barh',Math.round(r.bottom)+'px')});
-  const card=curCard();b.innerHTML=`<span class="v21072-dot" aria-hidden="true"></span><b>${scope==='home'?'홈 꾸미기 중':esc((card&&card.name)||'카드')+' 꾸미기 중'}</b><span class="spacer"></span><button type="button" class="v21072-undo" data-v21062="edit-cancel">되돌리기</button><button type="button" class="v21072-done" data-v21062="close">완료</button>`}
+  const card=curCard();b.innerHTML=`<span class="v21072-dot" aria-hidden="true"></span><b>${scope==='home'?'홈 꾸미기 중':esc((card&&card.name)||'카드')+' 꾸미기 중'}</b><span class="spacer"></span><button type="button" class="v21072-undo" data-v21062="edit-cancel">취소</button><button type="button" class="v21072-done" data-v21062="edit-save">저장</button>`}
+function v128Snap(){return JSON.stringify({h:state.settings.v21062Deco??null,c:Object.fromEntries((state.cards||[]).map(c=>[c.id,c.v21064Deco??null]))})}
+function v128Begin(){if(VISITOR||window.__v128S)return;const sn=v128Snap();window.__v128S={snap:sn,scope:null};try{state.settings.v128Snap=sn;persistState()}catch{}}
+function v128Restore(sn){const o=JSON.parse(sn);const cur=state.settings.v21062Deco||{};const keep=cur.cardHome?{hero:cur.cardHome.hero,simple:cur.cardHome.simple,variant:cur.cardHome.variant}:null;
+  if(o.h==null)delete state.settings.v21062Deco;else{state.settings.v21062Deco=o.h;if(keep){o.h.cardHome=Object.assign(o.h.cardHome||{},keep)}}
+  for(const c of state.cards||[]){if(!(c.id in o.c))continue;const v=o.c[c.id];if(v==null)delete c.v21064Deco;else c.v21064Deco=v}}
+function v128Pill(){let p=document.getElementById('v128Pill');if(!window.__v128S||document.getElementById('v21062Drawer')){p&&p.remove();H.classList.remove('v128-pill-on');return}
+  if(!p){p=document.createElement('div');p.id='v128Pill';p.setAttribute('role','status');document.body.appendChild(p)}
+  p.innerHTML='<span class="v128-pdot" aria-hidden="true"></span><b>꾸미는 중</b><button type="button" data-v21062="unfold">펼치기</button><button type="button" data-v21062="edit-cancel">취소</button><button type="button" class="on" data-v21062="edit-save">저장</button>';H.classList.add('v128-pill-on')}
+function v128End(save){const S=window.__v128S;
+  if(!save&&S&&v128Snap()!==S.snap&&!confirm('저장하지 않고 꾸미기 전으로 되돌릴까요?'))return;
+  window.__v128S=null;if(!save&&S)v128Restore(S.snap);delete state.settings.v128Snap;
+  closeDrawer();try{apply();paintAll(true);render()}catch{}try{persistState()}catch{}
+  toastSafe(save?'저장했어요.':'꾸미기 전으로 되돌렸어요.',save?'success':undefined)}
+setInterval(()=>{try{if(VISITOR||window.__v128S||!state?.settings?.v128Snap)return;v128Restore(state.settings.v128Snap);delete state.settings.v128Snap;apply();try{render()}catch{}persistState();toastSafe('저장하지 않은 꾸미기는 되돌렸어요.')}catch{}},1500);
 function openDrawer(sc){
+  v128Begin();
   if(sc)scope=sc;else scope=curCard()?'card':'home';
   if(!H.classList.contains('v21072-edit')){const c=curCard();editSnap={scope,id:c&&c.id,data:JSON.stringify(scope==='home'?(state.settings.v21062Deco??null):(c&&c.v21064Deco)??null)}}
   if(scope==='home'&&!isHome())goHome();
@@ -28809,7 +28825,7 @@ function openDrawer(sc){
   dr.innerHTML=drawerHtml();editBar();paintAll(true);
 }
 function refreshDrawer(){const dr=document.getElementById('v21062Drawer');if(dr){const st=dr.querySelector('.v21062-drawer-body')?.scrollTop||0;const ts=dr.querySelector('.v21062-tabs')?.scrollLeft||0;const keyOf=x=>(x.className||'')+'|'+(x.querySelector('summary')?.textContent||'').replace(/\s*\d+$/,'');const opened=new Map([...dr.querySelectorAll('details')].map(x=>[keyOf(x),x.open]));dr.innerHTML=drawerHtml();dr.querySelectorAll('details').forEach(x=>{const k=keyOf(x);if(opened.has(k))x.open=opened.get(k)});const bb=dr.querySelector('.v21062-drawer-body');if(bb)bb.scrollTop=st;const tt=dr.querySelector('.v21062-tabs');if(tt)tt.scrollLeft=ts}}
-function closeDrawer(){document.getElementById('v21062Drawer')?.remove();document.getElementById('v21072Bar')?.remove();editSnap=null;H.classList.remove('v21062-drawer-open','v21072-edit','v21072-edit-home','v21072-edit-card');document.querySelectorAll('.v21064-nav').forEach(x=>x.classList.remove('active'));editLayer=null;selected=null;showTools();paintAll(true)}
+function closeDrawer(){if(window.__v128S)window.__v128S.scope=scope;document.getElementById('v21062Drawer')?.remove();setTimeout(v128Pill,0);document.getElementById('v21072Bar')?.remove();editSnap=null;H.classList.remove('v21062-drawer-open','v21072-edit','v21072-edit-home','v21072-edit-card');document.querySelectorAll('.v21064-nav').forEach(x=>x.classList.remove('active'));editLayer=null;selected=null;showTools();paintAll(true)}
 function setPath(o,path,val){const ks=String(path).split('.');let x=o;for(let i=0;i<ks.length-1;i++){const k=ks[i];if(x[k]==null||typeof x[k]!=='object')x[k]=/^\d+$/.test(ks[i+1])?[]:{};x=x[k]}x[ks[ks.length-1]]=val}
 function scrollToLayer(layer){const el=document.querySelector(`[data-layer-box="${layer}"]`);if(el){const r=el.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight*.55)el.scrollIntoView({block:'start',behavior:'smooth'})}}
 function addItem(layer,s){
@@ -28867,8 +28883,11 @@ document.addEventListener('click',e=>{
   if(['pet-feed','pet-snack','pet-wash','pet-play','pet-sleep','pet-talk','pet-pat'].includes(a)){e.preventDefault();petAct(a.slice(4));return}
   e.preventDefault();e.stopPropagation();
   const card=curCard();
-  if(a==='close'){closeDrawer();toastSafe('꾸민 내용을 저장했어요.','success');return}
-  if(a==='edit-cancel'){const sn=editSnap;if(!sn)return;if(!confirm('이번에 꾸민 걸 모두 되돌릴까요?'))return;
+  if(a==='close'||a==='fold'){closeDrawer();return}
+  if(a==='unfold'){openDrawer((window.__v128S&&window.__v128S.scope)||undefined);return}
+  if(a==='edit-save'){v128End(true);return}
+  if(a==='edit-cancel'){v128End(false);return}
+  if(a==='edit-cancel-old'){const sn=editSnap;if(!sn)return;if(!confirm('이번에 꾸민 걸 모두 되돌릴까요?'))return;
     if(sn.scope==='home'){const v=JSON.parse(sn.data);if(v==null)delete state.settings.v21062Deco;else state.settings.v21062Deco=v;commit(deco())}
     else{const c=(state.cards||[]).find(x=>x.id===sn.id);if(c){const v=JSON.parse(sn.data);if(v==null)delete c.v21064Deco;else c.v21064Deco=v;commitCard(c,cdeco(c))}}
     closeDrawer();toastSafe('꾸미기 전으로 되돌렸어요.');return}
@@ -35484,6 +35503,15 @@ html:not(#rd1):not(#rd2):not(#rd3):not(#rd4):not(#rd5):not(#rd6):not(#rd7):not(#
 .v128-topt.on .v128-tchk{background:var(--accent,#B4555F);border-color:var(--accent,#B4555F);color:#fff}
 .v128-sub{margin-top:6px}
 #v21062Drawer .v21062-tabs>button[data-v="theme"]{display:none}
+.v128-tthumb{overflow:hidden;display:block}.v128-tthumb svg{display:block;width:100%;height:100%}
+/* 꾸미기 접은 상태 알약 */
+#v128Pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);z-index:9998;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:999px;background:#FFFDFB;color:#2A2224;border:1px solid #E6D9D3;box-shadow:0 10px 28px -10px rgba(40,20,25,.45);font-size:13.5px;white-space:nowrap;max-width:calc(100vw - 20px)}
+#v128Pill b{margin-right:4px;font-weight:700}
+#v128Pill .v128-pdot{width:8px;height:8px;border-radius:50%;background:#B4555F;flex:none}
+#v128Pill button{height:36px;padding:0 13px;border-radius:999px;border:1px solid #E6D9D3;background:#fff;color:#2A2224;font:inherit;font-weight:600;cursor:pointer}
+#v128Pill button.on{background:#B4555F;border-color:#B4555F;color:#fff}
+@media (max-width:820px){#v128Pill{bottom:calc(env(safe-area-inset-bottom,0px) + 92px)}}
+#v21062Drawer .v128-fold{width:auto!important;padding:0 14px!important;border-radius:999px!important;font-size:13px!important;font-weight:600}
 
 </style>
 <script id="v21127-barjs">
@@ -35608,6 +35636,83 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   document.addEventListener('pointerup',end,true);document.addEventListener('pointercancel',end,true);
   let q=0;new MutationObserver(()=>{if(drag||q)return;q=requestAnimationFrame(()=>{q=0;if(document.querySelector('.v21073-menu:not(.v127-dnd)'))decorate()})}).observe(document.body,{childList:true,subtree:true});
   decorate();
+})();
+
+</script>
+<style id="v21128-rc">
+/* 읽기 화면: 이 카드 색 (설정한 칸만) */
+html.v128-rc-bg body:is(.v168-reader-active,.ooc-reader-active) #app#app,
+html.v128-rc-bg body #app .z260-shell.z260-shell.z260-shell,html.v128-rc-bg body #app#app .z260-shell.z260-shell :is(.z260-header,.v168-reader-header,header){background:var(--v128-bg)!important}
+html.v128-rc-bg body #app#app .z260-shell.z260-shell :is(.z260-content,.ooc-reader-content,.v168-reader-stream,.v168-reader-block,main){background:transparent!important}
+html.v128-rc-text body #app .z260-shell.z260-shell.z260-shell,html.v128-rc-text body #app#app .z260-shell.z260-shell :is(.z260-header,.v168-reader-header,header,.z260-back,.v168-reader-back){color:var(--v128-text)!important}
+html.v128-rc-bubble body #app .z260-shell .z260-speaker:not(.pc) .z260-bubble.z260-bubble{background:var(--v128-bubble)!important}
+html.v128-rc-bubbleText body #app .z260-shell .z260-speaker:not(.pc) .z260-bubble.z260-bubble{color:var(--v128-bubbleText)!important}
+html.v128-rc-pcBubble body #app .z260-shell .z260-speaker.pc .z260-bubble.z260-bubble{background:var(--v128-pcBubble)!important}
+html.v128-rc-pcText body #app .z260-shell .z260-speaker.pc .z260-bubble.z260-bubble{color:var(--v128-pcText)!important}
+html.v128-rc-name body #app .z260-shell .z260-name.z260-name{color:var(--v128-name)!important}
+html.v128-rc-narration body #app .z260-shell :is(.z260-narration.z260-narration,.z260-narration em,.z260-glyph.z260-glyph,.z260-speaker:not(.pc) .z260-bubble em){color:var(--v128-narration)!important}
+html.v128-rc-infoBg body #app .z260-shell :is(.z260-info,.z260-code-infobox){background:var(--v128-infoBg)!important;border-radius:10px}
+html.v128-rc-infoText body #app .z260-shell :is(.z260-info,.z260-code-infobox),html.v128-rc-infoText body #app .z260-shell :is(.z260-info,.z260-code-infobox) *{color:var(--v128-infoText)!important}
+/* 카드 설정 섹션 */
+.v128-rcpre{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:6px 0 14px}
+.v128-rcpre button{display:flex;flex-direction:column;gap:6px;align-items:stretch;padding:6px;border:1.5px solid var(--border,#E6D9D3);border-radius:12px;background:var(--panel-bg,#fff);color:var(--text,#2A2224);font:inherit;font-size:12.5px;cursor:pointer;text-align:center}
+.v128-rcpre button.on{border-color:var(--accent,#B4555F);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent,#B4555F) 22%,transparent)}
+.v128-rcpre span{height:38px;border-radius:8px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.v128-rcpre i{display:block;height:8px;border-radius:4px;width:60%}.v128-rcpre i+i{align-self:flex-end;width:40%}
+.v128-rcslots{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.v128-rcslots label{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border:1px solid var(--border,#E6D9D3);border-radius:12px;background:var(--panel-bg,#fff);font-size:13px;cursor:pointer}
+.v128-rcslots label.set{border-color:var(--accent,#B4555F)}
+.v128-rcslots input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.v128-rcsw{width:24px;height:24px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.v128-rcrow{display:flex;justify-content:flex-end;margin-top:12px}
+/* 옛 전체 공통 '읽기 화면 색' 선택과 색 테마 칸은 숨김(카드마다 정함) */
+#app .v126-control-row:has(#v21056ColorMode){display:none!important}
+#app .panel:has([data-action="v113-new-theme"]),#app .settings-section:has([data-action="new-custom-theme"]){display:none!important}
+
+</style>
+<script id="v21128-rc-js">
+/* v2.10.128 채팅 로그 색 — 카드마다 (프리셋 + 칸별 자유 색) */
+(()=>{
+const KEYS=[['bg','배경','--app-bg'],['text','기본 글자','--text'],['bubble','상대 말풍선','--chat-bubble'],['bubbleText','상대 말풍선 글자','--chat-bubble-text'],['pcBubble','내 말풍선','--user-bubble'],['pcText','내 말풍선 글자','--user-text'],['name','이름','--name-color'],['narration','지문','--narration'],['infoBg','상태창 배경','--infobox-bg'],['infoText','상태창 글자','--infobox-text']];
+const ZETA={bg:'#151516',text:'#dadce0',bubble:'#212122',bubbleText:'#ffffff',pcBubble:'#654adf',pcText:'#ffffff',name:'#b8b9ba',narration:'#a1a1a2',infoBg:'#1d1d1f',infoText:'#b9b9bd'};
+const H=document.documentElement;
+const st=()=>{try{return state}catch{return window.state}};
+const card=()=>{try{return typeof getCard==='function'?getCard():null}catch{return null}};
+const rcOf=c=>(c&&c.settings&&c.settings.v128rc&&typeof c.settings.v128rc==='object')?c.settings.v128rc:null;
+function presets(){const out=[['zeta','제타 원본',ZETA]];try{for(const [id,t] of Object.entries(THEME_PRESETS)){if(id==='zeta-dark')continue;const v=(typeof v111AddConversationVars==='function'?v111AddConversationVars(id,t):t).vars||{};const o={};KEYS.forEach(([k,,cv])=>{if(/^#[0-9a-f]{6}$/i.test(v[cv]||''))o[k]=v[cv]});out.push([id,t.name,o])}}catch{}return out}
+function apply(){
+  const c=card();const rc=rcOf(c);const on=!!(rc&&Object.keys(rc).length);
+  H.classList.toggle('v128-rc',on);
+  KEYS.forEach(([k])=>{const v=on&&rc[k];if(v)H.style.setProperty('--v128-'+k,v);else H.style.removeProperty('--v128-'+k)});
+  KEYS.forEach(([k])=>H.classList.toggle('v128-rc-'+k,!!(on&&rc[k])));
+}
+let saveT=0;
+function save(c){try{c.updatedAt=new Date().toISOString()}catch{}clearTimeout(saveT);saveT=setTimeout(()=>{try{persistState()}catch{}},400)}
+function cur(c,k){const rc=rcOf(c)||{};return rc[k]||ZETA[k]}
+function html(c){const rc=rcOf(c)||{};const ps=presets();const pid=rc.__p||(Object.keys(rc).length?'':'zeta');
+  return `<section class="settings-section v128-rcsec" id="v128rc"><div class="settings-section-head"><div><h3>채팅 로그 색</h3><p>이 카드의 대화 읽기 화면 색이에요. 미리보기에 바로 보여요.</p></div></div>
+  <div class="v128-rcpre" role="radiogroup" aria-label="채팅 로그 색 묶음">${ps.map(([id,n,o])=>`<button type="button" class="${pid===id?'on':''}" role="radio" aria-checked="${pid===id}" data-v128rc-p="${id}"><span style="background:${o.bg}"><i style="background:${o.bubble}"></i><i style="background:${o.pcBubble}"></i></span><b>${n}</b></button>`).join('')}</div>
+  <div class="v128-rcslots">${KEYS.map(([k,l])=>`<label class="${rc[k]?'set':''}"><input type="color" value="${cur(c,k)}" data-v128rc-k="${k}"><span class="v128-rcsw" style="background:${cur(c,k)}"></span><span>${l}</span></label>`).join('')}</div>
+  <div class="v128-rcrow"><button type="button" class="btn" data-v128rc-p="zeta">제타 원본으로</button></div></section>`}
+function paintSec(){
+  const c=card();const tabOk=(()=>{try{return currentTab==='card-settings'}catch{return false}})();
+  const ex=document.getElementById('v128rc');
+  if(!c||!tabOk){ex&&ex.remove();return}
+  if(ex)return;
+  const anchor=document.getElementById('v124ReaderPreview')?.closest('.settings-section');
+  if(!anchor)return;anchor.insertAdjacentHTML('afterend',html(c));
+}
+function repaint(){const ex=document.getElementById('v128rc');if(!ex)return;const c=card();if(!c)return;const t=document.createElement('div');t.innerHTML=html(c);ex.replaceWith(t.firstElementChild)}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-v128rc-p]');if(!b)return;e.preventDefault();const c=card();if(!c)return;c.settings=c.settings||{};
+  const id=b.dataset.v128rcP;if(id==='zeta'){delete c.settings.v128rc}else{const p=presets().find(x=>x[0]===id);if(!p)return;c.settings.v128rc=Object.assign({},p[2],{__p:id})}
+  apply();repaint();save(c)},true);
+document.addEventListener('input',e=>{const el=e.target;if(!el?.dataset?.v128rcK)return;const c=card();if(!c)return;c.settings=c.settings||{};
+  const rc=c.settings.v128rc&&typeof c.settings.v128rc==='object'?c.settings.v128rc:Object.assign({},ZETA);delete rc.__p;rc[el.dataset.v128rcK]=el.value;c.settings.v128rc=rc;
+  const sw=el.parentElement?.querySelector('.v128-rcsw');if(sw)sw.style.background=el.value;el.parentElement?.classList.add('set');
+  document.querySelectorAll('.v128-rcpre button.on').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-checked','false')});apply();save(c)},true);
+let q=0;const mo=new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{apply();paintSec()}catch(err){console.warn('[v128rc]',err)}})});
+const start=()=>{const app=document.getElementById('app');if(!app)return setTimeout(start,300);mo.observe(app,{childList:true,subtree:true});apply();paintSec()};start();
+window.__v128rc={apply,KEYS,ZETA};
 })();
 
 </script>
