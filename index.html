@@ -6583,7 +6583,7 @@ console.log('[IF Archive] v2.09 파서·렌더·UI 패치 적용됨');
       // 1) 테마 프리셋 패널 헤더에 새 테마 버튼 추가
       html=html.replace(
         '<div class="panel-head"><h2 class="panel-title">테마 프리셋</h2></div>',
-        '<div class="panel-head"><div><h2 class="panel-title">테마</h2><div class="panel-subtitle">기본 프리셋은 그대로 두고, 복제해서 나만의 테마를 만들 수 있어요.</div></div><span class="spacer"></span><button class="btn primary" data-action="v113-new-theme">＋ 이 테마 복제해 새로 만들기</button></div>'
+        '<div class="panel-head"><div><h2 class="panel-title">색 테마</h2><div class="panel-subtitle">화면·말풍선·지문 색 묶음이에요. 복제해서 나만의 색을 만들 수 있어요.</div></div><span class="spacer"></span><button class="btn primary" data-action="v113-new-theme">＋ 이 테마 복제해 새로 만들기</button></div>'
       );
       // 2) 기존 reset-app 버튼을 v113-reset-all(2단계 확인)로 교체
       html=html.replace('data-action="reset-app"','data-action="v113-reset-all"');
@@ -27259,7 +27259,7 @@ function menuItems(kind){
   let base;
   if(kind==='home'){base=[];const nav=document.querySelector('#app .sidebar .nav-list');
     if(nav)nav.querySelectorAll(':scope>.nav-btn').forEach(b=>{const k=b.dataset.v21073K||b.dataset.view;if(!k)return;base.push([k,(b.querySelector('.nav-label')||b.querySelector('span:last-child')||b).textContent.trim()])});
-    base=base.filter(x=>x[0]!=='deco');
+    base=base.filter(x=>x[0]!=='deco'&&x[0]!=='search'&&x[1]!=='검색');
     if(!base.length)base=[['home','홈'],['recent','최근 열람'],['backup','백업·복원'],['settings','앱 설정']];
     (d.menu.links||[]).forEach(l=>{if(!base.find(x=>x[0]==='link:'+l.id))base.push(['link:'+l.id,(l.icon||'🔗')+' '+l.title])});
   }else{base=(typeof CARD_TABS!=='undefined'?CARD_TABS:[]).filter(t=>t[0]!=='card-settings').map(t=>[t[0],t[2]||t[1]])}
@@ -27401,6 +27401,10 @@ document.addEventListener('click',e=>{
 window.addEventListener('resize',()=>{clearTimeout(window.__v21073rz);window.__v21073rz=setTimeout(()=>{const h=document.getElementById('v21073Player');if(h)h.dataset.k='';paintPlayer()},200)});
 window.addEventListener('pagehide',saveResume);
 /* ---------- 꾸미기 탭 화면 ---------- */
+const V128_TH=[['cover-focus','기본형','정돈된 서재 · 왼쪽 정보 + 탭','linear-gradient(135deg,#F6F2EA,#E9DFD3)'],['cinematic','프로필형','큰 프사 프로필 + 칸 나눈 홈','linear-gradient(135deg,#F7D9DF,#E9C9E6)'],['polaroid','폴라로이드','사진을 붙인 코르크 보드','linear-gradient(135deg,#D8B48A,#C9A074)'],['night','나이트','어두운 영화관 분위기','linear-gradient(135deg,#25212B,#3B2F45)'],['news','신문','1면 기사처럼','linear-gradient(135deg,#F3EFE6,#DCD5C6)'],['tape','링 플래너','넘기는 링 다이어리','linear-gradient(135deg,#B9787C,#E8C8C9)'],['bujo','불렛 저널','점선 노트 다이어리','linear-gradient(135deg,#2F3A34,#EDE7DA)'],['hompy','미니홈피','레트로 미니홈피','linear-gradient(135deg,#9CC6E8,#F3F7FB)']];
+function v128CurTheme(){const ch=deco().cardHome||{};return ch.simple?ch.simple:(ch.hero==='tape'&&ch.variant==='bujo')?'bujo':(ch.hero||appLayout())}
+function v128ThemePick(){const cur=v128CurTheme();
+  return `<div class="v128-tpick" role="radiogroup" aria-label="테마">${V128_TH.map(([k,n,sub,bg])=>`<button type="button" class="v128-topt${k===cur?' on':''}" role="radio" aria-checked="${k===cur}" data-v21062="hero-set" data-v="${k}"><span class="v128-tthumb" style="background:${bg}" aria-hidden="true"></span><span class="v128-ttx"><b>${n}</b><small>${sub}</small></span><span class="v128-tchk" aria-hidden="true">✓</span></button>`).join('')}</div>`}
 function themeBody(d){
   const ch=d.cardHome||{};const cur=ch.simple?ch.simple:(ch.hero==='tape'&&ch.variant==='bujo')?'bujo':(ch.hero==='hompy'&&ch.variant==='room')?'room':(ch.hero||appLayout());
   const L=[['cover-focus','기본형','정돈된 서재','linear-gradient(135deg,#F6F2EA,#E9DFD3)'],['cinematic','프로필형','큰 프사 프로필','linear-gradient(135deg,#F7D9DF,#E9C9E6)'],['polaroid','폴라로이드','사진 붙인 보드','linear-gradient(135deg,#D8B48A,#C9A074)'],['night','나이트','어두운 영화관','linear-gradient(135deg,#25212B,#3B2F45)'],['news','신문','1면 기사처럼','linear-gradient(135deg,#F3EFE6,#DCD5C6)'],['tape','링 플래너','넘기는 다이어리','linear-gradient(135deg,#B9787C,#E8C8C9)'],['bujo','불렛 저널','점선 노트','linear-gradient(135deg,#2F3A34,#EDE7DA)'],['hompy','미니홈피','레트로 홈피','linear-gradient(135deg,#9CC6E8,#F3F7FB)']];
@@ -27507,8 +27511,10 @@ function menuRowsHtml(kind){const L=menuItems(kind);
     ${it.k.startsWith('link:')?`<button type="button" class="v21062-link danger" data-v21062="menu-del" data-k="${esc(it.k)}">빼기</button>`:''}</div>`).join('')}</div>`}
 function homeSetHtml(){
   const tabs=Object.keys(HTABS);
-  return `<section class="panel v21075-set" data-v21075-set="home" data-k="${esc(setKey('home'))}"><div class="v21075-set-head"><h3>홈 꾸미기</h3></div>
-    <div class="v127-decoone"><button type="button" class="btn primary" data-v21062="open-at" data-scope="home" data-v="theme">홈 꾸미기 시작</button></div>
+  return `<section class="panel v21075-set" data-v21075-set="home" data-k="${esc(setKey('home'))}"><div class="v21075-set-head"><h3>테마</h3><p>고른 테마가 홈과 모든 카드에 같이 적용돼요.</p></div>
+    ${v128ThemePick()}
+    <div class="v21075-set-head v128-sub"><h3>홈 꾸미기</h3><p>배경·색상·글꼴·배너·스티커는 화면을 보면서 바꿔요.</p></div>
+    <div class="v127-decoone"><button type="button" class="btn primary" data-v21062="open-at" data-scope="home" data-v="skin">홈 꾸미기 시작</button></div>
     <h4>메뉴 순서·숨기기 <small>왼쪽 바 · 폰은 아래 메뉴</small></h4>${menuRowsHtml('home')}
     <div class="v21073-addlink"><input class="input" id="v21073LinkIcon" maxlength="2" placeholder="🔗" aria-label="메뉴 아이콘"><input class="input" id="v21073LinkTitle" maxlength="12" placeholder="메뉴 이름 (예: 방명록)" aria-label="메뉴 이름"><input class="input" id="v21073LinkUrl" placeholder="주소 (예: https://…)" aria-label="메뉴 주소"><button type="button" class="btn" data-v21062="menu-add">링크 메뉴 넣기</button></div>
     <div class="v21075-row"><button type="button" class="v21062-link" data-v21062="menu-reset" data-kind="home">메뉴 순서 원래대로</button></div></section>`;
@@ -27523,7 +27529,7 @@ function cardSetHtml(card){
     <div class="v21075-row"><button type="button" class="v21062-link" data-v21062="menu-reset" data-kind="card">탭 순서 원래대로</button></div>
     ${v127CardLayOn()?`<div class="v21075-row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn" data-v21062="v127-lay-all">모든 카드에 똑같이</button><button type="button" class="btn" data-v21062="v127-lay-reset">기본으로 되돌리기</button></div>`:''}</section>`;
 }
-const setKey=kind=>JSON.stringify([kind,kind==='card'?v127CardLayOn():0,menuItems(kind).map(x=>x.k+(x.hidden?'-':'')),kind==='card'&&curCard()?trackList('card:'+curCard().id).length:0,kind==='card'?deco().cardHome:0,kind==='card'?appLayout():0,kind==='home'?[deco().homeLay.style,!!deco().homeLay.photo,!!deco().homeLay.door]:0]);
+const setKey=kind=>JSON.stringify([kind,kind==='card'?v127CardLayOn():0,menuItems(kind).map(x=>x.k+(x.hidden?'-':'')),kind==='card'&&curCard()?trackList('card:'+curCard().id).length:0,kind==='card'?deco().cardHome:0,kind==='card'?appLayout():0,kind==='home'?[deco().homeLay.style,!!deco().homeLay.photo,!!deco().homeLay.door,v128CurTheme()]:0]);
 function paintSetSections(){
   document.querySelectorAll('[data-v21075-set]').forEach(el=>{const kind=el.dataset.v21075Set;const k=setKey(kind);if(el.dataset.k===k)return;
     const c=curCard();const html=kind==='home'?homeSetHtml():c?cardSetHtml(c):'';if(!html)return;const t=document.createElement('div');t.innerHTML=html;el.replaceWith(t.firstElementChild)});
@@ -28892,7 +28898,7 @@ document.addEventListener('click',e=>{
   if(a==='lines-prompt'){const desc=document.getElementById('v21066Desc')?.value||'';const c=curCard();if(c){const cd=cdeco(c);cd.pet.desc=desc.slice(0,6000);commitCard(c,cd,{rerender:false})}const txt=LINES_PROMPT(desc.trim());navigator.clipboard?.writeText(txt).then(()=>toastSafe('GPT에 보낼 요청문을 복사했어요.','success')).catch(()=>prompt('복사해서 쓰세요',txt));return}
   if(a==='lines-fill'){const c=curCard();if(!c)return;const r=parseLines(document.getElementById('v21066Answer')?.value||'');const n=Object.keys(r.say).length;if(!n){toastSafe('대사를 찾지 못했어요. [배고플 때] 같은 제목 아래에 한 줄씩 있는지 확인해 주세요.','error');return}const cd=cdeco(c);cd.pet.say=Object.assign({},cd.pet.say||{},r.say);if(r.name&&!cd.pet.name)cd.pet.name=r.name;commitCard(c,cd);refreshDrawer();toastSafe(`${n}개 상황의 대사를 채웠어요.`,'success');return}
   if(a==='copy-gpt'){navigator.clipboard?.writeText(GPT_PROMPT).then(()=>toastSafe('프롬프트를 복사했어요. [캐릭터 설명] 부분만 바꿔서 GPT에 붙여넣으세요.','success')).catch(()=>prompt('복사해서 쓰세요',GPT_PROMPT));return}
-  if(a==='hero-set'){if(curCard())v127HeroCard(t.dataset.v);else setHero(t.dataset.v);refreshDrawer();return}
+  if(a==='hero-set'){if(curCard())v127HeroCard(t.dataset.v);else setHero(t.dataset.v);refreshDrawer();try{paintSetSections()}catch{}return}
   if(a==='v127-lay-all'){const c=curCard();if(c&&v127CardLayOn()&&confirm('이 카드의 표지 배치·탭 순서·칸 설정을 모든 카드의 기본으로 할까요? (따로 꾸민 다른 카드는 그대로)')){const L=c.v21064Deco.layout;const g=state.settings.v21062Deco=state.settings.v21062Deco||{};g.cardHome=JSON.parse(JSON.stringify(L.cardHome));g.menu=Object.assign({},g.menu||{},{corder:(L.corder||[]).slice(),chidden:(L.chidden||[]).slice()});delete c.v21064Deco.layout;try{state.settings.defaultHomeLayout=(c.settings&&c.settings.homeHeroLayout)||state.settings.defaultHomeLayout}catch{}apply();paintAll(true);try{persistState()}catch{}try{render()}catch{}toastSafe('모든 카드의 기본 모양으로 정했어요.','success')}refreshDrawer();return}
   if(a==='v127-lay-reset'){const c=curCard();if(c&&c.v21064Deco){delete c.v21064Deco.layout;try{if(c.settings)delete c.settings.homeHeroLayout}catch{}apply();paintAll(true);try{persistState()}catch{}try{render()}catch{}toastSafe('이 카드는 홈 꾸미기 기본 모양을 따라가요.','success')}refreshDrawer();return}
   if(a==='side-reroll'){const d4=deco();d4.side.seed=(+d4.side.seed||0)+1;commit(d4,{rerender:false});try{paint81()}catch{}return}
@@ -35466,6 +35472,18 @@ html:not(#rd1):not(#rd2):not(#rd3):not(#rd4):not(#rd5):not(#rd6):not(#rd7):not(#
 html:not(#rd1):not(#rd2):not(#rd3):not(#rd4):not(#rd5):not(#rd6):not(#rd7):not(#rd8):not(#rd9):not(#rd10):not(#rd11):not(#rd12) .v21062-drawer .v127-th.on{border-color:#B4555F!important;box-shadow:0 0 0 2px rgba(180,85,95,.25)}
 /* 아래(왼쪽) 메뉴는 어느 화면이든 홈·최근 열람·백업·복원·앱 설정 4개로 같게 — 검색은 홈 검색칸·카드 버튼줄에 */
 html:not(#rd1):not(#rd2):not(#rd3):not(#rd4):not(#rd5):not(#rd6):not(#rd7):not(#rd8):not(#rd9):not(#rd10):not(#rd11):not(#rd12) #app aside.sidebar :is(.nav-btn,button,a)[data-action=v131-open-search]{display:none!important}
+/* v2.10.128 앱 설정 테마 고르기 (원래 '카드 홈 배치' 자리) */
+.v128-tpick{display:grid;grid-template-columns:1fr;gap:8px;margin:4px 0 18px}
+@media (min-width:700px){.v128-tpick{grid-template-columns:1fr 1fr}}
+.v128-topt{display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 12px;border:1.5px solid var(--border,#E8DCD6);border-radius:16px;background:var(--panel-bg,#fff);color:var(--text,#2A2224);font:inherit;text-align:left;cursor:pointer}
+.v128-topt.on{border-color:var(--accent,#B4555F);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent,#B4555F) 22%,transparent)}
+.v128-tthumb{width:72px;height:52px;flex:none;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.v128-ttx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.v128-ttx b{font-size:15px}.v128-ttx small{font-size:12.5px;opacity:.75}
+.v128-tchk{width:24px;height:24px;flex:none;border-radius:50%;border:1.5px solid var(--border,#D9CCC6);display:grid;place-items:center;font-size:13px;color:transparent}
+.v128-topt.on .v128-tchk{background:var(--accent,#B4555F);border-color:var(--accent,#B4555F);color:#fff}
+.v128-sub{margin-top:6px}
+#v21062Drawer .v21062-tabs>button[data-v="theme"]{display:none}
 
 </style>
 <script id="v21127-barjs">
