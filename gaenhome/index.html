@@ -1401,6 +1401,42 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .tc2{background:linear-gradient(160deg,#fff5f8,#f3f6ff);border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:14px}.tc-r{display:flex;align-items:center;gap:10px}.tc-r.rt{justify-content:flex-end}.tc-i{width:56px!important;height:56px!important;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 3px 8px rgba(0,0,0,.15)}
 .tc-bb{position:relative;padding:10px 16px;border-radius:18px;display:flex;flex-direction:column}.tc-bb b{font:700 22px 'Jua',sans-serif}.tc-bb small{font-size:10px;opacity:.7}.tc-bb.a{background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.08);border-bottom-left-radius:4px}.tc-bb.b{background:#ffe3ec;border-bottom-right-radius:4px;text-align:right}
 
+.tm{height:100%;position:relative;display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none}
+.tm-ring{position:relative;z-index:0;width:22%;aspect-ratio:1;border:5px solid #c9ced6;border-radius:50%;margin-bottom:-6%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15),0 2px 3px rgba(0,0,0,.2)}
+.tm-egg{position:relative;flex:1;width:100%;min-height:0;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}.tm-egg>svg{position:absolute;inset:0;width:100%;height:100%}
+.tm-face{position:absolute;left:16%;right:16%;top:25%;height:50%;border-radius:22px;background:linear-gradient(160deg,#f6f6f6,#d9d9de);box-shadow:inset 0 2px 4px rgba(0,0,0,.25),0 1px 0 rgba(255,255,255,.6);padding:9% 8% 4%;display:flex;flex-direction:column;align-items:center;gap:3%}
+.tm-lcd{position:relative;width:100%;flex:1;min-height:0;background:var(--lcd);border-radius:6px;box-shadow:inset 0 2px 5px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column;container-type:size;
+ background-image:linear-gradient(rgba(0,0,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.05) 1px,transparent 1px);background-size:4px 4px}
+.tm-lcd.off{background-color:color-mix(in srgb,var(--lcd) 55%,#223)}
+.tm-lcd::after{content:'';position:absolute;inset:0;background:linear-gradient(130deg,rgba(255,255,255,.28),transparent 35%);pointer-events:none}
+.tm-lab{font:700 8px 'Pretendard Variable',sans-serif;letter-spacing:.15em;color:#7a7a86;white-space:nowrap;overflow:hidden;max-width:100%;text-transform:uppercase}
+.tm-icons{display:flex;justify-content:space-around;padding:3px 6px;flex:none}.tm-icons i{width:17cqmin;height:17cqmin;opacity:.25;display:block}.tm-icons i.on{opacity:1}.tm-icons i.call{opacity:1;animation:blink 1s steps(2) infinite}
+.tm-icons svg{width:100%;height:100%;fill:#1f2a14}
+.tm-mid{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}
+.tp{fill:#1f2a14;display:block}
+.tm-room{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}.tm-room.dark .tm-pet,.tm-room.dark .tm-pi{opacity:.5}
+.tm-pet{position:relative;width:60cqmin;height:60cqmin;animation:tmwalk 6s steps(12) infinite}.tm-pet .tp{position:absolute;inset:0;width:100%;height:100%}
+.tm-pet .f2{animation:tmf .8s steps(1) infinite}.tm-pet .f1{animation:tmf .8s steps(1) infinite reverse}@keyframes tmf{0%{opacity:1}50%{opacity:0}}
+@keyframes tmwalk{0%,100%{transform:translateX(-30%)}25%{transform:translateX(10%)}50%{transform:translateX(30%) scaleX(-1)}75%{transform:translateX(-10%) scaleX(-1)}}
+.tm-pet.egg{animation:none}.tm-pet .wob{animation:tmwob 1.2s steps(2) infinite}@keyframes tmwob{0%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}.tm-pet.dead{animation:none}
+.tm-pi{width:58cqmin;height:58cqmin;mix-blend-mode:multiply;animation:tmwalk 6s steps(12) infinite}.tm-pi.slp{animation:none}.tm-pi .tm-img{width:100%;height:100%;object-fit:contain}
+.tm-img{width:100%;height:100%;object-fit:cover;display:block}.tm-img.lcd{filter:grayscale(1) contrast(1.6) brightness(1.05)}.tm-lcd>.tm-img.lcd,.tm-lcd>.tm-img.px{mix-blend-mode:multiply}.tm-img.px{image-rendering:pixelated;filter:contrast(1.3) saturate(.6);mix-blend-mode:multiply}
+.tm-poo{position:absolute;right:4%;bottom:6%;display:flex;flex-direction:column-reverse;gap:1px;width:14cqmin}.tm-poo .tp{width:100%}
+.tm-sick{position:absolute;left:6%;top:6%;width:12cqmin;animation:blink 1s steps(2) infinite}.tm-zz{position:absolute;right:16%;top:8%;width:14cqmin;animation:tmzz 2s steps(4) infinite}@keyframes tmzz{0%{transform:translate(0,0)}100%{transform:translate(6px,-10px);opacity:0}}
+.tm-msg{position:absolute;left:4%;right:4%;top:6%;text-align:center;font:700 9px 'Galmuri11','DungGeunMo',monospace;color:#1f2a14;background:color-mix(in srgb,var(--lcd) 80%,#fff);border:1px solid #1f2a14;border-radius:3px;padding:1px 2px}
+.tm-stat{display:flex;flex-direction:column;align-items:center;gap:3px;color:#1f2a14;font-family:'Galmuri11','DungGeunMo',monospace}.tm-stat b{font-size:10px}.tm-stat small{font-size:7px}.tm-hr{display:flex;gap:2px}.tm-hr .hs{width:12cqmin;height:12cqmin}.tm-v{font-size:13px;font-weight:700}
+.tm-bar{display:block;width:60cqmin;height:8px;border:1px solid #1f2a14}.tm-bar i{display:block;height:100%;background:#1f2a14}
+.tm-menu{display:flex;flex-direction:column;gap:3px;color:#1f2a14;font:700 10px 'Galmuri11','DungGeunMo',monospace}.tm-menu p{margin:0;display:flex;align-items:center;gap:4px;padding:1px 4px}.tm-menu p.on{background:#1f2a14;color:var(--lcd)}.tm-menu p.on .tp{fill:var(--lcd)}.tm-menu .mi{width:12cqmin}
+.tm-game{display:flex;flex-direction:column;align-items:center;gap:2px;color:#1f2a14;font:700 9px 'Galmuri11','DungGeunMo',monospace}.tm-game p{margin:0}.tm-gp .tm-pet,.tm-gp .tm-pi{width:36cqmin;height:36cqmin;animation:none}
+.tm-anim{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6%}.tm-anim .eat{width:18cqmin;animation:tmeat .4s steps(2) infinite}@keyframes tmeat{50%{transform:scale(.7)}}.tm-anim .tm-pet,.tm-anim .tm-pi{animation:hb .5s steps(2) infinite;width:40cqmin;height:40cqmin}
+.tm-wave{position:absolute;left:0;top:0;bottom:0;width:10%;background:repeating-linear-gradient(#1f2a14 0 3px,transparent 3px 6px);animation:tmwave 1.5s linear forwards}@keyframes tmwave{to{left:100%}}
+.tm-ph{font:9px 'Galmuri11',monospace;color:#1f2a14;text-align:center;padding:8px}
+.tm-btns{position:absolute;left:24%;right:24%;top:78%;display:flex;justify-content:space-between;align-items:flex-start}.tm-btns button:nth-child(2){margin-top:6%}
+.tm-btns button{width:24%;aspect-ratio:1;border:0;padding:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tm-btns button i{display:block;width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,#e9e6ee 45%,#b9b4c4);box-shadow:0 3px 0 rgba(0,0,0,.25),inset 0 -2px 3px rgba(0,0,0,.15)}
+.tm-btns button:active i{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.25)}.tm-btns small{font:700 8px sans-serif;color:rgba(0,0,0,.45)}
+.editing .tm-btns button{pointer-events:none}
+
 </style>
 </head>
 <body>
@@ -3163,6 +3199,86 @@ const _fh3=fieldHtml;fieldHtml=function(it,f){const K=PKD[it.d&&it.d.kind];
 SUBX['페어 콘텐츠']=PKG;
 Object.entries(PKD).forEach(([k,v])=>LIB.push(['페어 콘텐츠',v.n,'pkit',v.sz,{kind:k},{},v.g]));
 (()=>{const i=CATS.indexOf('페어');CATS.splice(i+1,0,'페어 콘텐츠')})();
+
+/* ================= 다마고치 (진짜로 키우는 알 모양 기계) ================= */
+const TSP={ // 16×16 도트 (1=검정)
+ egg:['......1111......','....11....11....','...1........1...','..1..11......1..','..1..11......1..','.1............1.','.1.....11.....1.','.1.....11.....1.','.1............1.','.1..11........1.','..1.11.......1..','..1..........1..','...1........1...','....11....11....','......1111......','................'],
+ baby1:['................','................','................','................','.....111111.....','....1......1....','...1........1...','...1.1....1.1...','...1........1...','...1..1111..1...','...1........1...','....1......1....','.....111111.....','................','................','................'],
+ baby2:['................','................','................','................','................','.....111111.....','....1......1....','...1.1....1.1...','...1........1...','...1..1111..1...','...1........1...','...1........1...','....11111111....','................','................','................'],
+ kid1:['................','....1......1....','...1.1....1.1...','...1..1111..1...','..1..........1..','..1..1....1..1..','..1..1....1..1..','..1..........1..','..1....11....1..','...1........1...','...1........1...','....11111111....','....1.1..1.1....','....11....11....','................','................'],
+ kid2:['................','................','....1......1....','...1.1....1.1...','...1..1111..1...','..1..........1..','..1..1....1..1..','..1..........1..','..1....11....1..','...1........1...','...1........1...','....11111111....','...11.1..1.11...','................','................','................'],
+ adult1:['...11......11...','..1..1....1..1..','..1...1111...1..','.1............1.','.1...1....1...1.','.1...1....1...1.','.1............1.','.1....1111....1.','11.....11.....11','1.1..........1.1','..1..........1..','..1..........1..','...1........1...','...111....111...','..1..1....1..1..','..1111....1111..'],
+ adult2:['................','...11......11...','..1..1....1..1..','..1...1111...1..','.1............1.','.1...11..11...1.','.1............1.','.1....1111....1.','11.....11.....11','1.1..........1.1','..1..........1..','..1..........1..','...1........1...','...111....111...','..1111....1111..','................'],
+ happy:['................','....1......1....','...1.1....1.1...','...1..1111..1...','..1..........1..','..1.1.1..1.1.1..','..1..........1..','..1..1....1..1..','..1...1111...1..','...1........1...','...1........1...','....11111111....','....1.1..1.1....','....11....11....','................','................'],
+ sad:['................','....1......1....','...1.1....1.1...','...1..1111..1...','..1..........1..','..1..11..11..1..','..1..........1..','..1...1111...1..','..1..1....1..1..','...1........1...','...1........1...','....11111111....','....1.1..1.1....','....11....11....','................','................'],
+ sleep:['................','..........111...','............1...','...........1....','..........111...','................','.....111111.....','....1......1....','...1.11..11.1...','...1........1...','...1..1111..1...','...1........1...','....11111111....','................','................','................'],
+ poop:['........','...1....','..11....','..111...','.11111..','.1.1.1..','1111111.','........'],
+ food:['........','..1111..','.1....1.','.1.11.1.','11....11','1.1111.1','1......1','.111111.'],
+ snack:['...11...','..1..1..','.1.11.1.','.1....1.','..1111..','...11...','...11...','..1111..'],
+ heart:['.11.11..','1111111.','1111111.','.11111..','..111...','...1....','........','........'],
+ heartE:['.11.11..','1..1..1.','1.....1.','.1...1..','..1.1...','...1....','........','........'],
+ skull:['.11111..','1111111.','1.1.1.1.','1111111.','.1.1.1..','.11111..','........','........'],
+ zz:['1111....','...1....','..1.....','.1......','1111....','........','........','........'],
+ note:['...111..','...1.1..','...1.1..','...1....','.111....','1111....','.11.....','........'],
+ star:['...1....','...1....','1111111.','.11111..','..111...','.11.11..','.1...1..','........']};
+const TICON=[['food','밥'],['light','불'],['play','놀이'],['med','약'],['clean','화장실'],['stat','상태'],['disc','훈육'],['call','호출']];
+const TICO={food:'M3 9h10v1H3zM4 10h8v3H4zM6 5h1v4H6zM9 5h1v4H9z',light:'M7 2h2v1H7zM5 4h6v5H5zM6 9h4v2H6zM7 11h2v2H7z',play:'M4 4h8v8H4zM6 6h1v1H6zM9 9h1v1H9zM6 9h1v1H6zM9 6h1v1H9z',med:'M7 3h2v4h4v2H9v4H7V9H3V7h4z',clean:'M3 10h10v2H3zM5 4h6v6H5zM4 12h8v1H4z',stat:'M3 11h2v2H3zM6 8h2v5H6zM9 5h2v8H9zM12 3h1v10h-1z',disc:'M4 3h6v2H8v8H6V5H4zM11 3h2v6h-2zM11 11h2v2h-2z',call:'M7 2h2v2H7zM5 4h6v6H5zM3 10h10v2H3zM7 12h2v2H7z'};
+const pix=(rows,cls='')=>{const w=rows[0].length,h=rows.length;let d='';rows.forEach((r,y)=>{for(let x=0;x<w;x++)if(r[x]==='1')d+=`M${x} ${y}h1v1h-1z`});return `<svg class="tp ${cls}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges"><path d="${d}"/></svg>`};
+const TUI={};
+function tmS(it){const P=PL();P.tama=P.tama||{};let s=P.tama[it.id];const now=Date.now();if(!s)s=P.tama[it.id]={born:now,t:now,hun:4,hap:4,wt:5,disc:0,poop:0,sick:0,sleep:0,care:0,lastPoop:now,call:0,dead:0};
+ const sp=Math.max(.25,+it.d.speed||1);const h=(now-s.t)/36e5*sp;
+ if(h>=.05&&!s.dead){const k=s.sleep?.35:1;s.hunT=(s.hunT||0)+h*k*.9;s.hapT=(s.hapT||0)+h*k*.8;while(s.hunT>=1){s.hun=Math.max(0,s.hun-1);s.hunT--}while(s.hapT>=1){s.hap=Math.max(0,s.hap-1);s.hapT--}
+  if(!s.sleep&&(now-s.lastPoop)/36e5*sp>2.5){s.poop=Math.min(4,s.poop+1);s.lastPoop=now}if(s.poop>=3&&Math.random()<.4)s.sick=1;
+  if(s.hun===0||s.hap===0)s.call=1;s.t=now}
+ return s}
+function tmStage(s){const hrs=(Date.now()-s.born)/36e5;return s.dead?'dead':hrs<.05?'egg':hrs<6?'baby':hrs<48?'kid':'adult'}
+function tmAge(s){return Math.floor((Date.now()-s.born)/864e5)}
+function tamaHtml(it){const d=it.d,s=tmS(it),ui=TUI[it.id]||(TUI[it.id]={cur:-1,scr:'main',pg:0,msg:''});const st=tmStage(s);const mode=d.tmode||'pet';
+ const shell=E(d.shell||'#F4A6C0'),scr=E(d.lcd||'#C9D3A6');const img=d.timg?`<img class="tm-img${d.tfx==='lcd'?' lcd':d.tfx==='px'?' px':''}" src="${E(d.timg)}" alt="">`:'';
+ let main='';
+ if(mode==='show'){main=img||`<span class="tm-ph">${TX(it,'ph','사진·움짤을 넣어 주세요','span')}</span>`}
+ else{const petEl=(rows2)=>mode==='img'&&img?`<span class="tm-pi${s.sleep?' slp':''}">${img}</span>`:`<span class="tm-pet ${st}">${rows2}</span>`;
+  const frames=st==='egg'?pix(TSP.egg,'wob'):st==='dead'?pix(TSP.skull):s.sleep?pix(TSP.sleep):`${pix(TSP[(st==='baby'?'baby':st==='kid'?'kid':'adult')+'1'],'f1')}${pix(TSP[(st==='baby'?'baby':st==='kid'?'kid':'adult')+'2'],'f2')}`;
+  if(ui.scr==='stat'){const hrt=n=>Array.from({length:4},(_,i)=>pix(i<n?TSP.heart:TSP.heartE,'hs')).join('');const pages=[[TX(it,'s1','배고픔','b'),hrt(s.hun)],[TX(it,'s2','행복','b'),hrt(s.hap)],[TX(it,'s3','나이','b'),`<span class="tm-v">${tmAge(s)}살</span>`],[TX(it,'s4','몸무게','b'),`<span class="tm-v">${s.wt}g</span>`],[TX(it,'s5','훈육','b'),`<span class="tm-bar"><i style="width:${Math.min(100,s.disc*25)}%"></i></span>`]];const p=pages[ui.pg%pages.length];main=`<div class="tm-stat">${p[0]}<div class="tm-hr">${p[1]}</div><small>${ui.pg%pages.length+1}/${pages.length}</small></div>`}
+  else if(ui.scr==='food'){main=`<div class="tm-menu"><p class="${ui.sub?'':'on'}">${pix(TSP.food,'mi')} ${TX(it,'f1','밥','span')}</p><p class="${ui.sub?'on':''}">${pix(TSP.snack,'mi')} ${TX(it,'f2','간식','span')}</p></div>`}
+  else if(ui.scr==='game'){const g=ui.g;main=`<div class="tm-game"><small>${g.r+1}/5 · ${g.win}승</small><div class="tm-gp">${petEl(frames)}</div><p>${g.res?g.res:TX(it,'gq','← 어느 쪽? →','span')}</p></div>`}
+  else if(ui.scr==='anim'){main=`<div class="tm-anim">${ui.anim==='eat'?pix(TSP.food,'eat'):ui.anim==='snack'?pix(TSP.snack,'eat'):ui.anim==='clean'?'<i class="tm-wave"></i>':ui.anim==='med'?pix(TSP.star,'eat'):''}${petEl(st==='dead'?pix(TSP.skull):pix(TSP.happy))}</div>`}
+  else{main=`<div class="tm-room${s.sleep?' dark':''}">${petEl(frames)}${s.poop?`<span class="tm-poo">${Array.from({length:s.poop},()=>pix(TSP.poop)).join('')}</span>`:''}${s.sick?`<span class="tm-sick">${pix(TSP.skull)}</span>`:''}${s.sleep?`<span class="tm-zz">${pix(TSP.zz)}</span>`:''}${ui.msg?`<span class="tm-msg">${E(ui.msg)}</span>`:''}</div>`}
+  main=`<div class="tm-icons t">${TICON.slice(0,4).map((c,i)=>`<i class="${ui.cur===i?'on':''}"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="${TICO[c[0]]}"/></svg></i>`).join('')}</div><div class="tm-mid">${main}</div><div class="tm-icons b">${TICON.slice(4).map((c,i)=>`<i class="${ui.cur===i+4?'on':''}${c[0]==='call'&&s.call?' call':''}"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="${TICO[c[0]]}"/></svg></i>`).join('')}</div>`}
+ const lab=ui.cur>=0&&mode!=='show'?TICON[ui.cur][1]:'';
+ return `<div class="tm" data-tmid="${E(it.id)}" style="--sh:${shell};--lcd:${scr}"><i class="tm-ring"></i><div class="tm-egg">${SVG7('0 0 200 230',`${RG('tme',[[0,'#ffffff',.65],[.25,'#ffffff',0],[1,'#000',.18]],.35,.25,.85)}<path d="M100 6 C150 6 192 70 192 132 C192 192 150 224 100 224 C50 224 8 192 8 132 C8 70 50 6 100 6Z" fill="var(--sh)" stroke="rgba(0,0,0,.25)" stroke-width="2"/><path d="M100 6 C150 6 192 70 192 132 C192 192 150 224 100 224 C50 224 8 192 8 132 C8 70 50 6 100 6Z" fill="url(#tme)"/>${Array.from({length:14},(_,i)=>`<circle cx="${30+(i*53)%140}" cy="${40+(i*37)%160}" r="${3+(i%3)*2}" fill="rgba(255,255,255,.35)"/>`).join('')}<path d="M40 60 q20-40 60-44" stroke="rgba(255,255,255,.75)" stroke-width="8" fill="none" stroke-linecap="round"/>`)}
+  <div class="tm-face"><div class="tm-lcd${s.sleep&&mode!=='show'?' off':''}">${main}</div><span class="tm-lab">${E(lab)||TX(it,'brand',d.brand||'POCKET PET','span')}</span></div>
+  <div class="tm-btns">${['A','B','C'].map(b=>`<button type="button" data-tm="${b}" data-id="${E(it.id)}" aria-label="${b} 버튼"><i></i><small>${b}</small></button>`).join('')}</div></div></div>`}
+function tmMsg(it,t){const ui=TUI[it.id];ui.msg=t;clearTimeout(ui.mt);ui.mt=setTimeout(()=>{ui.msg='';tmPaint(it.id)},1800)}
+function tmPaint(id){const it=findItem(id);const el=document.querySelector(`.tm[data-tmid="${id}"]`);if(!it||!el)return;el.outerHTML=tamaHtml(it)}
+function tmAnim(it,a,then){const ui=TUI[it.id];ui.scr='anim';ui.anim=a;tmPaint(it.id);setTimeout(()=>{ui.scr='main';then&&then();save(true);tmPaint(it.id)},1600)}
+function tmBtn(id,b){const it=findItem(id);if(!it)return;const s=tmS(it),ui=TUI[id];const mode=it.d.tmode||'pet';if(mode==='show')return;typeof blip==='function'&&blip(b==='B'?'pop':'click');
+ if(s.dead){if(b==='B'&&ui.scr==='main'){const P=PL();delete P.tama[id];TUI[id]={cur:-1,scr:'main',pg:0,msg:''};save(true);tmPaint(id)}return}
+ if(ui.scr==='game'){const g=ui.g;if(g.res)return;if(b==='C'){ui.scr='main';tmPaint(id);return}const pick=b==='A'?'←':'→',ans=Math.random()<.5?'←':'→';const ok=pick===ans;if(ok)g.win++;g.res=ok?`${ans} 맞았다!`:`${ans} 아쉬워`;tmPaint(id);setTimeout(()=>{g.r++;g.res='';if(g.r>=5){ui.scr='main';if(g.win>=3){s.hap=Math.min(4,s.hap+1);s.wt=Math.max(1,s.wt-1);tmMsg(it,'신났다! ♥')}else tmMsg(it,'다음엔 이길래');save(true)}tmPaint(id)},900);return}
+ if(ui.scr==='stat'){if(b==='C'){ui.scr='main';ui.pg=0}else ui.pg++;tmPaint(id);return}
+ if(ui.scr==='food'){if(b==='A')ui.sub=!ui.sub;else if(b==='C')ui.scr='main';else{const sn=ui.sub;if(!sn&&s.hun>=4){ui.scr='main';tmMsg(it,'배불러…');return}tmAnim(it,sn?'snack':'eat',()=>{if(sn){s.hap=Math.min(4,s.hap+1);s.wt+=2}else{s.hun=Math.min(4,s.hun+1);s.wt+=1}s.call=s.hun===0||s.hap===0?1:0})}tmPaint(id);return}
+ if(b==='A'){ui.cur=(ui.cur+1)%8;tmPaint(id);return}
+ if(b==='C'){ui.cur=-1;tmPaint(id);return}
+ if(ui.cur<0){tmMsg(it,'A로 고르고 B로 눌러요');tmPaint(id);return}
+ const c=TICON[ui.cur][0];
+ if(c==='food'){if(s.sleep){tmMsg(it,'쿨쿨…');tmPaint(id);return}ui.scr='food';ui.sub=false}
+ else if(c==='light'){s.sleep=s.sleep?0:1;tmMsg(it,s.sleep?'잘 자…':'좋은 아침!')}
+ else if(c==='play'){if(s.sleep){tmMsg(it,'쿨쿨…');tmPaint(id);return}ui.scr='game';ui.g={r:0,win:0,res:''}}
+ else if(c==='med'){if(s.sick){tmAnim(it,'med',()=>{s.sick=0});return}tmMsg(it,'안 아파요!')}
+ else if(c==='clean'){if(s.poop){tmAnim(it,'clean',()=>{s.poop=0;s.lastPoop=Date.now()});return}tmMsg(it,'깨끗해요')}
+ else if(c==='stat'){ui.scr='stat';ui.pg=0}
+ else if(c==='disc'){if(s.call){s.disc=Math.min(4,s.disc+1);s.call=0;tmMsg(it,'반성 중…')}else tmMsg(it,'왜 혼내요?')}
+ else if(c==='call'){tmMsg(it,s.call?(s.hun===0?'배고파!':s.hap===0?'놀아줘!':'불렀어?'):'괜찮아요 ♪')}
+ save(true);tmPaint(id)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(!b)return;if(EDIT.on)return;e.preventDefault();e.stopPropagation();tmBtn(b.dataset.id,b.dataset.tm)},true);
+setInterval(()=>{if(EDIT.on||document.hidden)return;document.querySelectorAll('.tm[data-tmid]').forEach(el=>{const id=el.dataset.tmid;const ui=TUI[id];if(ui&&ui.scr==='main')tmPaint(id)})},30000);
+const TMF=[['tmode','화면','sel',[['pet','도트 펫 키우기'],['img','내 사진·움짤을 펫으로 키우기'],['show','사진·움짤만 보여 주기']]],['timg','사진·움짤','photo'],['tfx','사진 효과','sel',[['','그대로'],['lcd','액정처럼 (흑백 초록빛)'],['px','도트처럼 (모자이크)']]],['shell','알 색','color'],['lcd','화면 색','color'],['brand','아래 글자','text'],['speed','자라는 속도 (1=보통)','num']];
+IT.tama={n:'다마고치',f:TMF,r:it=>tamaHtml(it)};
+(()=>{const W=IT.win;const R=W.r;W.r=(it,x)=>it.d.kind==='egg'?tamaHtml(it):R(it,x);TMF.forEach(f=>{if(!W.f.some(g=>g[0]===f[0]))W.f.push([f[0],f[1],f[2],f[3]||null,['egg']])})})();
+const TMC=[['#F4A6C0','핑크'],['#9FD3F0','하늘'],['#B8E3A8','민트'],['#FFD86B','레몬'],['#C9B0FF','라벤더'],['#2B2B33','블랙'],['rgba(220,235,255,.55)','투명']];
+TMC.forEach(([c,n],i)=>LIB.push(['놀이','다마고치 · '+n,'tama',[260,300],{shell:c,tmode:'pet'},{}]));
+LIB.push(['놀이','다마고치 · 내 사진 펫','tama',[260,300],{shell:'#FFD86B',tmode:'img',tfx:'lcd'},{}]);LIB.push(['놀이','다마고치 · 움짤 액자','tama',[260,300],{shell:'#C9B0FF',tmode:'show'},{}]);
+TMC.slice(0,4).forEach(([c,n])=>LIB.push(['게임기 틀','다마고치 · '+n,'tama',[260,300],{shell:c,tmode:'pet'},{}]));
 
 /* 갠홈 v4 — 누르기·입력·데이터·시작 */
 let lastPush=0;const softPush=()=>{if(Date.now()-lastPush>900){pushUndo();lastPush=Date.now()}};
