@@ -474,7 +474,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .pk.msg .mb{z-index:1;display:flex;gap:18px;margin-top:22px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2);font-size:11px}.pk.msg .mb span::before{content:'●';display:block;font-size:18px;opacity:.7}
 
 /* ---- 성향표 ---- */
-.cht{height:100%;display:flex;flex-direction:column;gap:6px;overflow:auto;--ca:#E86F94;--cb:#5B7FC7}
+.cht{height:100%;display:flex;flex-direction:column;gap:6px;overflow:auto;--ca:#E0875A;--cb:#4E9C8F}
 .cht-tt{font:700 1.15em var(--f-title)}
 .cht-lg{display:flex;gap:12px;justify-content:center;font-size:12px}.cht-lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .cht .va{color:var(--ca);font-weight:700}.cht .vb{color:var(--cb);font-weight:700}
@@ -496,7 +496,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .q2{display:flex;flex-direction:column;gap:3px}.q2>b{font-size:.9em}.q2>b::before{content:'Q. ';color:var(--accent)}.q2 p{margin:0;padding:4px 10px;border-radius:12px;max-width:85%}.q2 .a{background:color-mix(in srgb,var(--ca) 16%,var(--panel));align-self:flex-start}.q2 .b{background:color-mix(in srgb,var(--cb) 16%,var(--panel));align-self:flex-end}
 
 /* ---- 페어 포스터 ---- */
-.pqw{height:100%;--ca:#E86F94;--cb:#5B7FC7}
+.pqw{height:100%;--ca:#E0875A;--cb:#4E9C8F}
 .pq{height:100%;position:relative;overflow:hidden;color:var(--ink)}
 .pq .xia,.pq .xib{width:100%;height:100%;object-fit:cover;display:grid;place-items:center;font-size:26px}.pq .pl-noimg.xia{background:color-mix(in srgb,var(--ca) 25%,var(--panel));color:var(--ca)}.pq .pl-noimg.xib{background:color-mix(in srgb,var(--cb) 25%,var(--panel));color:var(--cb)}
 .pq .ppn{display:block;font:800 2em/1.05 var(--f-title)}.pq .ppe{display:block;font-style:normal;letter-spacing:.15em;font-size:.8em;opacity:.7}.pq .ppc{margin:4px 0 0;font-family:var(--f-hand)}
@@ -537,7 +537,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .pq.magazine .cl{position:absolute;left:12px;top:100px;width:50%;text-shadow:0 1px 5px rgba(0,0,0,.7)}.pq.magazine .cl p{margin:6px 0}.pq.magazine .xmn{position:absolute;right:12px;bottom:14px;text-align:right;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 
 /* ---- 관계도 ---- */
-.rel{height:100%;display:flex;flex-direction:column;--ca:#E86F94;--cb:#5B7FC7}.rtt{font-size:10px;letter-spacing:.3em;opacity:.6;text-align:center}
+.rel{height:100%;display:flex;flex-direction:column;--ca:#E0875A;--cb:#4E9C8F}.rtt{font-size:10px;letter-spacing:.3em;opacity:.6;text-align:center}
 .rr{flex:1;display:flex;align-items:center;gap:10px;min-height:0}.rp{display:flex;flex-direction:column;align-items:center;gap:4px;width:26%;flex:none}.rp .ri{width:92px!important;height:92px!important;border-radius:50%;object-fit:cover;display:grid;place-items:center}
 .rp.a .ri{border:3px solid var(--ca)}.rp.b .ri{border:3px solid var(--cb)}.rp.a b{color:var(--ca)}.rp.b b{color:var(--cb)}
 .xrm{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;position:relative;min-width:0}.xrm p{margin:0;font-size:13px;display:flex;gap:4px;align-items:center}.xrm i{font-style:normal;font-size:18px}.xrm .r1{color:var(--ca)}.xrm .r2{color:var(--cb)}
@@ -2303,7 +2303,7 @@ const WORDART=[['','없음'],['outline','테두리'],['pop','겹친 그림자'],
 Object.assign(IT,{
  stk:{n:'스티커',f:[['k','그림','sel',STK.map(s=>[s[0],s[2]+' · '+s[1]])],['c1','주색','color'],['c2','보조색','color'],['flip','좌우 뒤집기','check'],['sh','그림자','check']],r:it=>{const S2=stkOf(it.d.k);return `<div class="stk${it.d.flip?' flip':''}${it.d.sh!==0&&it.d.sh!==''?' shd':''}" style="--c1:${E(it.d.c1||S2[4])};--c2:${E(it.d.c2||S2[5]||'#fff')}">${S2[3]}</div>`}},
  tape:{n:'마스킹테이프',f:[['p','무늬','sel',TAPES],['c1','바탕색','color'],['c2','무늬색','color'],['edge','끝 모양','sel',[['torn','찢은'],['cut','반듯'],['zig','톱니']]]],r:it=>`<div class="tp tp-${it.d.edge||'torn'}" style="background:${tapeBg(it.d.p,it.d.c1||'#F7C6D0',it.d.c2||'#fff')}"></div>`},
- label:{n:'라벨·배지',f:[['kind','모양','sel',LABELS],['text','글자','text'],['c1','바탕색','color'],['c2','글자색','color']],r:it=>`<div class="lbl lbl-${it.d.kind||'ribbon'}" style="--c1:${E(it.d.c1||'#E86F94')};--c2:${E(it.d.c2||'#fff')}">${TX(it,'text',it.d.text||'LABEL')}</div>`},
+ label:{n:'라벨·배지',f:[['kind','모양','sel',LABELS],['text','글자','text'],['c1','바탕색','color'],['c2','글자색','color']],r:it=>`<div class="lbl lbl-${it.d.kind||'ribbon'}" style="--c1:${E(it.d.c1||'#E0875A')};--c2:${E(it.d.c2||'#fff')}">${TX(it,'text',it.d.text||'LABEL')}</div>`},
  booth:{n:'네컷 사진',f:[['p1','사진 1','photo'],['p2','사진 2','photo'],['p3','사진 3','photo'],['p4','사진 4','photo'],['cap','아래 글','text'],['dir','모양','sel',[['col','세로 네 칸'],['grid','2×2']]],['c1','틀 색','color']],r:it=>`<div class="bo bo-${it.d.dir||'col'}" style="--c1:${E(it.d.c1||'#fff')}"><div class="bo-g">${[1,2,3,4].map(i=>`<span class="bo-s">${it.d['p'+i]?`<img src="${E(it.d['p'+i])}" alt="" draggable="false">`:'<i>＋</i>'}</span>`).join('')}</div>${TX(it,'cap',it.d.cap||'','p')}</div>`},
  pat:{n:'무늬 판',f:[['p','무늬','sel',PATTERNS],['c','바탕색','color'],['pc','무늬 색','color']],r:it=>`<div class="pt-box" style="${bgCss({color:it.d.c||'#FFF4F6',pattern:it.d.p||'dots',pc:it.d.pc||'#F7C6D0'})}"></div>`}});
 IT.text.f.push(['wa','글자 꾸미기','sel',WORDART]);
@@ -2348,8 +2348,8 @@ LIB.push(['캐릭터','커플 프로필','pair',[520,220],{date:'2025-10-28'},{b
    이 갠홈은 페어 한 쌍을 위한 곳. 페어 정보는 S.pp 에, 로그·갤러리·다이어리는 PAIR() 카드에. */
 function ppChar(n,en,c,rows){return {name:n,en,img:'',color:c,line:'',tags:'',rows}}
 function ppDef(){return {name:'우리 페어',en:'Our Pair',catch:'둘이 함께 쌓아 가는 이야기',rel:'소꿉친구 → 연인',since:'',ab:'신경 쓰이는 사람',ba:'지켜 주고 싶은 사람',
- a:ppChar('캐릭터 A','Character A','#E86F94',[['나이','24'],['생일','03.14'],['키','163cm'],['직업','대학생'],['좋아하는 것','딸기 우유'],['싫어하는 것','천둥']]),
- b:ppChar('캐릭터 B','Character B','#5B7FC7',[['나이','26'],['생일','10.28'],['키','185cm'],['직업','기사단장'],['좋아하는 것','A'],['싫어하는 것','A가 우는 것']]),
+ a:ppChar('캐릭터 A','Character A','#E0875A',[['나이','24'],['생일','03.14'],['키','163cm'],['직업','대학생'],['좋아하는 것','딸기 우유'],['싫어하는 것','천둥']]),
+ b:ppChar('캐릭터 B','Character B','#4E9C8F',[['나이','26'],['생일','10.28'],['키','185cm'],['직업','기사단장'],['좋아하는 것','A'],['싫어하는 것','A가 우는 것']]),
  annivs:[['처음 만난 날',''],['사귄 날','']],story:[['','첫 만남','비 오는 날, 우산을 같이 썼다.'],['','첫 데이트','놀이공원에서 길을 잃었다.']],
  tmi:[['먼저 반한 사람','B'],['서로 부르는 애칭','A는 "자기", B는 "꼬맹이"'],['싸우면 먼저 사과하는 사람','B (항상)'],['같이 사는 곳','바닷가 작은 집']]}}
 function PP(){if(!S.pp)S.pp=ppDef();const p=S.pp,D=ppDef();Object.keys(D).forEach(k=>{if(p[k]==null)p[k]=clone(D[k])});['a','b'].forEach(k=>{Object.keys(D[k]).forEach(f=>{if(p[k][f]==null)p[k][f]=clone(D[k][f])})});
@@ -2433,7 +2433,7 @@ function pcard2(it){const {o,p}=PSRC(it);const k=it.d.kind||'basic';const nm=IP(
 const CHK=[['radar','거미줄'],['bars','막대 비교'],['butterfly','좌우 대칭 막대'],['slider','양극 축 (내향|외향)'],['table','별점 평가표'],['check','체크 표 (O/X)'],['type','유형 표 (MBTI·음양정동)'],['qa','문답 비교']];
 function chRows(it){const d=it.d;if(!Array.isArray(d.rows)){d.rows=(typeof pairs==='function'?pairs(d.list):[]).map(r=>[r[0]||'',r[1]??'',r[2]??'']);if(!d.rows.length)d.rows=[['다정함',80,60],['질투',40,90],['인내심',70,30]]}return d.rows}
 function chNames(it){const p=PP();const nm=String(it.d.names||'').split('|').map(x=>x.trim());return [it.d.own&&nm[0]?nm[0]:p.a.name,it.d.own&&nm[1]?nm[1]:p.b.name]}
-function chart2(it){const k=it.d.kind||'radar',R=chRows(it),[na,nb]=chNames(it),p=PP();const ca=it.d.ca||p.a.color||'#E86F94',cb=it.d.cb||p.b.color||'#5B7FC7';const st=`style="--ca:${E(ca)};--cb:${E(cb)}"`;
+function chart2(it){const k=it.d.kind||'radar',R=chRows(it),[na,nb]=chNames(it),p=PP();const ca=it.d.ca||p.a.color||'#E0875A',cb=it.d.cb||p.b.color||'#4E9C8F';const st=`style="--ca:${E(ca)};--cb:${E(cb)}"`;
  const lg=`<div class="cht-lg"><span><i style="background:${E(ca)}"></i>${E(na)}</span><span><i style="background:${E(cb)}"></i>${E(nb)}</span></div>`;const tt=TX(it,'title',it.d.title||'성향표','b','cht-tt');const L=(i)=>IP('d:rows.'+i+'.0',R[i][0],'b','cl','항목');
  if(!R.length)return `<div class="cht" ${st}>${tt}<p class="empty">항목을 추가해 주세요.</p></div>`;
  if(k==='radar'){const n=Math.max(3,R.length),cx=50,cy=50,rr=34;const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*rr*v/100,cy+Math.sin(a)*rr*v/100]};const poly=j=>R.map((r,i)=>pt(i,clamp(+r[j]||0,0,100)).map(x=>x.toFixed(1)).join(',')).join(' ');
@@ -2449,7 +2449,7 @@ const CHCOLS={radar:[['항목','text'],['A 값 0~100','num'],['B 값','num']],ba
 
 /* ---------- 페어 포스터 10가지 ---------- */
 const PPK=[['poster','HUD 포스터'],['ticket','티켓'],['duo','나란히 두 사람'],['cinema','영화 포스터'],['album','앨범 자켓'],['split','반반 화면'],['chat','대화창'],['wedding','청첩장'],['cert','커플 증명서'],['magazine','커플 잡지']];
-function pposter(it){const p=PP(),k=it.d.kind||'poster';const A=p.a,B=p.b;const st=`style="--ca:${E(A.color||'#E86F94')};--cb:${E(B.color||'#5B7FC7')}"`;
+function pposter(it){const p=PP(),k=it.d.kind||'poster';const A=p.a,B=p.b;const st=`style="--ca:${E(A.color||'#E0875A')};--cb:${E(B.color||'#4E9C8F')}"`;
  const pn=IP('p:name',p.name,'b','ppn','페어명'),pe=IP('p:en',p.en,'i','ppe','Pair Name'),pc=IP('p:catch',p.catch,'p','ppc','캐치프레이즈'),an=IP('p:a.name',A.name,'b','an'),bn=IP('p:b.name',B.name,'b','bn'),dd=`<span class="ppd">${ppDays()}</span>`,sd=`<span class="pps">${E(ddCalc(p.since).ok?ddCalc(p.since).ds:'날짜를 정해 주세요')}</span>`;
  const ia=phH(A.img,'xia'),ib=phH(B.img,'xib'),al=IP('p:a.line',A.line,'span','al','"대사"'),bl=IP('p:b.line',B.line,'span','bl','"대사"');
  const H={
@@ -2467,7 +2467,7 @@ function pposter(it){const p=PP(),k=it.d.kind||'poster';const A=p.a,B=p.b;const 
 
 /* ---------- 관계도 · 연표 · TMI · 기념일 ---------- */
 const PRK=[['arrow','화살표'],['heart','하트'],['thread','붉은 실'],['card','두 장 카드']];
-function prel(it){const p=PP(),k=it.d.kind||'arrow';const st=`style="--ca:${E(p.a.color||'#E86F94')};--cb:${E(p.b.color||'#5B7FC7')}"`;const a=`<div class="rp a">${phH(p.a.img,'ri')}${IP('p:a.name',p.a.name,'b')}</div>`,b=`<div class="rp b">${phH(p.b.img,'ri')}${IP('p:b.name',p.b.name,'b')}</div>`;
+function prel(it){const p=PP(),k=it.d.kind||'arrow';const st=`style="--ca:${E(p.a.color||'#E0875A')};--cb:${E(p.b.color||'#4E9C8F')}"`;const a=`<div class="rp a">${phH(p.a.img,'ri')}${IP('p:a.name',p.a.name,'b')}</div>`,b=`<div class="rp b">${phH(p.b.img,'ri')}${IP('p:b.name',p.b.name,'b')}</div>`;
  const ab=IP('p:ab',p.ab,'span','fa','마음'),ba=IP('p:ba',p.ba,'span','fb','마음'),rl=IP('p:rel',p.rel,'b','rlt','관계');
  const mid={arrow:`<div class="xrm"><p class="r1">${ab}<i>→</i></p>${rl}<p class="r2"><i>←</i>${ba}</p></div>`,heart:`<div class="xrm"><span class="bh">♥</span>${rl}<p class="r1">${ab}</p><p class="r2">${ba}</p></div>`,thread:`<div class="xrm"><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 15 C 25 -5, 40 35, 50 15 S 75 -5, 100 15" /></svg>${rl}<p class="r1">${ab}</p><p class="r2">${ba}</p></div>`,card:`<div class="xrm">${rl}<p class="r1">${ab}</p><p class="r2">${ba}</p></div>`}[k]||'';
  return `<div class="rel ${k}" ${st}>${TX(it,'title','관계도','small','rtt')}<div class="rr">${a}${mid}${b}</div></div>`}
@@ -2612,7 +2612,7 @@ function wd2(it){const d=it.d,k=d.kind,p=PP();const c=ddCalc(d.date||p.since);co
   <span class="rd-cr">${SV2.crown}</span>${T('h','Certificate of Betrothal','b','rd-t')}${T('h2','혼 약 증 서','small','rd-k')}<i class="rd-rule"></i>
   <p class="rd-b">${T('b1','신과 제국의 이름으로, 아래 두 사람이','span')}<br><span class="rd-n">${A}<em>&amp;</em>${B}</span>${T('b2','평생의 반려가 되기로 맹세하였음을 증명한다.','span')}</p>
   <div class="rd-f2"><span class="rd-sg">${T('s1','제국력 1024년','small')}<i>${ds}</i></span><span class="rd-sw"><i class="rb l"></i><i class="rb r"></i><span class="rd-seal">${SV2.crest}</span></span><span class="rd-sg">${T('s2','혼약 후','small')}<i>${D}</i></span></div></div></div>`,
- rofan_portrait:()=>`<div class="w2 rf-por" style="--rm:${f('Cormorant Garamond')};--mj:${f('Nanum Myeongjo')}"><span class="rp-cr">${SV2.crown}</span><div class="rp-g"><div class="rp-f"><span class="rp-o">${ia}</span><span class="rp-pl">${A}${T('ta','제국의 황녀','small')}</span></div><div class="rp-f"><span class="rp-o">${ib}</span><span class="rp-pl">${B}${T('tb','북부 대공','small')}</span></div></div><div class="rp-plq">${T('l','두 사람의 혼인으로부터','small')}<b>${D}</b></div></div>`,
+ rofan_portrait:()=>`<div class="w2 rf-por" style="--rm:${f('Cormorant Garamond')};--mj:${f('Nanum Myeongjo')}"><span class="rp-cr">${SV2.crown}</span><div class="rp-g"><div class="rp-f"><span class="rp-o">${ia}</span><span class="rp-pl">${A}${T('ta','제국의 황족','small')}</span></div><div class="rp-f"><span class="rp-o">${ib}</span><span class="rp-pl">${B}${T('tb','북부의 검','small')}</span></div></div><div class="rp-plq">${T('l','두 사람의 혼인으로부터','small')}<b>${D}</b></div></div>`,
  rofan_invite:()=>`<div class="w2 rf-inv" style="--sc:${f('Great Vibes')};--rm:${f('Cormorant Garamond')};--mj:${f('Nanum Myeongjo')}"><div class="ri-c"><i class="ri-rib"></i>${T('h','You are cordially invited','b','ri-s')}${T('h2','황실 무도회 초대장','small','ri-k')}<p class="ri-b">${A}${T('w','와(과)','span')}${B}<br>${T('b','두 사람의 첫 왈츠를 기념하는 밤에 귀하를 초대합니다.','span')}</p><i class="ri-rule">✦</i><span class="ri-d">${ds}</span><span class="ri-dd">${D}</span>${T('ft','R.S.V.P · 황궁 대연회장','small','ri-ft')}</div></div>`};
  if(H[k])return H[k]();if(typeof WD2X!=='undefined'&&WD2X[k])return WD2X[k]({it,d,p,c,n,D,ds,A,B,ia,ib,f,T});return null}
 const W2=[['apoc','아포칼립스 · 생존자 인식표'],['apoc_wall','아포칼립스 · 벽 낙서 생존 기록'],['apoc_pass','아포칼립스 · 격리구역 통행증'],['sentinel','센티넬버스 · 각인 모니터'],['sentinel_id','센티넬버스 · 능력자 등록증'],['sentinel_log','센티넬버스 · 가이딩 로그'],['rofan','로판 · 혼약 증서'],['rofan_portrait','로판 · 황실 초상화'],['rofan_invite','로판 · 무도회 초대장']];
@@ -2666,7 +2666,7 @@ const WD2X={
  quest:({it,p,D,A,B,ia,ib,f,T})=>`<div class="w2 qs-dlg" style="--px:${f('DotGothic16')}"><div class="qd-sc"><span class="qd-c a">${ia}</span><span class="qd-hrt">♥</span><span class="qd-c b">${ib}</span><i class="qd-gr"></i></div><div class="qd-w"><b class="qd-nm">${A}</b><p>${T('t','…용사여, 마왕성에서 같이 살지 않겠나?','span')}<i class="qd-ar">▼</i></p><div class="qd-ch"><span class="on">${T('c1','▶ 예','span')}</span><span>${T('c2','  당연하지','span')}</span></div></div><span class="qd-st">${T('st','PARTY','small')} ${D}</span></div>`,
  quest_save:({it,p,n,D,ds,A,B,ia,ib,f,T})=>`<div class="w2 qs-save" style="--px:${f('DotGothic16')}"><header>${T('h','SAVE DATA','b')}</header><div class="qv-s on"><span class="qv-ph">${ia}${ib}</span><div><b>${T('s1','01','span')} · ${A} &amp; ${B}</b><small>${T('loc','장소: 마왕성 · 둘의 방','span')}</small><small>${T('pt','플레이 시간','span')} ${n||0}일 · ${ds}</small><span class="qv-h">${'♥'.repeat(5)}</span></div></div><div class="qv-s"><b>02 · ${T('e2','- 비어 있음 -','span')}</b></div><footer>${T('ft','이어서 하기','span')} ▶ ${D}</footer></div>`,
  /* 악역 빙의 */
- villain:({it,p,D,A,B,f,T})=>`<div class="w2 vl-book2" style="--mj:${f('Nanum Myeongjo')}"><div class="vb-pg l"><small>${T('ch','원작 3권 · 처형','span')}</small><p class="vb-o">${T('o','그리고 악녀는 광장에서 처형당했다.\n누구도 그녀를 위해 울지 않았다.','span')}</p><span class="vb-no">p.312</span></div><div class="vb-pg r"><small>${T('ch2','지금','span')}</small><p>${A}${T('n','은(는) 처형대 대신','span')} ${B}${T('n2','의 곁에서 웃고 있다.','span')}</p><span class="vb-no">p.313</span></div><i class="vb-rib"></i><div class="vb-d">${T('dl','원작 이탈','small')} <b>${D}</b></div></div>`,
+ villain:({it,p,D,A,B,f,T})=>`<div class="w2 vl-book2" style="--mj:${f('Nanum Myeongjo')}"><div class="vb-pg l"><small>${T('ch','원작 3권 · 처형','span')}</small><p class="vb-o">${T('o','그리고 악역은 광장에서 처형당했다.\n누구도 그 죽음을 슬퍼하지 않았다.','span')}</p><span class="vb-no">p.312</span></div><div class="vb-pg r"><small>${T('ch2','지금','span')}</small><p>${A}${T('n','은(는) 처형대 대신','span')} ${B}${T('n2','의 곁에서 웃고 있다.','span')}</p><span class="vb-no">p.313</span></div><i class="vb-rib"></i><div class="vb-d">${T('dl','원작 이탈','small')} <b>${D}</b></div></div>`,
  villain_sys:({it,p,D,A,B,f,T})=>`<div class="w2 vl-sys"><div class="vs-w"><header>${T('h','[ 시스템 ]','b')}</header><p>${T('l1','주인공','span')} ${B}${T('l2','의 호감도가 MAX에 도달했습니다.','span')}</p><div class="vs-g"><span>${T('g','원작 이탈률','small')}</span><i><s style="width:100%"></s></i><b>100%</b></div><p class="vs-q">${T('q','돌발 퀘스트: 악역','span')} ${A}${T('q2','은(는) 행복해져야 합니다.','span')}</p><footer>${T('ft','퀘스트 진행','small')} <b>${D}</b></footer></div></div>`
 };
 const W3=[['regress','회귀 · 멈춘 회중시계'],['regress_note','회귀 · 3회차 일기'],['idol','아이돌 · 데뷔 포카'],['idol_ticket','아이돌 · 콘서트 티켓'],['idol_win','아이돌 · 음방 1위'],['office','오피스 · 기안문'],['office_badge','오피스 · 사원증'],['office_mail','오피스 · 사내 메일'],['medical','메디컬 · 진료 차트'],['medical_band','메디컬 · 환자 팔찌·처방'],['detective','수사물 · 수사 보드'],['detective_file','수사물 · 사건 파일'],['murim','무협 · 수묵 산수'],['murim_book','무협 · 비급서'],['school','학원물 · 칠판 우산 낙서'],['school_note','학원물 · 수업 쪽지'],['space','SF · 성도 항해 일지'],['space_patch','SF · 미션 패치'],['palace','동양풍 · 혼서'],['palace_fan','동양풍 · 매화 부채'],['occult','오컬트 · 부적'],['occult_tarot','오컬트 · 타로 연인'],['magic','마법학교 · 룬 계약진'],['magic_letter','마법학교 · 계약 통지서'],['quest','RPG · 대화창'],['quest_save','RPG · 세이브 슬롯'],['villain','악역 빙의 · 원작 책'],['villain_sys','악역 빙의 · 시스템 창']];
@@ -2772,7 +2772,7 @@ const WDK=[
 ['rf_corner','로판','금장 모서리 (4개)',[420,300],()=>`<div class="wk-corners">${['tl','tr','bl','br'].map(c=>`<span class="${c}">${SV2.flour}</span>`).join('')}</div>`],
 ['rf_crown','로판','왕관',[200,130],()=>WS('0 0 100 60',`${GOLDG('crg')}<path d="M8 50L4 16l22 16L50 4l24 28 22-16-4 34z" fill="url(#crg)" stroke="#6b4c17" stroke-width="1.5"/><rect x="8" y="48" width="84" height="8" rx="2" fill="url(#crg)" stroke="#6b4c17" stroke-width="1.5"/><circle cx="50" cy="30" r="5" fill="#c0283c"/><circle cx="28" cy="38" r="3.5" fill="#2f6fd6"/><circle cx="72" cy="38" r="3.5" fill="#2f8f5e"/>`,'drop')],
 ['rf_seal','로판','밀랍 인장',[150,160],it=>`<div class="wk-seal"><i class="rb l"></i><i class="rb r"></i><span>${WX(it,'t','♛','','b')}</span></div>`],
-['rf_banner','로판','리본 배너',[460,110],it=>`<div class="wk-banner"><i class="tl"></i><i class="tr"></i><div>${WX(it,'t','Long Live the Empress','','b')}</div></div>`],
+['rf_banner','로판','리본 배너',[460,110],it=>`<div class="wk-banner"><i class="tl"></i><i class="tr"></i><div>${WX(it,'t','Long Live Our Love','','b')}</div></div>`],
 ['rf_rose','로판','장미',[180,180],()=>WS('0 0 100 100','<path d="M50 96 C48 80 52 66 50 54" stroke="#3f6b3a" stroke-width="3" fill="none"/><path d="M50 74 q-18-6 -22 6 q14 6 22-6z" fill="#4f7f45"/><path d="M50 66 q18-8 24 2 q-14 8 -24-2z" fill="#4f7f45"/><circle cx="50" cy="36" r="24" fill="#b3263e"/><path d="M50 20 c-12 0 -16 10 -10 16 c6 6 18 4 18-6 c0-6-8-8-12-4" fill="none" stroke="#7a1428" stroke-width="2.5"/><path d="M30 40 c4 12 18 18 30 12 M70 30 c4 10-2 22-10 24" fill="none" stroke="#7a1428" stroke-width="2.5"/>','drop')],
 ['rf_tea','로판','찻잔',[200,160],()=>WS('0 0 120 90',`${GOLDG('tcg')}<ellipse cx="60" cy="80" rx="54" ry="8" fill="#f6f1e8" stroke="url(#tcg)" stroke-width="3"/><path d="M22 30 h70 q-4 44 -35 44 q-31 0 -35-44z" fill="#fbf8f2" stroke="url(#tcg)" stroke-width="3"/><path d="M92 38 q18 0 14 14 q-4 10 -18 8" fill="none" stroke="url(#tcg)" stroke-width="4"/><ellipse cx="57" cy="30" rx="35" ry="6" fill="#b5703a"/><path d="M40 50 q8 6 16 0 q8 6 16 0" fill="none" stroke="#d47a96" stroke-width="2.5"/><circle cx="48" cy="58" r="2.5" fill="#d47a96"/><circle cx="66" cy="58" r="2.5" fill="#d47a96"/>`,'drop')],
 ['rf_candle','로판','촛대',[150,260],()=>WS('0 0 60 120',`${GOLDG('cdg')}<ellipse cx="30" cy="16" rx="12" ry="18" fill="rgba(255,200,100,.25)"/><path d="M30 2 q6 10 0 18 q-6-8 0-18z" fill="#ffb84d"/><path d="M30 8 q3 6 0 10 q-3-4 0-10z" fill="#fff2c0"/><rect x="24" y="20" width="12" height="54" rx="2" fill="#f6efe0"/><path d="M14 76 h32 l-6 8 h-20z" fill="url(#cdg)"/><rect x="27" y="84" width="6" height="22" fill="url(#cdg)"/><path d="M12 116 q18-14 36 0z" fill="url(#cdg)"/>`,'drop')],
@@ -3015,7 +3015,7 @@ const W7B={
   <path d="M26 34 q14-18 38-20" stroke="rgba(255,210,200,.6)" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="92" cy="80" r="4" fill="rgba(255,255,255,.25)"/>`)}<span class="w7seal-t">${WX(it,'t','♛','','b')}</span></div>`,
  rf_banner:it=>`<div class="w7ban">${SVG7('0 0 300 80',`${LG('bn1',[[0,'#d8354f'],[.5,'#b0203a'],[1,'#7a1226']])}${LG('bn2',[[0,'#8a1428'],[1,'#5a0a18']])}
   <path d="M6 24 h46 v46 h-46 l14-23z" fill="url(#bn2)"/><path d="M294 24 h-46 v46 h46 l-14-23z" fill="url(#bn2)"/><path d="M40 16 L52 24 V70 L40 62Z M260 16 L248 24 V70 L260 62Z" fill="#4a0612"/>
-  <path d="M40 16 Q150 2 260 16 V62 Q150 48 40 62Z" fill="url(#bn1)"/><path d="M40 20 Q150 6 260 20" stroke="url(#w7gold)" stroke-width="2" fill="none"/><path d="M40 58 Q150 44 260 58" stroke="url(#w7gold)" stroke-width="2" fill="none"/><path d="M60 22 Q150 10 240 22" stroke="rgba(255,255,255,.25)" stroke-width="3" fill="none"/>`)}<span class="w7ban-t">${WX(it,'t','Long Live the Empress','','b')}</span></div>`,
+  <path d="M40 16 Q150 2 260 16 V62 Q150 48 40 62Z" fill="url(#bn1)"/><path d="M40 20 Q150 6 260 20" stroke="url(#w7gold)" stroke-width="2" fill="none"/><path d="M40 58 Q150 44 260 58" stroke="url(#w7gold)" stroke-width="2" fill="none"/><path d="M60 22 Q150 10 240 22" stroke="rgba(255,255,255,.25)" stroke-width="3" fill="none"/>`)}<span class="w7ban-t">${WX(it,'t','Long Live Our Love','','b')}</span></div>`,
  rg_clock:()=>SVG7('0 0 140 150',`${RG('cf',[[0,'#fffdf6'],[.7,'#f1e6cc'],[1,'#d6c49c']],.45,.4,.7)}${SHD(70,146,48,5)}
   <path d="M60 6 h20 v10 h-20z" fill="url(#w7gold)" stroke="#6b4c12"/><circle cx="70" cy="8" r="8" fill="none" stroke="url(#w7gold)" stroke-width="4"/>
   <circle cx="70" cy="80" r="62" fill="url(#w7gold)" stroke="#6b4c12" stroke-width="2"/><circle cx="70" cy="80" r="54" fill="#8a6420"/><circle cx="70" cy="80" r="52" fill="url(#cf)"/>
