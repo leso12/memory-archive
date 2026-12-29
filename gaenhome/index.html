@@ -2254,7 +2254,7 @@ function render(){if(!S.theme)applyKit('sage');applyTheme();const r=route();cons
  CUR={key,pg,ctx,k,W:B.W,H:B.H};app.innerHTML=B.html;app.className=EDIT.on?'editing'+(EDIT.fold?' folded':''):'';
  applyBg(key,pg);if(!$('#ghIntro'))fxStart(pg.fx);paintMusic();paintMini(B.vis.some(it=>it.t==='music'&&!it.hide));if(EDIT.on)paintEdit();
  document.title=(c?c.name+' · ':'')+S.owner.name}
-function rerenderBoard(){if(!CUR.pg)return render();const r=route();const c=r.view==='card'?card(r.id):PAIR();const mob=isMob();const ctx={r,c,key:CUR.key,mob,L:layoutMap(CUR.pg,mob)};const k=boardK(mob);const B=boardHtml(CUR.pg,ctx,k);Object.assign(CUR,{ctx,k,W:B.W,H:B.H});$('#app').innerHTML=B.html;applyBg(CUR.key,CUR.pg);fxStart(CUR.pg.fx);paintMusic();if(EDIT.on)paintSel()}
+function rerenderBoard(){if(!CUR.pg)return render();const r=route();const c=r.view==='card'?card(r.id):PAIR();const mob=isMob();const ctx={r,c,key:CUR.key,mob,L:layoutMap(CUR.pg,mob)};const k=boardK(mob);const B=boardHtml(CUR.pg,ctx,k);Object.assign(CUR,{ctx,k,W:B.W,H:B.H});boardPatch(B.html,mob);applyBg(CUR.key,CUR.pg);paintMusic();if(EDIT.on)paintSel()}
 
 /* ---------- 입장 화면 ---------- */
 const REVEALS=[['fade','스르륵 나타나기'],['develop','폴라로이드 현상'],['envelope','편지 봉투 열기'],['loading','로딩 바'],['typing','한 글자씩 (글만)'],['none','바로']];
@@ -4876,6 +4876,25 @@ function menuAlign(){const H=S.pages&&S.pages.home;if(!H)return 0;const menus=p=
  Object.entries(S.pages).forEach(([k,pg])=>{if(k==='home'||k==='intro'||!pg||!pg.items)return;one(pg,hm,i=>i,'mob');one(pg,hmm,i=>i.m,'pc')});return n}
 {const _ak=applyKit;applyKit=function(k){_ak(k);try{menuAlign()}catch(e){}S.mnSync=1};
  const _r=render;render=function(){try{if(typeof S!=='undefined'&&S&&S.pages&&S.pages.home&&!S.mnSync){S.mnSync=1;if(menuAlign())save()}}catch(e){}return _r.apply(this,arguments)}}
+/* ================= 칸 하나만 바꿔 그리기: 넣거나 옮겨도 다른 칸은 그대로 (깜빡임·흔들림 없음) ================= */
+let BP_FX='';
+function boardPatch(html,mob){const app=$('#app');const fk=JSON.stringify([CUR.key,mob,CUR.pg.fx]);const full=()=>{app.innerHTML=html;bpMark();BP_FX=fk;fxStart(CUR.pg.fx);try{fitMenus()}catch(e){}};
+ const op=app.querySelector('.it[data-id]')?.parentElement;if(!op)return full();
+ const tmp=document.createElement('div');tmp.innerHTML=html;const np=tmp.querySelector('.it[data-id]')?.parentElement;
+ const chain=(e,root)=>{const a=[];while(e&&e!==root){a.push(e);e=e.parentElement}return a};const oc=np?chain(op,app):[],nc=np?chain(np,tmp):[];
+ if(!np||oc.length!==nc.length||oc.some((e,i)=>e.tagName!==nc[i].tagName)||tmp.children.length!==1||app.firstElementChild!==oc[oc.length-1])return full();
+ const olds=[...op.children].filter(e=>e.matches('.it[data-id]')),news=[...np.children].filter(e=>e.matches('.it[data-id]'));
+ if([...np.children].some(e=>!e.matches('.it[data-id]')))return full();
+ const om=new Map(olds.map(e=>[e.dataset.id,e]));const sub=news.filter(n=>om.has(n.dataset.id)),so=olds.filter(e=>sub.some(n=>n.dataset.id===e.dataset.id));if(so.some((e,i)=>sub[i].dataset.id!==e.dataset.id))return full();
+ oc.forEach((e,i)=>{const n=nc[i];[...e.attributes].forEach(a=>{if(!n.hasAttribute(a.name))e.removeAttribute(a.name)});[...n.attributes].forEach(a=>{if(e.getAttribute(a.name)!==a.value)e.setAttribute(a.name,a.value)})});
+ const byId=new Map((CUR.pg.items||[]).map(i=>[i.id,i]));const key=n=>n.outerHTML+'\u0001'+JSON.stringify(byId.get(n.dataset.id)||0);
+ const keep=new Set(news.map(n=>n.dataset.id));olds.forEach(e=>{if(!keep.has(e.dataset.id))e.remove()});
+ let prev=null;news.forEach(n=>{const k=key(n),o=om.get(n.dataset.id);let cur;if(o&&o.__h===k)cur=o;else{n.__h=k;if(o)o.replaceWith(n);else if(prev)prev.after(n);else{const f=[...op.children].find(e=>e.matches('.it[data-id]'));f?f.before(n):op.prepend(n)}cur=n}prev=cur});
+ if(fk!==BP_FX){BP_FX=fk;fxStart(CUR.pg.fx)}try{fitMenus()}catch(e){}}
+function bpMark(){const byId=new Map(((CUR.pg&&CUR.pg.items)||[]).map(i=>[i.id,i]));document.querySelectorAll('#app .it[data-id]').forEach(e=>{e.__h=e.outerHTML+'\u0001'+JSON.stringify(byId.get(e.dataset.id)||0)})}
+{const _r2=render;render=function(){const v=_r2.apply(this,arguments);try{BP_FX='';document.querySelectorAll('#app .it[data-id]').forEach(e=>{e.__h=null});fitMenus()}catch(e){}return v}}
+/* 넣기 목록에서도 바로 찾게: HTML로 직접 넣기 */
+{const i=LIB.findIndex(e=>e[0]==='꾸밈');LIB.splice(i<0?LIB.length:i,0,['꾸밈','HTML로 직접 넣기 (코드 붙여넣기)','uhtml',[420,300],{code:'',bgt:true},{}])}
 
 /* 갠홈 v4 — 누르기·입력·데이터·시작 */
 let lastPush=0;const softPush=()=>{if(Date.now()-lastPush>900){pushUndo();lastPush=Date.now()}};
