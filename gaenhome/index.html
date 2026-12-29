@@ -4863,6 +4863,20 @@ const TTX_SEED=["밥", "불", "놀이", "약", "씻기", "상태", "훈육", "�
  document.addEventListener('input',e=>{if(!e.target.matches||!e.target.matches('[data-ttxq]'))return;const q=e.target.value.trim();e.target.parentElement.querySelectorAll('.ttxr').forEach(r=>{r.hidden=!!q&&!r.textContent.includes(q)&&!r.querySelector('input').value.includes(q)})});
  document.addEventListener('click',e=>{if(!e.target.closest('[data-ttxr]'))return;const it=selIt();if(!it)return;pushUndo();delete it.d.ttx;save();paintPanel()})}
 
+/* ================= 메뉴: 글자 안 잘리게 맞추기 + 모든 탭에서 홈과 같은 자리에 ================= */
+function fitMenus(){document.querySelectorAll('#app .mn-row').forEach(m=>{m.style.fontSize='';m.style.gap='';m.style.flexWrap='';let n=0;while(m.scrollWidth>m.clientWidth+1&&n++<14){const cs=getComputedStyle(m),fs=parseFloat(cs.fontSize);if(fs<=9.5){m.style.flexWrap='wrap';m.style.alignContent='center';break}m.style.fontSize=(fs*.94).toFixed(2)+'px';m.style.gap=Math.max(3,(parseFloat(cs.columnGap)||6)*.82).toFixed(1)+'px'}})}
+{let t=0;const go=()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;try{fitMenus()}catch(e){}})};addEventListener('resize',go);new MutationObserver(m=>{if(m.some(x=>x.type==='childList'))go()}).observe(document.documentElement,{childList:true,subtree:true});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);setTimeout(go,400)}
+function menuAlign(){const H=S.pages&&S.pages.home;if(!H)return 0;const menus=p=>(p.items||[]).filter(i=>i.t==='menu'&&!i.hide);const hm=menus(H).find(i=>i.only!=='mob'),hmm=menus(H).find(i=>i.only!=='pc'&&i.m);let n=0;
+ const one=(pg,ref,R,only)=>{if(!ref)return;const pm=menus(pg).find(i=>i.only!==only&&R(i));if(!pm)return;const a=R(pm),b=R(ref);if(a.x===b.x&&a.y===b.y&&a.w===b.w&&a.h===b.h&&pm.d.kind===ref.d.kind&&(pm.d.dir||'')===(ref.d.dir||''))return;
+  const old={y:a.y,h:a.h},row=(ref.d.dir||'row')==='row';const rest=pg.items.filter(i=>i!==pm&&R(i)&&!(i.t==='win'&&R(i).h>pg.h*.6));const wrap=pg.items.filter(i=>i.t==='win'&&R(i)&&R(i).h>pg.h*.6);
+  const title=rest.filter(i=>i.t==='text'&&R(i).y+R(i).h<=old.y+14).sort((p,q)=>R(q).y-R(p).y)[0];const below=rest.filter(i=>i!==title&&R(i).y>=old.y+old.h-6);const oldTop=below.length?Math.min(...below.map(i=>R(i).y)):old.y+old.h+20;
+  a.x=b.x;a.y=b.y;a.w=b.w;a.h=b.h;pm.d.kind=ref.d.kind;pm.d.dir=ref.d.dir||'row';pm.d.home=1;if(only==='mob'){pm.s=Object.assign({},pm.s,{fs:ref.s&&ref.s.fs||pm.s.fs})}
+  let top;if(row){if(title){R(title).y=b.y+b.h+14;top=R(title).y+R(title).h+16}else top=b.y+b.h+22}else top=title?R(title).y+R(title).h+16:old.y;
+  const sh=Math.round(top-oldTop);if(sh){below.forEach(i=>R(i).y+=sh);wrap.forEach(i=>R(i).h+=sh);if(only==='mob')pg.h+=sh;else pg.mh=(pg.mh||0)+sh}n++};
+ Object.entries(S.pages).forEach(([k,pg])=>{if(k==='home'||k==='intro'||!pg||!pg.items)return;one(pg,hm,i=>i,'mob');one(pg,hmm,i=>i.m,'pc')});return n}
+{const _ak=applyKit;applyKit=function(k){_ak(k);try{menuAlign()}catch(e){}S.mnSync=1};
+ const _r=render;render=function(){try{if(typeof S!=='undefined'&&S&&S.pages&&S.pages.home&&!S.mnSync){S.mnSync=1;if(menuAlign())save()}}catch(e){}return _r.apply(this,arguments)}}
+
 /* 갠홈 v4 — 누르기·입력·데이터·시작 */
 let lastPush=0;const softPush=()=>{if(Date.now()-lastPush>900){pushUndo();lastPush=Date.now()}};
 function setPath(o,path,v){const p=path.split('.');let t=o;for(let i=0;i<p.length-1;i++){t[p[i]]=t[p[i]]||{};t=t[p[i]]}if(v===''||v==null)delete t[p[p.length-1]];else t[p[p.length-1]]=v}
