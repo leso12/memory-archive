@@ -4981,6 +4981,51 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-ghdark]')||(ty
  mk('colcream','기둥 홈 · 크림 편지','크림 종이 · 별 모빌 · 큰 줄 메뉴 · 소식',{fonts:{title:'Gowun Batang',body:'Gowun Dodum',hand:'Nanum Pen Script'},colors:{bg:'#f3ead8',panel:'#fffaf0',ink:'#4a3b2c',soft:'#9a866c',accent:'#7f9a5a',line:'#d9c8a8'},bg:{home:BG('#f3ead8','paper','#dfd0b0'),card:BG('#f3ead8','paper','#dfd0b0'),intro:BG('#f3ead8','paper','#dfd0b0')}},{mq:'✿ dear you ✿ 편지처럼 적어 두는 우리 이야기 ✿ 다녀가 줘서 고마워요 ✿',spin:'별 모빌',dday:'손글씨 메모',dw:230,dh:130,foot:'with love,',rad:6,bw:2});
  const _kp=kitPage;kitPage=function(kit,key){const K=KITS[kit];if(key==='intro'&&K&&K.introPg)return K.introPg();return _kp(kit,key)}})();
 
+/* ---- v6.1 빠르게 시작 · 랜덤 · 완성형 "흑백 편집실" ---- */
+(()=>{const {KL,PG,T}=window.K13;const H=1010;
+ const home=()=>PG(H,[I('shape',[0,0,220,H],null,{kind:'rect'},{bg:'v:panel',bd:'v:ink',bw:1,rad:0},{pcOnly:1}),
+  T('✦ PRESS ROOM ✦',[16,22,188,22],{fs:11,ls:4,color:'v:soft',align:'center',va:'center'}),
+  I('text',[16,52,188,84],null,{bind:'name'},{font:'title',fs:24,fw:800,align:'center',va:'center'}),KL('실선',[16,144,188,4],{},{color:'v:ink'}),
+  I('menu',[16,160,188,6*54],null,{kind:'num',dir:'col',home:1},{fs:14}),
+  KL('바늘 시계',[40,520,140,140]),KL('방문자 수',[16,690,188,30],{},{fs:12}),KL('밝게/어둡게 버튼',[55,740,110,36]),
+  T('since · 둘이 쓰는 기록',[16,H-50,188,24],{fs:10,ls:3,color:'v:soft',align:'center',va:'center'}),
+  I('marquee',[250,0,730,34],null,{text:'● NOW ON PRESS ● 오늘의 한 장 ● 어서 오세요 ● 천천히 읽고 가세요 ●',speed:24},{fs:12,ls:3,color:'v:panel',bg:'v:ink'}),
+  T('ISSUE No.01 — PERSONAL HOME',[250,54,500,22],{fs:11,ls:5,color:'v:soft',va:'center'}),
+  I('text',[250,80,730,96],null,{bind:'name'},{font:'title',fs:68,fw:800,va:'center'}),
+  I('text',[250,178,730,34],null,{bind:'line'},{fs:15,ls:1,color:'v:soft',va:'center'}),KL('실선',[250,224,730,4],{},{color:'v:ink'}),
+  KL('커플 프로필',[250,250,470,220],{},{bg:'v:panel',bd:'v:ink',bw:1,rad:0}),KL('디데이',[740,250,240,120],{},{bg:'v:panel',bd:'v:ink',bw:1,rad:0}),KL('한 줄 플레이어',[740,390,240,52],{},{bg:'none'}),
+  T('01 — ABOUT',[250,500,350,22],{fs:11,ls:4,color:'v:accent',va:'center'}),KL('소개 표',[250,528,350,200]),
+  T('02 — NEWS',[620,500,360,22],{fs:11,ls:4,color:'v:accent',va:'center'}),I('news',[620,528,360,200],null,{n:4},{fs:13,bg:'v:panel',bd:'v:ink',bw:1,pad:14}),
+  T('03 — LATEST',[250,752,730,22],{fs:11,ls:4,color:'v:accent',va:'center'}),KL('최근 기록',[250,780,730,180],{},{bg:'v:panel',bd:'v:ink',bw:1,pad:14}),
+  T('© printed at home',[250,H-36,730,24],{fs:10,ls:3,color:'v:soft',align:'right',va:'center'})]);
+ const intro=()=>PG(720,[I('shape',[200,60,600,600],null,{kind:'rect'},{bg:'v:panel',bd:'v:ink',bw:1,rad:0},{pcOnly:1}),
+  T('ISSUE No.01',[240,100,520,24],{fs:12,ls:8,color:'v:soft',align:'center',va:'center'}),I('text',[240,140,520,110],null,{bind:'name'},{font:'title',fs:56,fw:800,align:'center',va:'center'}),
+  KL('실선',[300,264,400,4],{},{color:'v:ink'}),I('text',[240,284,520,34],null,{bind:'line'},{fs:14,color:'v:soft',align:'center',va:'center'}),
+  KL('소개 표',[300,340,400,190]),I('enter',[420,564,160,50],null,{label:'OPEN',kind:'blink'},{fs:16,ls:6,color:'v:panel',bg:'v:ink',rad:0})],{kind:'none'});
+ KITS.presswall={name:'완성형 · 흑백 편집실',desc:'왼쪽 차례 기둥 · 큰 제호 · 번호 붙은 칸 · 흑백',theme:{fonts:{title:'Playfair Display',body:'Noto Sans KR',hand:'Caveat'},colors:{bg:'#f4f4f1',panel:'#ffffff',ink:'#111111',soft:'#77777a',accent:'#111111',line:'#111111'},bg:{home:BG('#f4f4f1'),card:BG('#f4f4f1'),intro:BG('#111111')}},frame:'line',menuKind:'num',tfs:44,box:{bg:'v:panel',bd:'v:ink',bw:1,rad:0},home,introPg:intro};
+ KIT_ORDER.push('presswall')})();
+const QMOOD=[['clean','깔끔한 흑백',['presswall','colmono','magazine']],['soft','포근한 파스텔',['skyglass','colcream','pairroom']],['night','어두운 밤',['colnight','inkbook']],['paper','종이 다이어리',['binder','spread']],['game','게임·시스템 창',['syswin']],['fancy','화려한 무도회',['ballroom']]];
+const qPick=a=>a[Math.floor(Math.random()*a.length)];
+function qMix(){const pg=S.pages.home;if(!pg||!pg.items)return 0;const SKIP={shape:1,menu:1,marquee:1,hr:1,line:1,tw:1,enter:1};const g={};
+ pg.items.forEach(i=>{if(i.lock||i.hide||i.only==='mob'||SKIP[i.t]||i.t==='text')return;const k=i.x+':'+i.w;(g[k]=g[k]||[]).push(i)});let n=0;
+ const stack=L=>{L.sort((a,b)=>a.y-b.y);const gaps=L.slice(1).map((it,k)=>Math.max(8,it.y-(L[k].y+L[k].h)));const y0=L[0].y;const sh=L.slice();for(let k=sh.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[sh[k],sh[j]]=[sh[j],sh[k]]}if(sh.every((it,k)=>it===L[k]))sh.push(sh.shift());let y=y0;sh.forEach((it,k)=>{it.y=y;y+=it.h+(gaps[k]||0)});n+=L.length};
+ Object.values(g).forEach(L=>{L.sort((a,b)=>a.y-b.y);let run=[L[0]];const flush=()=>{if(run.length>1)stack(run)};for(let k=1;k<L.length;k++){if(L[k].y-(run[run.length-1].y+run[run.length-1].h)<=70)run.push(L[k]);else{flush();run=[L[k]]}}flush()});
+ if(!n){const R={};pg.items.forEach(i=>{if(i.lock||i.hide||i.only==='mob'||SKIP[i.t]||i.t==='text')return;const k=i.y+':'+i.h;(R[k]=R[k]||[]).push(i)});Object.values(R).forEach(L=>{if(L.length<2)return;L.sort((a,b)=>a.x-b.x);const x0=L[0].x,gaps=L.slice(1).map((it,k)=>Math.max(8,it.x-(L[k].x+L[k].w)));const sh=L.slice();sh.push(sh.shift());let x=x0;sh.forEach((it,k)=>{it.x=x;x+=it.w+(gaps[k]||0)});n+=L.length})}
+ return n}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-qr]');if(!b)return;const k=b.dataset.qr;
+ if(k==='th'){const i=Math.floor(Math.random()*HTH.length);thApply(i);save();render();toast('"'+HTH[i][0]+'" 색으로 바꿨어요. 마음에 안 들면 ↶ 또는 다시 뽑기.')}
+ else if(k==='mix'){pushUndo();const n=qMix();if(!n){toast('섞을 수 있는 칸이 없어요. (같은 너비로 쌓인 칸끼리 자리를 바꿔요)');return}save();rerenderBoard();toast('칸 자리를 섞었어요. ↶ 로 되돌릴 수 있어요.')}
+ else if(k==='all'||k==='go'){let ids=KIT_ORDER.filter(id=>KITS[id]);let why='아무 틀';if(k==='go'){const m=QMOOD.find(x=>x[0]===(document.querySelector('[data-qrm]')||{}).value)||QMOOD[0];ids=m[2].filter(id=>KITS[id]);why=m[1]}
+  const id=qPick(ids.filter(x=>x!==S.kit).length?ids.filter(x=>x!==S.kit):ids);if(!await confirmBox(`${why} 중에서 "${KITS[id].name}" 틀로 새로 만들까요? 입장·홈·메뉴·카드 화면 배치와 색이 바뀌어요. (이름·페어 정보·카드·로그·음악은 그대로)`,'만들기'))return;
+  applyKit(id);if(k==='all'){try{thApply(Math.floor(Math.random()*HTH.length))}catch(err){}}
+  if(k==='go'){const u=(document.querySelector('[data-qru]')||{}).value;const P=PP();if(u&&!P.rel)P.rel=u}
+  EDIT.sel=null;EDIT.undo=[];save();render();toast(KITS[id].name+' 틀로 만들었어요.')}});
+{const _pb=panelBody;panelBody=function(){const h=_pb();if(EDIT.tab!=='ez')return h;
+ return `<h5>빠르게 시작</h5><p class="pn-note">쓰임새와 분위기만 고르면 어울리는 틀로 한 번에 만들어져요. 이름은 아래 1번에서 적어요.</p>
+ <div class="g2">${FLD('쓰임새',`<select class="in sm" data-qru><option value="">고르지 않음</option><option>연인</option><option>자캐 페어</option><option>최애 페어</option><option>단짝</option></select>`)}${FLD('분위기',`<select class="in sm" data-qrm>${QMOOD.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join('')}</select>`)}</div>
+ <button type="button" class="btn pri sm wide" data-qr="go">이대로 만들기</button>
+ <h5>🎲 랜덤</h5><div class="row2"><button type="button" class="btn sm" data-qr="th">색만 뽑기</button><button type="button" class="btn sm" data-qr="mix">칸 자리 섞기</button></div><button type="button" class="btn sm wide" data-qr="all">틀까지 새로 뽑기</button><hr style="border:0;border-top:1px dashed var(--ln,#ccc);margin:14px 0">`+h}}
+
 /* 갠홈 v4 — 누르기·입력·데이터·시작 */
 let lastPush=0;const softPush=()=>{if(Date.now()-lastPush>900){pushUndo();lastPush=Date.now()}};
 function setPath(o,path,v){const p=path.split('.');let t=o;for(let i=0;i<p.length-1;i++){t[p[i]]=t[p[i]]||{};t=t[p[i]]}if(v===''||v==null)delete t[p[p.length-1]];else t[p[p.length-1]]=v}
